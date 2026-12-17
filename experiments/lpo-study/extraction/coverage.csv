@@ -1,0 +1,41 @@
+stage,task_id,snippets,verified_ir,duplicates,parse_failed,covered_functions,f0,f1,f2,f3,f4,missing,case_id,answer,answer_snippets
+original,1be36e5bdedce5de,7,7,0,0,5,3,1,1,1,1,,VC-007,f1,1
+original,20a96ac0d17c9945,5,5,0,0,5,1,1,1,1,1,,IC-004,f3,1
+original,534427ccae409d86,10,10,0,0,5,1,4,3,1,1,,VC-004,f0,1
+original,5967e178f2c22bd1,5,5,0,0,5,1,1,1,1,1,,IC-005,f2,1
+original,6c03e30ca5f07a74,4,4,0,0,4,1,0,1,1,1,f1=no_sequence,IC-010,f0,1
+original,82f02d587bdf93c7,4,4,0,0,4,1,1,1,0,1,f3=no_sequence,IC-012,f2,1
+original,8832eceaf5b3eaf7,5,5,0,0,5,1,1,1,1,1,,IC-011,f4,1
+original,916ea45a43adbaa1,5,5,0,0,5,1,1,1,1,1,,IC-007,f3,1
+original,9b07b59f61fea5cf,4,4,0,0,4,1,1,1,0,1,f3=no_sequence,IC-008,f4,1
+original,abf493be5639d108,9,9,0,0,4,1,0,4,1,3,f1=no_sequence,VC-003,f1,0
+original,acd1ce72cf2b66de,5,5,0,0,5,1,1,1,1,1,,VC-005,f2,1
+original,bcc689fdb1ac94ef,3,3,0,0,3,1,0,0,1,1,f1=no_sequence f2=no_sequence,IC-002,f1,0
+original,be5dda852d9bf6ef,5,5,0,0,5,1,1,1,1,1,,IC-009,f2,1
+original,c58393ab6e3a42bf,4,4,0,0,4,1,1,1,0,1,f3=no_sequence,IC-001,f4,1
+original,c68012ffa27c732a,6,6,3,0,4,3,1,1,1,0,f4=only_in_isolation,VC-008,f0,3
+original,dac86047600739c6,5,5,0,0,5,1,1,1,1,1,,VC-002,f0,1
+original,e007523a5c96a250,7,7,4,0,4,4,0,1,1,1,f1=only_in_isolation,VC-001,f1,0
+original,f1bffb74631d33be,5,5,0,0,5,1,1,1,1,1,,IC-003,f4,1
+original,f470fc72ea17de26,7,7,0,0,5,1,1,1,1,3,,VC-006,f3,1
+original,fe40d71dc5074804,5,5,0,0,5,1,1,1,1,1,,IC-006,f3,1
+o3,1be36e5bdedce5de,7,7,0,0,5,3,1,1,1,1,,VC-007,f1,1
+o3,20a96ac0d17c9945,5,5,0,0,5,1,1,1,1,1,,IC-004,f3,1
+o3,534427ccae409d86,11,11,0,0,5,1,5,3,1,1,,VC-004,f0,1
+o3,5967e178f2c22bd1,3,3,0,0,3,0,1,0,1,1,f0=no_sequence f2=no_sequence,IC-005,f2,0
+o3,6c03e30ca5f07a74,5,5,0,0,4,1,2,0,1,1,f2=no_sequence,IC-010,f0,1
+o3,82f02d587bdf93c7,4,4,0,0,4,1,1,1,0,1,f3=no_sequence,IC-012,f2,1
+o3,8832eceaf5b3eaf7,4,4,0,0,4,1,1,0,1,1,f2=no_sequence,IC-011,f4,1
+o3,916ea45a43adbaa1,5,5,0,0,5,1,1,1,1,1,,IC-007,f3,1
+o3,9b07b59f61fea5cf,4,4,0,0,4,1,1,1,0,1,f3=no_sequence,IC-008,f4,1
+o3,abf493be5639d108,10,10,0,0,4,1,0,5,1,3,f1=no_sequence,VC-003,f1,0
+o3,acd1ce72cf2b66de,5,5,0,0,5,1,1,1,1,1,,VC-005,f2,1
+o3,bcc689fdb1ac94ef,3,3,0,0,3,1,0,0,1,1,f1=no_sequence f2=no_sequence,IC-002,f1,0
+o3,be5dda852d9bf6ef,5,5,0,0,5,1,1,1,1,1,,IC-009,f2,1
+o3,c58393ab6e3a42bf,4,4,0,0,4,1,1,1,0,1,f3=no_sequence,IC-001,f4,1
+o3,c68012ffa27c732a,6,6,3,0,4,3,1,1,1,0,f4=only_in_isolation,VC-008,f0,3
+o3,dac86047600739c6,5,5,0,0,5,1,1,1,1,1,,VC-002,f0,1
+o3,e007523a5c96a250,8,8,5,0,4,5,0,1,1,1,f1=only_in_isolation,VC-001,f1,0
+o3,f1bffb74631d33be,4,4,0,0,4,0,1,1,1,1,f0=no_sequence,IC-003,f4,1
+o3,f470fc72ea17de26,7,7,0,0,5,1,1,1,1,3,,VC-006,f3,1
+o3,fe40d71dc5074804,5,5,0,0,5,1,1,1,1,1,,IC-006,f3,1

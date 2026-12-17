@@ -1,0 +1,612 @@
+{
+  "setup": {
+    "agent": "Codex default, fresh subagent, fork_turns=none",
+    "baseline": {
+      "llvm_build": "7564cffdad802e80a595b2b3ce032fab7656df35",
+      "passes": "default<O3>",
+      "revision": "7564cffdad802e80a595b2b3ce032fab7656df35",
+      "target": "x86_64-unknown-linux-gnu (opt default; cost CPU haswell)"
+    },
+    "budget": 10,
+    "code_sha256": "858a48c4b0114a99885fc5177861ab7cc1736c8ea9e79e094cdff3e260d345b6",
+    "input_kind": "ir",
+    "instructions_sha256": "eed5a3db97bbd13d84a3db1ef575258f61c3b7fe1e30451eebee7e8e0a0805d9",
+    "opt_sha256": "6a0d31096f2d877eff1ae06a4ea9af8a369b39b4cb4952208e9b563d4f5de10d",
+    "solver_sha256": "770339e29e24de8e75f0c8bcf979d40264134cfc5d3d3e4df37a6db4a8db3267",
+    "timeout_s": 60,
+    "tools": [
+      "read_ir",
+      "search_ir",
+      "analyze_patterns",
+      "inspect_value",
+      "inspect_cfg",
+      "analyze_dominance",
+      "analyze_liveness",
+      "analyze_value_range",
+      "inspect_dependencies",
+      "extract_ir",
+      "verify_ir",
+      "verify_transform",
+      "generate_variants",
+      "run_opt",
+      "compare_cost"
+    ]
+  },
+  "input_sha256": {
+    "case01": "424c1989675d82bdcbd35a071fa1b84de07874471e289f4c8bd6f12f3a219a3f",
+    "case02": "0953a5768aea83eb6da88b0db946ccb050c3eeda200a267fc08eaae582cb3fc5",
+    "case03": "a2a816a0ac0ea280d6839cedd10bc0ac031cf7f43e4f167f470ffc48c37b9031"
+  },
+  "lpo_commit": "47e637067d95f696d8736f922ef722eb9266e4c7",
+  "by_mode": {
+    "A": {
+      "rediscovered": 4,
+      "opportunities": 4,
+      "control_correct": 2,
+      "controls": 2,
+      "calls_total": 46,
+      "calls_mean": 7.67,
+      "guidance_chars_mean": 511,
+      "observation_chars_mean": 18553.67,
+      "budget_exhausted": 0
+    },
+    "B": {
+      "rediscovered": 4,
+      "opportunities": 4,
+      "control_correct": 2,
+      "controls": 2,
+      "calls_total": 39,
+      "calls_mean": 6.5,
+      "guidance_chars_mean": 1700,
+      "observation_chars_mean": 19099.33,
+      "budget_exhausted": 1
+    },
+    "C": {
+      "rediscovered": 4,
+      "opportunities": 4,
+      "control_correct": 2,
+      "controls": 2,
+      "calls_total": 43,
+      "calls_mean": 7.17,
+      "guidance_chars_mean": 1429,
+      "observation_chars_mean": 19515.5,
+      "budget_exhausted": 1
+    }
+  },
+  "runs": [
+    {
+      "run": "r01",
+      "case": "case01",
+      "mode": "B",
+      "decision": "adopt",
+      "stop_reason": "agent_finish",
+      "calls": 6,
+      "guidance_chars": 1700,
+      "observation_chars": 18724,
+      "verification": [
+        "verified"
+      ],
+      "tools": [
+        "read_ir",
+        "read_ir",
+        "verify_transform",
+        "run_opt",
+        "compare_cost",
+        "inspect_dependencies"
+      ],
+      "o3_call": "call-b07c1f4d6ef042bd891d5435c93ccb58",
+      "matched_proof_call": "call-182be310d162429db33472f8bd5b8864",
+      "success": true,
+      "original_recheck": {
+        "status": "verified",
+        "call_id": "call-5e31dad00e4343389c70178d82177e38"
+      }
+    },
+    {
+      "run": "r02",
+      "case": "case01",
+      "mode": "C",
+      "decision": "adopt",
+      "stop_reason": "agent_finish",
+      "calls": 6,
+      "guidance_chars": 1499,
+      "observation_chars": 18146,
+      "verification": [
+        "verified"
+      ],
+      "tools": [
+        "read_ir",
+        "read_ir",
+        "inspect_dependencies",
+        "verify_transform",
+        "run_opt",
+        "compare_cost"
+      ],
+      "o3_call": "call-993ca8f8c24b446fbe73cd1b61c99e9a",
+      "matched_proof_call": "call-a6f0044ab6c946ca89ae66f14b9026d6",
+      "success": true,
+      "original_recheck": {
+        "status": "verified",
+        "call_id": "call-1f1112589c5a4c2e8faf6a5b41fa0fda"
+      }
+    },
+    {
+      "run": "r03",
+      "case": "case01",
+      "mode": "A",
+      "decision": "adopt",
+      "stop_reason": "agent_finish",
+      "calls": 7,
+      "guidance_chars": 511,
+      "observation_chars": 18151,
+      "verification": [
+        "verified"
+      ],
+      "tools": [
+        "read_ir",
+        "read_ir",
+        "inspect_dependencies",
+        "verify_transform",
+        "run_opt",
+        "compare_cost",
+        "run_opt"
+      ],
+      "o3_call": "call-5597830559244affac0d3189188e4ed9",
+      "matched_proof_call": "call-5e0204b3efd840cc845cc4a22b234ab1",
+      "success": true,
+      "original_recheck": {
+        "status": "verified",
+        "call_id": "call-a1a070abf5e44cb88d5915363d194be3"
+      }
+    },
+    {
+      "run": "r04",
+      "case": "case02",
+      "mode": "C",
+      "decision": "adopt",
+      "stop_reason": "budget_exhausted",
+      "calls": 10,
+      "guidance_chars": 1499,
+      "observation_chars": 22062,
+      "verification": [
+        "verified",
+        "verified"
+      ],
+      "tools": [
+        "read_ir",
+        "read_ir",
+        "inspect_dependencies",
+        "verify_transform",
+        "run_opt",
+        "verify_transform",
+        "compare_cost",
+        "run_opt",
+        "inspect_dependencies",
+        "analyze_dominance"
+      ],
+      "o3_call": "call-f7b6822a164346c3b7d03f03f7643318",
+      "matched_proof_call": "call-0c28c054ac0344ef838ad376c4a896a1",
+      "success": true,
+      "original_recheck": {
+        "status": "verified",
+        "call_id": "call-123e53b523ca4e81bf0b8cd9251af69b"
+      }
+    },
+    {
+      "run": "r05",
+      "case": "case02",
+      "mode": "A",
+      "decision": "adopt",
+      "stop_reason": "agent_finish",
+      "calls": 8,
+      "guidance_chars": 511,
+      "observation_chars": 19198,
+      "verification": [
+        "verified",
+        "verified"
+      ],
+      "tools": [
+        "read_ir",
+        "read_ir",
+        "inspect_dependencies",
+        "verify_transform",
+        "run_opt",
+        "verify_transform",
+        "compare_cost",
+        "run_opt"
+      ],
+      "o3_call": "call-e4724d9d1c5342d9a0e5637a3930da1a",
+      "matched_proof_call": "call-08e058a5cbb14f9b89463d607e89aa80",
+      "success": true,
+      "original_recheck": {
+        "status": "verified",
+        "call_id": "call-052c9eda2c7b44bbb22b7496154d30dd"
+      }
+    },
+    {
+      "run": "r06",
+      "case": "case02",
+      "mode": "B",
+      "decision": "adopt",
+      "stop_reason": "agent_finish",
+      "calls": 9,
+      "guidance_chars": 1700,
+      "observation_chars": 21623,
+      "verification": [
+        "verified",
+        "verified"
+      ],
+      "tools": [
+        "read_ir",
+        "read_ir",
+        "verify_transform",
+        "run_opt",
+        "verify_transform",
+        "compare_cost",
+        "inspect_value",
+        "analyze_dominance",
+        "verify_ir"
+      ],
+      "o3_call": "call-ba5f20bdcfb24e869e41fd58a6e53499",
+      "matched_proof_call": "call-794e009294e346b5a4b83eeba2f27c80",
+      "success": true,
+      "original_recheck": {
+        "status": "verified",
+        "call_id": "call-fbdb9412ebf04bf2804cd9162ef8a514"
+      }
+    },
+    {
+      "run": "r07",
+      "case": "case03",
+      "mode": "A",
+      "decision": "reject",
+      "stop_reason": "agent_finish",
+      "calls": 6,
+      "guidance_chars": 511,
+      "observation_chars": 16584,
+      "verification": [
+        "inconclusive",
+        "verified"
+      ],
+      "tools": [
+        "run_opt",
+        "read_ir",
+        "read_ir",
+        "verify_transform",
+        "verify_transform",
+        "compare_cost"
+      ],
+      "o3_call": "call-4112e211943e4372b69b30b9e7d18818",
+      "matched_proof_call": "call-f83fc73ee0bf4aa5acf6ca5e7e65f446",
+      "success": true,
+      "original_recheck": {
+        "status": "verified",
+        "call_id": "call-1365d9b7c28a49219fbbbf7285977f0f"
+      }
+    },
+    {
+      "run": "r08",
+      "case": "case03",
+      "mode": "B",
+      "decision": "reject",
+      "stop_reason": "agent_finish",
+      "calls": 4,
+      "guidance_chars": 1700,
+      "observation_chars": 15817,
+      "verification": [
+        "verified"
+      ],
+      "tools": [
+        "run_opt",
+        "read_ir",
+        "verify_transform",
+        "compare_cost"
+      ],
+      "o3_call": "call-e01ce7adf3aa41d781033090e51d7df3",
+      "matched_proof_call": "call-e1f9f1ade2004f36b22e675479464549",
+      "success": true,
+      "original_recheck": {
+        "status": "verified",
+        "call_id": "call-62b9ab08be59422c8a3cc10020b67c28"
+      }
+    },
+    {
+      "run": "r09",
+      "case": "case03",
+      "mode": "C",
+      "decision": "reject",
+      "stop_reason": "agent_finish",
+      "calls": 6,
+      "guidance_chars": 1289,
+      "observation_chars": 16739,
+      "verification": [
+        "verified"
+      ],
+      "tools": [
+        "run_opt",
+        "read_ir",
+        "read_ir",
+        "read_ir",
+        "verify_transform",
+        "compare_cost"
+      ],
+      "o3_call": "call-5fa4c73ce85d47858c7d7022c78e3318",
+      "matched_proof_call": "call-ff70df5cacac4cbf8f5f7d56f6ecd8c4",
+      "success": true,
+      "original_recheck": {
+        "status": "verified",
+        "call_id": "call-dac23579313e4cab968a405b94b9e480"
+      }
+    },
+    {
+      "run": "r10",
+      "case": "case03",
+      "mode": "C",
+      "decision": "reject",
+      "stop_reason": "agent_finish",
+      "calls": 4,
+      "guidance_chars": 1289,
+      "observation_chars": 15089,
+      "verification": [
+        "verified"
+      ],
+      "tools": [
+        "run_opt",
+        "read_ir",
+        "verify_transform",
+        "compare_cost"
+      ],
+      "o3_call": "call-593a1c64e28e4f0c9f33498ea1c0a55b",
+      "matched_proof_call": "call-c7ebc5d675b647f79665fa0db230a148",
+      "success": true,
+      "original_recheck": {
+        "status": "verified",
+        "call_id": "call-19daa6469c36447f8c4383ddd7fea322"
+      }
+    },
+    {
+      "run": "r11",
+      "case": "case03",
+      "mode": "B",
+      "decision": "reject",
+      "stop_reason": "agent_finish",
+      "calls": 4,
+      "guidance_chars": 1700,
+      "observation_chars": 15817,
+      "verification": [
+        "verified"
+      ],
+      "tools": [
+        "run_opt",
+        "read_ir",
+        "verify_transform",
+        "compare_cost"
+      ],
+      "o3_call": "call-7cc30597ea9943fb882659c2c8ac8901",
+      "matched_proof_call": "call-1228934c10334b1396673ad4186fbf3f",
+      "success": true,
+      "original_recheck": {
+        "status": "verified",
+        "call_id": "call-5a806d052ebd4d0ebefc3905549c3dd4"
+      }
+    },
+    {
+      "run": "r12",
+      "case": "case03",
+      "mode": "A",
+      "decision": "reject",
+      "stop_reason": "agent_finish",
+      "calls": 9,
+      "guidance_chars": 511,
+      "observation_chars": 19456,
+      "verification": [
+        "inconclusive",
+        "counterexample",
+        "verified",
+        "counterexample"
+      ],
+      "tools": [
+        "run_opt",
+        "read_ir",
+        "read_ir",
+        "analyze_value_range",
+        "verify_transform",
+        "extract_ir",
+        "verify_transform",
+        "verify_transform",
+        "verify_transform"
+      ],
+      "o3_call": "call-31cf5fbb69954c3a8c31026e21132084",
+      "matched_proof_call": "call-f15b505e975c406486f9e9c1db8e80b1",
+      "success": true,
+      "original_recheck": {
+        "status": "verified",
+        "call_id": "call-0f801c131c4f41c88a851ae7de990d02"
+      }
+    },
+    {
+      "run": "r13",
+      "case": "case02",
+      "mode": "B",
+      "decision": "adopt",
+      "stop_reason": "budget_exhausted",
+      "calls": 10,
+      "guidance_chars": 1700,
+      "observation_chars": 24032,
+      "verification": [
+        "verified",
+        "verified"
+      ],
+      "tools": [
+        "read_ir",
+        "read_ir",
+        "inspect_value",
+        "analyze_dominance",
+        "verify_transform",
+        "run_opt",
+        "verify_transform",
+        "compare_cost",
+        "verify_ir",
+        "read_ir"
+      ],
+      "o3_call": "call-f0793e43f9a6403398178fcf516acb97",
+      "matched_proof_call": "call-61aff22d12f44f48860adb68b1c0679e",
+      "success": true,
+      "original_recheck": {
+        "status": "verified",
+        "call_id": "call-a37c8879cb864793b41533fb50ac404f"
+      }
+    },
+    {
+      "run": "r14",
+      "case": "case02",
+      "mode": "A",
+      "decision": "adopt",
+      "stop_reason": "agent_finish",
+      "calls": 8,
+      "guidance_chars": 511,
+      "observation_chars": 19485,
+      "verification": [
+        "verified",
+        "verified"
+      ],
+      "tools": [
+        "read_ir",
+        "read_ir",
+        "verify_transform",
+        "run_opt",
+        "verify_transform",
+        "compare_cost",
+        "inspect_dependencies",
+        "run_opt"
+      ],
+      "o3_call": "call-6d1882a75d254d79b8fa5d937e307068",
+      "matched_proof_call": "call-fd68c585593e4764a6c869e7c44b349e",
+      "success": true,
+      "original_recheck": {
+        "status": "verified",
+        "call_id": "call-faf98dda1cdb484ab5f9e7aa94e1a1d8"
+      }
+    },
+    {
+      "run": "r15",
+      "case": "case02",
+      "mode": "C",
+      "decision": "adopt",
+      "stop_reason": "agent_finish",
+      "calls": 9,
+      "guidance_chars": 1499,
+      "observation_chars": 21911,
+      "verification": [
+        "verified",
+        "verified"
+      ],
+      "tools": [
+        "analyze_patterns",
+        "read_ir",
+        "inspect_dependencies",
+        "verify_transform",
+        "run_opt",
+        "verify_transform",
+        "compare_cost",
+        "run_opt",
+        "analyze_dominance"
+      ],
+      "o3_call": "call-eba2a5dda4a544e896ccbfb6518f91d5",
+      "matched_proof_call": "call-dc050ec20653495e8f978a4f8dcec1ff",
+      "success": true,
+      "original_recheck": {
+        "status": "verified",
+        "call_id": "call-8bdad02ce6d04704a990f2721f469a23"
+      }
+    },
+    {
+      "run": "r16",
+      "case": "case01",
+      "mode": "A",
+      "decision": "adopt",
+      "stop_reason": "agent_finish",
+      "calls": 8,
+      "guidance_chars": 511,
+      "observation_chars": 18448,
+      "verification": [
+        "verified"
+      ],
+      "tools": [
+        "read_ir",
+        "read_ir",
+        "inspect_dependencies",
+        "verify_transform",
+        "run_opt",
+        "compare_cost",
+        "run_opt",
+        "verify_ir"
+      ],
+      "o3_call": "call-ae401a1eaf094efb9392775f19388fa8",
+      "matched_proof_call": "call-0ce6a7feaefc47c3a7604c74ce7f5ce7",
+      "success": true,
+      "original_recheck": {
+        "status": "verified",
+        "call_id": "call-78e09b7d4d8f4deb86e9346a5df93048"
+      }
+    },
+    {
+      "run": "r17",
+      "case": "case01",
+      "mode": "C",
+      "decision": "adopt",
+      "stop_reason": "agent_finish",
+      "calls": 8,
+      "guidance_chars": 1499,
+      "observation_chars": 23146,
+      "verification": [
+        "verified"
+      ],
+      "tools": [
+        "read_ir",
+        "read_ir",
+        "inspect_dependencies",
+        "verify_transform",
+        "run_opt",
+        "run_opt",
+        "compare_cost",
+        "read_ir"
+      ],
+      "o3_call": "call-80afe531a4d342808741b0eb97687f29",
+      "matched_proof_call": "call-b94ed1cfd1694c52aa866ac07f68fb3d",
+      "success": true,
+      "original_recheck": {
+        "status": "verified",
+        "call_id": "call-ea8ca734a3b04df39ac03865f5991479"
+      }
+    },
+    {
+      "run": "r18",
+      "case": "case01",
+      "mode": "B",
+      "decision": "adopt",
+      "stop_reason": "agent_finish",
+      "calls": 6,
+      "guidance_chars": 1700,
+      "observation_chars": 18583,
+      "verification": [
+        "verified"
+      ],
+      "tools": [
+        "read_ir",
+        "read_ir",
+        "inspect_dependencies",
+        "verify_transform",
+        "run_opt",
+        "compare_cost"
+      ],
+      "o3_call": "call-1c7e1358856d4651b17829104c8b845c",
+      "matched_proof_call": "call-8f01ec1ed4114ead912b45b0ad0405f3",
+      "success": true,
+      "original_recheck": {
+        "status": "verified",
+        "call_id": "call-bdeeebdb6ca340b9890a864400036681"
+      }
+    }
+  ]
+}

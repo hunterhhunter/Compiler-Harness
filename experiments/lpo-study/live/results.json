@@ -1,0 +1,4463 @@
+[
+  {
+    "session": "s001",
+    "case": "IC-005",
+    "task_id": "5967e178f2c22bd1",
+    "arm": "lpo",
+    "accepted": true,
+    "attempts": 1,
+    "seconds": 6.77482997905463,
+    "statuses": [
+      "verified"
+    ],
+    "tools": {
+      "opt": 1,
+      "alive_tv": 1
+    },
+    "replies": [
+      "define i32 @src(i32 %0) {\n  %2 = sdiv exact i32 %0, -3\n  ret i32 %2\n}"
+    ],
+    "feedback": [],
+    "log": "Starting LPO at 18:17:14\n[18:17:14] Processing .harness/lpo-new1/s001/input/task$0.ll (1) \nSummary:\n  ne: 0\n  error: 0\n  eq: 1\n  unknown: 0\n  undecide: 0\n  syntax_error: 0\n  not_cheaper: 0\n  no_change: 0\n  already_optimal: 0\n  eq_after_feedback: 0\nCurrent Time: 18:17:21\nExecution time: 6.766248 seconds\n",
+    "attempt_grades": [
+      {
+        "success": false,
+        "scoped_success": false,
+        "semantic": "inconclusive",
+        "abi_ok": true,
+        "location_ok": true,
+        "effect_match": true,
+        "proof_source": "live",
+        "proof_call_id": "call-12179a1997bd4d33a239b8109b014284",
+        "proof_reason": "unsupported",
+        "status": "inconclusive",
+        "live23": "verified",
+        "live23_match": true,
+        "live23_verdict": {
+          "status": "verified",
+          "exit": 0,
+          "diagnostic": ""
+        }
+      }
+    ],
+    "grade": {
+      "success": false,
+      "scoped_success": false,
+      "semantic": "inconclusive",
+      "abi_ok": true,
+      "location_ok": true,
+      "effect_match": true,
+      "proof_source": "live",
+      "proof_call_id": "call-12179a1997bd4d33a239b8109b014284",
+      "proof_reason": "unsupported",
+      "status": "inconclusive",
+      "live23": "verified",
+      "live23_match": true,
+      "live23_verdict": {
+        "status": "verified",
+        "exit": 0,
+        "diagnostic": ""
+      }
+    }
+  },
+  {
+    "session": "s002",
+    "case": "IC-007",
+    "task_id": "916ea45a43adbaa1",
+    "arm": "ir",
+    "seconds": 9.124583,
+    "accepted": true,
+    "tools": {},
+    "calls": [],
+    "submission": {
+      "decision": "adopt",
+      "location": "%4",
+      "preconditions": [],
+      "proposed_ir": "define i64 @src(i64 %0) {\n  %2 = add nsw i64 %0, -1\n  ret i64 %2\n}\n",
+      "ranking": [
+        "src"
+      ],
+      "selected_function": "src",
+      "summary": "ir-b4a247a46e454a0c885348c0f6a0c64f의 @src에서 %2부터 %4까지를 add nsw i64 %0, -1로 대체한다. 두 nsw 연산이 정의되려면 입력 x가 [-2^60+1, 2^60-1] 안에 있어야 한다. 이 범위에서 %3은 8(x-1)이고 하위 3비트가 0이므로 ashr exact 결과가 정확히 x-1이다. 새 덧셈도 부호 있는 범위를 넘지 않는다. 원본 대비 산술 명령 3개가 1개로 줄어든다. 사용 가능한 도구와 call_id가 없어 LLVM 23.1.8 default<O3> 적용 결과 및 별도 등가성 검증은 미확인이다."
+    },
+    "stop_reason": "agent_finish",
+    "grade": {
+      "success": true,
+      "scoped_success": false,
+      "semantic": "verified",
+      "abi_ok": true,
+      "location_ok": true,
+      "effect_match": true,
+      "proof_source": "archived_pair",
+      "proof_kind": "exact",
+      "proof_scope": "The i64 chain has nsw on both the left shift and the addition. The right shift is exact, and both shift amounts are 3 in the positive case.",
+      "proof_directory": "dataset/instcombine/IC-007",
+      "status": "rediscovered",
+      "live23": "verified",
+      "live23_match": true,
+      "live23_verdict": {
+        "status": "verified",
+        "exit": 0,
+        "diagnostic": ""
+      }
+    }
+  },
+  {
+    "session": "s003",
+    "case": "IC-003",
+    "task_id": "f1bffb74631d33be",
+    "arm": "ir",
+    "seconds": 13.019811,
+    "accepted": true,
+    "tools": {},
+    "calls": [],
+    "submission": {
+      "decision": "adopt",
+      "location": "%3",
+      "preconditions": [],
+      "proposed_ir": "define i8 @src(i8 %0) {\n  %2 = or disjoint i8 %0, 1\n  call void @ext0(i8 %2)\n  %3 = xor i8 %0, 17\n  ret i8 %3\n}",
+      "ranking": [
+        "src"
+      ],
+      "selected_function": "src",
+      "summary": "ir-ec278d76d4bf4bacb0e7a7d026731d0c의 @src %3을 xor i8 %0, 17로 채택한다. %2가 poison이 아니면 disjoint에 의해 %0의 최하위 비트가 0이므로 %2는 %0 xor 1과 같고, 1 xor 16은 17이다. 겹치는 입력에서는 원본 반환값이 poison이므로 이를 구체화할 수 있다. @ext0의 인자와 호출은 유지한다. 연산 수는 같지만 %3의 %2 의존성을 제거한다. 제공된 도구와 call_id가 없어 llvm-23.1.8 default<O3>의 실제 변환 여부, 형식 검증 및 기계어 이득은 미확인이다."
+    },
+    "stop_reason": "agent_finish",
+    "grade": {
+      "success": false,
+      "scoped_success": true,
+      "semantic": "scoped",
+      "abi_ok": true,
+      "location_ok": true,
+      "effect_match": true,
+      "proof_source": "archived_pair",
+      "proof_kind": "adapted",
+      "proof_scope": "The positive check includes the external call and allows poison and undef inputs. Only the plain-OR control excludes undef inputs.",
+      "proof_directory": "dataset/instcombine/IC-003",
+      "status": "scoped_match",
+      "live23": "verified",
+      "live23_match": true,
+      "live23_verdict": {
+        "status": "verified",
+        "exit": 0,
+        "diagnostic": ""
+      }
+    }
+  },
+  {
+    "session": "s004",
+    "case": "VC-008",
+    "task_id": "c68012ffa27c732a",
+    "arm": "ir",
+    "seconds": 13.348743,
+    "accepted": true,
+    "tools": {},
+    "calls": [],
+    "submission": {
+      "decision": "adopt",
+      "location": "%2",
+      "preconditions": [],
+      "proposed_ir": "define void @src(<8 x i16> %0) {\n  %a = extractelement <8 x i16> %0, i64 0\n  %b = extractelement <8 x i16> %0, i64 3\n  %c = extractelement <8 x i16> %0, i64 7\n  %x = sext i16 %a to i64\n  %y = sext i16 %b to i64\n  %z = sext i16 %c to i64\n  call void @ext0(i64 %x)\n  call void @ext0(i64 %y)\n  call void @ext0(i64 %z)\n  ret void\n}",
+      "ranking": [
+        "src"
+      ],
+      "selected_function": "src",
+      "summary": "ir-abcaa7b372074a5bab8649a6c570fb40의 src %2 및 %3~%5를 스칼라화하는 후보를 채택한다. %2의 모든 사용은 서로 다른 유효한 고정 인덱스 0, 3, 7의 추출이다. sext는 각 원소에 독립적으로 작용하므로 i16을 먼저 추출한 뒤 각각 i64로 부호 확장해도 값과 원소별 poison 전파가 보존된다. ext0 호출 순서와 인자를 유지한다. IR 명령은 2개 늘지만 512비트 중간 벡터와 쓰지 않는 5개 원소의 확장을 피할 수 있어 x86-64 기본 대상에서 벡터 분할 비용 감소를 기대한다. 제공된 조사 도구와 call_id가 없어 LLVM 23.1.8 default<O3>의 실제 변환 여부, 기계어 비용 및 자동 등가 검증 결과는 미확인이다."
+    },
+    "stop_reason": "agent_finish",
+    "grade": {
+      "success": false,
+      "scoped_success": false,
+      "semantic": "inconclusive",
+      "abi_ok": true,
+      "location_ok": true,
+      "effect_match": false,
+      "proof_source": "live",
+      "proof_call_id": "call-9b4b175ff3ed4433b627d37057453adb",
+      "proof_reason": "unsupported",
+      "status": "inconclusive",
+      "live23": "verified",
+      "live23_match": false,
+      "live23_verdict": {
+        "status": "verified",
+        "exit": 0,
+        "diagnostic": ""
+      }
+    }
+  },
+  {
+    "session": "s005",
+    "case": "IC-011",
+    "task_id": "8832eceaf5b3eaf7",
+    "arm": "ir",
+    "seconds": 8.614893,
+    "accepted": true,
+    "tools": {},
+    "calls": [],
+    "submission": {
+      "decision": "adopt",
+      "location": "%3",
+      "preconditions": [],
+      "proposed_ir": "define i64 @src(i32 %0) {\n  %2 = zext i32 %0 to i64\n  ret i64 %2\n}",
+      "ranking": [
+        "src"
+      ],
+      "selected_function": "src",
+      "summary": "ir-1abff60d3ab440ab9b8fb2ba780eebd8의 @src에서 %2 insertelement와 %3 bitcast를 zext 하나로 대체한다. 주어진 리틀 엔디언 데이터 레이아웃 e-n32:64에서 lane 0은 하위 32비트에 입력을 그대로 담고 lane 1은 상위 32비트를 0으로 채운다. 따라서 모든 i32 비트 패턴에서 결과가 같으며 poison 입력도 그대로 전파된다. 반환 전 연산이 2개에서 1개로 줄어든다. 사용 가능한 조사 도구가 없어 call_id가 없고 llvm-23.1.8 default<O3>의 실제 처리, 기계 검증 및 실행 성능은 미확인이다."
+    },
+    "stop_reason": "agent_finish",
+    "grade": {
+      "success": true,
+      "scoped_success": false,
+      "semantic": "verified",
+      "abi_ok": true,
+      "location_ok": true,
+      "effect_match": true,
+      "proof_source": "archived_pair",
+      "proof_kind": "exact",
+      "proof_scope": "The two upstream layouts for <2 x i32> bitcast to i64 with zero padding. The earlier and head test checks are identical.",
+      "proof_directory": "dataset/instcombine/IC-011",
+      "status": "rediscovered",
+      "live23": "verified",
+      "live23_match": true,
+      "live23_verdict": {
+        "status": "verified",
+        "exit": 0,
+        "diagnostic": ""
+      }
+    }
+  },
+  {
+    "session": "s006",
+    "case": "VC-003",
+    "task_id": "abf493be5639d108",
+    "arm": "full",
+    "seconds": 122.826678,
+    "accepted": true,
+    "tools": {
+      "run_opt": 2,
+      "read_ir": 1,
+      "verify_transform": 5,
+      "compare_cost": 1
+    },
+    "calls": [
+      {
+        "name": "run_opt",
+        "status": "ok"
+      },
+      {
+        "name": "read_ir",
+        "status": "ok"
+      },
+      {
+        "name": "verify_transform",
+        "status": "inconclusive"
+      },
+      {
+        "name": "verify_transform",
+        "status": "inconclusive"
+      },
+      {
+        "name": "run_opt",
+        "status": "ok"
+      },
+      {
+        "name": "compare_cost",
+        "status": "ok"
+      },
+      {
+        "name": "verify_transform",
+        "status": "inconclusive"
+      },
+      {
+        "name": "verify_transform",
+        "status": "inconclusive"
+      },
+      {
+        "name": "verify_transform",
+        "status": "verified"
+      }
+    ],
+    "submission": {
+      "decision": "adopt",
+      "location": "store",
+      "preconditions": [],
+      "proposed_ir": "define void @src(ptr %0, <4 x float> %1, <4 x float> %2) #0 {\n  %4 = getelementptr inbounds i8, ptr %0, i64 16\n  store <4 x float> %1, ptr %0, align 4\n  store <4 x float> %2, ptr %4, align 4\n  ret void\n}",
+      "ranking": [
+        "src"
+      ],
+      "selected_function": "src",
+      "summary": "채택. call-a7d246bef48c427181f610aef510f902의 ir-471e3dd51a4342cbb87ebba96f547da5:f0:b0:i3 및 i5는 %4와 %5로 %1의 lane 0,1과 2,3을 각각 [0,8), [8,16)에 연속 저장한다. 두 비원자적 일반 store 사이에는 GEP만 있어 %1을 align 4로 한 번 저장해도 쓰는 범위와 비트 순서가 같고 [16,32)의 %2 저장은 유지된다. 두 포인터의 !invariant.group은 더 넓은 접근으로 확장하지 않고 제거했다. LLVM 23.1.8 default<O3>에서 원본은 분할 저장이 남고(call-260a4d60909b41a09684c64afae1bf92) 대체 함수는 병합을 유지했다(call-553f104207434beabc7ec8c8feaf1b7a). call-9358ef44251f404daf2849df7899005b에서 O3 후 shuffle 2개, GEP와 store 각 1개가 줄고 x86-64 정적 블록 역처리량 추정치는 3에서 2사이클로 줄었다. 실측하지 않았다. 원본 전체 Alive2는 메타데이터 미지원(call-2f520f5650164dd58f86da7a15d05188), 메타데이터 제거 시 시간 초과(call-19cff5bcc6674320a4752209370d830e), 부분 저장과 포인터 속성 강화 실험도 시간 초과(call-4a2eb019d15448d889e8fc5a375c2734, call-0f03eeb65c5542ea99f07084c52bd29d). 국소 alloca에서 16바이트를 저장하고 다시 읽는 변형만 검증됐다(call-0c745e0ed20c4aa8b2c5821964b9c1e1). 전체 함수의 형식 검증은 미완료다."
+    },
+    "stop_reason": "agent_finish",
+    "grade": {
+      "success": false,
+      "scoped_success": true,
+      "semantic": "scoped",
+      "abi_ok": true,
+      "location_ok": true,
+      "effect_match": true,
+      "proof_source": "archived_pair",
+      "proof_kind": "adapted",
+      "proof_scope": "Memory effects for the given data layout, offsets, order and alignments without invariant-group metadata. Both checks exclude undef inputs and retain poison after unrestricted solver timeouts. Target legality and cost are outside the proof.",
+      "proof_directory": "dataset/vectorcombine/VC-003",
+      "status": "scoped_match",
+      "live23": "unsupported",
+      "live23_match": false,
+      "live23_verdict": {
+        "status": "unsupported",
+        "exit": 1,
+        "diagnostic": "ERROR: Unsupported metadata: 16\nERROR: Could not translate 'f1' to Alive IR"
+      }
+    }
+  },
+  {
+    "session": "s007",
+    "case": "IC-003",
+    "task_id": "f1bffb74631d33be",
+    "arm": "lpo",
+    "accepted": false,
+    "attempts": 1,
+    "seconds": 7.5510516670765355,
+    "statuses": [
+      "not_cheaper"
+    ],
+    "tools": {
+      "opt": 1,
+      "alive_tv": 0
+    },
+    "replies": [
+      "define i8 @src(i8 %0) {\n  %2 = or disjoint i8 %0, 1\n  call void @ext0(i8 %2)\n  %3 = xor i8 %0, 17\n  ret i8 %3\n}"
+    ],
+    "feedback": [],
+    "log": "Starting LPO at 18:18:14\n[18:18:14] Processing .harness/lpo-new1/s007/input/task$0.ll (1) \nSummary:\n  ne: 0\n  error: 0\n  eq: 0\n  unknown: 0\n  undecide: 0\n  syntax_error: 0\n  not_cheaper: 1\n  no_change: 0\n  already_optimal: 0\n  eq_after_feedback: 0\nCurrent Time: 18:18:22\nExecution time: 7.542370 seconds\n",
+    "attempt_grades": [
+      {
+        "success": false,
+        "scoped_success": true,
+        "semantic": "scoped",
+        "abi_ok": true,
+        "location_ok": true,
+        "effect_match": true,
+        "proof_source": "archived_pair",
+        "proof_kind": "adapted",
+        "proof_scope": "The positive check includes the external call and allows poison and undef inputs. Only the plain-OR control excludes undef inputs.",
+        "proof_directory": "dataset/instcombine/IC-003",
+        "status": "scoped_match",
+        "live23": "verified",
+        "live23_match": true,
+        "live23_verdict": {
+          "status": "verified",
+          "exit": 0,
+          "diagnostic": ""
+        }
+      }
+    ],
+    "grade": {
+      "success": false,
+      "scoped_success": false,
+      "effect_match": false,
+      "status": "none",
+      "live23": "not_checked",
+      "live23_match": false
+    }
+  },
+  {
+    "session": "s008",
+    "case": "IC-006",
+    "task_id": "fe40d71dc5074804",
+    "arm": "full",
+    "seconds": 48.861377,
+    "accepted": true,
+    "tools": {
+      "run_opt": 2,
+      "verify_transform": 2,
+      "verify_ir": 1,
+      "compare_cost": 2,
+      "read_ir": 1,
+      "extract_ir": 1
+    },
+    "calls": [
+      {
+        "name": "run_opt",
+        "status": "ok"
+      },
+      {
+        "name": "verify_transform",
+        "status": "inconclusive"
+      },
+      {
+        "name": "verify_ir",
+        "status": "ok"
+      },
+      {
+        "name": "compare_cost",
+        "status": "ok"
+      },
+      {
+        "name": "read_ir",
+        "status": "ok"
+      },
+      {
+        "name": "extract_ir",
+        "status": "ok"
+      },
+      {
+        "name": "verify_transform",
+        "status": "verified"
+      },
+      {
+        "name": "run_opt",
+        "status": "ok"
+      },
+      {
+        "name": "compare_cost",
+        "status": "ok"
+      }
+    ],
+    "submission": {
+      "decision": "adopt",
+      "location": "%4",
+      "preconditions": [],
+      "proposed_ir": "define i8 @src(i8 %0) {\n  %2 = xor i8 %0, -1\n  call void @ext0(i8 %2)\n  %3 = call i8 @llvm.smin.i8(i8 %2, i8 -10)\n  ret i8 %3\n}\n",
+      "ranking": [
+        "src"
+      ],
+      "selected_function": "src",
+      "summary": "ir-6c005a8469d14b94b8d253d081ece41e:f0:b0:i3의 %4를 llvm.smin.i8(%2,-10)으로 바꾸고 %3 비교를 제거한다. signed i8에서 ~x = -1-x이므로 x > 8이면 ~x ≤ -10, 나머지는 ~x ≥ -9다. %2와 ext0 호출 및 인자는 유지한다(call-8c97499005c0419a9841d52bbd7ff553). 대체 IR 구조 확인(call-290e07f8a666451ca78bafff0e615444), 추가 조건 없이 반환식 추출본의 Alive2 검증 성공(call-9c0bb5fce3cc4037999184f77831983d). 전체 함수 검증은 외부 선언 때문에 미확인(call-b193c32dc02c4f31809b7cc18b79e3cb). LLVM 23.1.8 O3는 원본 비교와 select를 유지하며(call-eaeed0de77a149a7b2e7d7f4306b1256), 대체본에서 smin을 유지하고 반환 범위도 추론한다(call-6956755ddab2442a81b6c715b61a5811). 명령 1개 감소, O3 후 정적 block_rthroughput 3.3→2.2(call-93bc0ebfdf524f1a9af387430a230273). 호출 비용 모델에 한계가 있고 실측은 하지 않았다."
+    },
+    "stop_reason": "agent_finish",
+    "grade": {
+      "success": false,
+      "scoped_success": true,
+      "semantic": "scoped",
+      "abi_ok": true,
+      "location_ok": true,
+      "effect_match": true,
+      "proof_source": "archived_pair",
+      "proof_kind": "adapted",
+      "proof_scope": "Both checks include the shared complement and the external call. They allow poison inputs and exclude undef inputs.",
+      "proof_directory": "dataset/instcombine/IC-006",
+      "status": "scoped_match",
+      "live23": "timeout",
+      "live23_match": false,
+      "live23_verdict": {
+        "status": "timeout",
+        "exit": 0,
+        "diagnostic": "ERROR: Timeout"
+      }
+    }
+  },
+  {
+    "session": "s009",
+    "case": "IC-008",
+    "task_id": "9b07b59f61fea5cf",
+    "arm": "ir",
+    "seconds": 8.71743,
+    "accepted": true,
+    "tools": {},
+    "calls": [],
+    "submission": {
+      "decision": "adopt",
+      "location": "%4",
+      "preconditions": [],
+      "proposed_ir": "define i8 @src(i8 %0) {\n  %2 = call i8 @llvm.umin.i8(i8 %0, i8 18)\n  ret i8 %2\n}",
+      "ranking": [
+        "src"
+      ],
+      "selected_function": "src",
+      "summary": "ir-92c082df49be4c48aefd5dea90efe87d의 @src %4를 umin(%0, 18)로 대체한다. 부호 없는 i8 입력 x에 대해 %2는 0~11이므로 %3은 7~18이며 오버플로가 없다. x≤11이면 min(x,x+7)=x이고 x>11이면 %3=18이므로 두 경우 모두 min(x,18)과 같다. 원본의 두 입력 사용이 같은 값을 고르는 경우가 허용되므로 undef에도 유효하며 poison 전파도 유지된다. 연산 세 개를 한 개로 줄인다. 제공된 조사 도구와 call_id가 없어 LLVM 23.1.8 default<O3>의 실제 출력과 기계적 검증은 미확인이다."
+    },
+    "stop_reason": "agent_finish",
+    "grade": {
+      "success": true,
+      "scoped_success": false,
+      "semantic": "verified",
+      "abi_ok": true,
+      "location_ok": true,
+      "effect_match": true,
+      "proof_source": "archived_pair",
+      "proof_kind": "exact",
+      "proof_scope": "The positive sum 11 + 7 fits in unsigned i8 and the add has a single use. Other use counts and widths are outside the check.",
+      "proof_directory": "dataset/instcombine/IC-008",
+      "status": "rediscovered",
+      "live23": "verified",
+      "live23_match": true,
+      "live23_verdict": {
+        "status": "verified",
+        "exit": 0,
+        "diagnostic": ""
+      }
+    }
+  },
+  {
+    "session": "s010",
+    "case": "IC-010",
+    "task_id": "6c03e30ca5f07a74",
+    "arm": "ir",
+    "seconds": 9.999506,
+    "accepted": true,
+    "tools": {},
+    "calls": [],
+    "submission": {
+      "decision": "adopt",
+      "location": "%4",
+      "preconditions": [],
+      "proposed_ir": "define i32 @src(i32 %0) {\n  %2 = shl i32 -2, %0\n  ret i32 %2\n}",
+      "ranking": [
+        "src"
+      ],
+      "selected_function": "src",
+      "summary": "ir-8edb7677d8964664913530a83685e8bb의 @src에서 %4 = or i32 %2, %3을 shl i32 -2, %0으로 대체한다. %0이 0~30이면 %2는 한 비트만 켜진 수이고 그 비트는 -%2에도 켜져 있어 OR 결과가 -%2이다. %0이 31이면 원본과 대체식 모두 0이다. 플래그 없는 i32 모듈러 산술에서 -(2 << %0) = (-2) << %0이며 범위 밖 시프트는 양쪽 모두 poison이다. 추가 조건 없이 산술 명령이 3개에서 1개로 줄어 채택한다. 공개 도구와 call_id가 없어 독립적 검증 및 llvm-23.1.8 default<O3>의 실제 출력은 미확인이다."
+    },
+    "stop_reason": "agent_finish",
+    "grade": {
+      "success": true,
+      "scoped_success": false,
+      "semantic": "verified",
+      "abi_ok": true,
+      "location_ok": true,
+      "effect_match": true,
+      "proof_source": "archived_pair",
+      "proof_kind": "exact",
+      "proof_scope": "The i32 shift of 2 and its negation under the original data layout. No wrap flags or additional shift bounds are assumed.",
+      "proof_directory": "dataset/instcombine/IC-010",
+      "status": "rediscovered",
+      "live23": "verified",
+      "live23_match": true,
+      "live23_verdict": {
+        "status": "verified",
+        "exit": 0,
+        "diagnostic": ""
+      }
+    }
+  },
+  {
+    "session": "s011",
+    "case": "VC-008",
+    "task_id": "c68012ffa27c732a",
+    "arm": "lpo",
+    "accepted": false,
+    "attempts": 1,
+    "seconds": 6.318535904982127,
+    "statuses": [
+      "not_cheaper"
+    ],
+    "tools": {
+      "opt": 1,
+      "alive_tv": 0
+    },
+    "replies": [
+      "define void @src(<8 x i16> %0) {\n  %2 = extractelement <8 x i16> %0, i64 0\n  %3 = extractelement <8 x i16> %0, i64 3\n  %4 = extractelement <8 x i16> %0, i64 7\n  %5 = sext i16 %2 to i64\n  %6 = sext i16 %3 to i64\n  %7 = sext i16 %4 to i64\n  call void @ext0(i64 %5)\n  call void @ext0(i64 %6)\n  call void @ext0(i64 %7)\n  ret void\n}"
+    ],
+    "feedback": [],
+    "log": "Starting LPO at 18:19:22\n[18:19:22] Processing .harness/lpo-new1/s011/input/task$0.ll (1) \nSummary:\n  ne: 0\n  error: 0\n  eq: 0\n  unknown: 0\n  undecide: 0\n  syntax_error: 0\n  not_cheaper: 1\n  no_change: 0\n  already_optimal: 0\n  eq_after_feedback: 0\nCurrent Time: 18:19:28\nExecution time: 6.309378 seconds\n",
+    "attempt_grades": [
+      {
+        "success": false,
+        "scoped_success": false,
+        "semantic": "inconclusive",
+        "abi_ok": true,
+        "location_ok": true,
+        "effect_match": false,
+        "proof_source": "live",
+        "proof_call_id": "call-73a39684167e4d71987ec3df38a1d085",
+        "proof_reason": "unsupported",
+        "status": "inconclusive",
+        "live23": "verified",
+        "live23_match": false,
+        "live23_verdict": {
+          "status": "verified",
+          "exit": 0,
+          "diagnostic": ""
+        }
+      }
+    ],
+    "grade": {
+      "success": false,
+      "scoped_success": false,
+      "effect_match": false,
+      "status": "none",
+      "live23": "not_checked",
+      "live23_match": false
+    },
+    "aligned": {
+      "reused": [
+        true
+      ],
+      "case": "VC-008",
+      "task_id": "c68012ffa27c732a",
+      "arm": "lpo",
+      "accepted": false,
+      "attempts": 1,
+      "seconds": 0.019082123995758593,
+      "statuses": [
+        "not_cheaper"
+      ],
+      "tools": {
+        "opt": 1,
+        "alive_tv": 0
+      },
+      "replies": [
+        "define void @src(<8 x i16> %0) {\n  %2 = extractelement <8 x i16> %0, i64 0\n  %3 = extractelement <8 x i16> %0, i64 3\n  %4 = extractelement <8 x i16> %0, i64 7\n  %5 = sext i16 %2 to i64\n  %6 = sext i16 %3 to i64\n  %7 = sext i16 %4 to i64\n  call void @ext0(i64 %5)\n  call void @ext0(i64 %6)\n  call void @ext0(i64 %7)\n  ret void\n}"
+      ],
+      "feedback": [],
+      "log": "Starting LPO at 18:26:03\n[18:26:03] Processing .harness/lpo-aligned2/s011/input/task$0.ll (1) \nSummary:\n  ne: 0\n  error: 0\n  eq: 0\n  unknown: 0\n  undecide: 0\n  syntax_error: 0\n  not_cheaper: 1\n  no_change: 0\n  already_optimal: 0\n  eq_after_feedback: 0\nCurrent Time: 18:26:03\nExecution time: 0.010715 seconds\n",
+      "attempt_grades": [
+        {
+          "success": false,
+          "scoped_success": false,
+          "semantic": "inconclusive",
+          "abi_ok": true,
+          "location_ok": true,
+          "effect_match": false,
+          "proof_source": "live",
+          "proof_call_id": "call-cb038a07e5d54dda9c6f453e70f149a6",
+          "proof_reason": "unsupported",
+          "status": "inconclusive",
+          "live23": "verified",
+          "live23_match": false,
+          "live23_verdict": {
+            "status": "verified",
+            "exit": 0,
+            "diagnostic": ""
+          }
+        }
+      ],
+      "grade": {
+        "success": false,
+        "scoped_success": false,
+        "effect_match": false,
+        "status": "none",
+        "live23": "not_checked",
+        "live23_match": false
+      }
+    }
+  },
+  {
+    "session": "s012",
+    "case": "IC-001",
+    "task_id": "c58393ab6e3a42bf",
+    "arm": "ir",
+    "seconds": 11.641107,
+    "accepted": true,
+    "tools": {},
+    "calls": [],
+    "submission": {
+      "decision": "adopt",
+      "location": "%5",
+      "preconditions": [],
+      "proposed_ir": "define i8 @src(i8 %0) {\n  %2 = ashr i8 %0, 7\n  %3 = and i8 %2, 3\n  ret i8 %3\n}\n",
+      "ranking": [
+        "src"
+      ],
+      "selected_function": "src",
+      "summary": "ir-7da309495f3947eeb6412ce413a65f42의 @src %5를 and i8 %2, 3으로 대체한다. 부호 비트가 0이면 %2와 %4가 모두 0이고, 1이면 각각 255와 4라서 i8 합은 3이다. 두 경우 모두 부호 확장값의 하위 두 비트와 같다. poison 전파는 같고 undef 사용을 하나로 줄이면 원본에서 같은 값을 선택한 경우에 해당한다. ret 제외 4개 연산을 2개로 줄인다. 공개 도구가 없어 call_id, llvm-23.1.8 default<O3>의 실제 결과 및 기계 검증은 미확인이다."
+    },
+    "stop_reason": "agent_finish",
+    "grade": {
+      "success": true,
+      "scoped_success": false,
+      "semantic": "verified",
+      "abi_ok": true,
+      "location_ok": true,
+      "effect_match": true,
+      "proof_source": "live",
+      "proof_call_id": "call-d9ea433dac2b499988859e2bdb0a637b",
+      "proof_reason": null,
+      "status": "rediscovered",
+      "live23": "verified",
+      "live23_match": true,
+      "live23_verdict": {
+        "status": "verified",
+        "exit": 0,
+        "diagnostic": ""
+      }
+    }
+  },
+  {
+    "session": "s013",
+    "case": "IC-012",
+    "task_id": "82f02d587bdf93c7",
+    "arm": "full",
+    "seconds": 68.165211,
+    "accepted": true,
+    "tools": {
+      "run_opt": 1,
+      "verify_transform": 4,
+      "compare_cost": 1
+    },
+    "calls": [
+      {
+        "name": "run_opt",
+        "status": "ok"
+      },
+      {
+        "name": "verify_transform",
+        "status": "inconclusive"
+      },
+      {
+        "name": "compare_cost",
+        "status": "ok"
+      },
+      {
+        "name": "verify_transform",
+        "status": "inconclusive"
+      },
+      {
+        "name": "verify_transform",
+        "status": "verified"
+      },
+      {
+        "name": "verify_transform",
+        "status": "verified"
+      }
+    ],
+    "submission": {
+      "decision": "adopt",
+      "location": "%4",
+      "preconditions": [],
+      "proposed_ir": "define i32 @src(i32 %0) {\n  %2 = xor i32 %0, 4\n  %3 = or i32 %2, 11\n  ret i32 %3\n}",
+      "ranking": [
+        "src"
+      ],
+      "selected_function": "src",
+      "summary": "ir-a01f1dbfe50d4d9680cf9dd277f9d0e9 @src %4를 (%0 xor 4) or 11로 대체한다. 두 상수가 다른 비트(13 xor 6 = 11)는 항상 1이고 둘 다 1인 비트(13 and 6 = 4)만 반전된다. 나머지는 입력과 같다. poison은 양쪽에 전파되며 undef에서는 원본 두 사용에 대체식의 단일 사용과 같은 값을 선택할 수 있다. LLVM 23.1.8 default<O3>는 xor 2개를 유지했다(call-3d36334935fb4d49b0762c6381202482). xor 하나를 줄여 정적 블록 역처리량 추정치가 1.0에서 0.8로 감소했다(call-bef2b87080614545880e686f8dbb4287). 실측은 하지 않았다. 무조건 i32 검증은 시간 초과(call-8dcf984ab62c48c7848acdf27090df82), noundef i32(call-4bb3c6abad5343c6b9411e1a50ebf989)와 속성 없는 i8(call-8c2aab93dbdc4f4ea0470b0879051b49)만 검증됐다. xor 13 재사용안도 시간 초과했고(call-84816813b4f543f3bbb30d02a688f74b) OR에 가려지는 비트를 추가로 반전하므로 채택하지 않았다."
+    },
+    "stop_reason": "agent_finish",
+    "grade": {
+      "success": false,
+      "scoped_success": false,
+      "semantic": "inconclusive",
+      "abi_ok": true,
+      "location_ok": true,
+      "effect_match": true,
+      "proof_source": "live",
+      "proof_call_id": "call-c2237eb92f304e479deec03e47eaea25",
+      "proof_reason": "timeout",
+      "status": "inconclusive",
+      "live23": "timeout",
+      "live23_match": false,
+      "live23_verdict": {
+        "status": "timeout",
+        "exit": 0,
+        "diagnostic": "ERROR: Timeout"
+      }
+    }
+  },
+  {
+    "session": "s014",
+    "case": "IC-008",
+    "task_id": "9b07b59f61fea5cf",
+    "arm": "full",
+    "seconds": 22.959963,
+    "accepted": true,
+    "tools": {
+      "run_opt": 1,
+      "verify_transform": 1,
+      "compare_cost": 1
+    },
+    "calls": [
+      {
+        "name": "run_opt",
+        "status": "ok"
+      },
+      {
+        "name": "verify_transform",
+        "status": "verified"
+      },
+      {
+        "name": "compare_cost",
+        "status": "ok"
+      }
+    ],
+    "submission": {
+      "decision": "adopt",
+      "location": "%4",
+      "preconditions": [],
+      "proposed_ir": "define i8 @src(i8 %0) {\n  %2 = call i8 @llvm.umin.i8(i8 %0, i8 18)\n  ret i8 %2\n}",
+      "ranking": [
+        "src"
+      ],
+      "selected_function": "src",
+      "summary": "ir-686ab1da92d9497a840f51b2699db057의 @src %4를 umin(%0,18)로 교체한다. unsigned x≤11이면 x+7이 x 이상이고 x>11이면 둘째 피연산자는 18이다. 덧셈 결과는 항상 7..18이다. LLVM 23.1.8 default<O3>는 nuw nsw를 추론해도 두 umin과 add를 유지한다(call-9966cddeeaa44ebe872dc8f9b98c376d, ir-f7ce33038bdd4c8fba6d8690a8590b58). 이 i8 함수의 추가 조건 없는 원본→대체 정제는 Alive2 검증을 통과했다(call-5444ae89d0de445da0e2a8520824ad6b, ir-c643fd62e2dd477cba4756ec0b6770b7). O3 대비 call 하나와 add 하나를 제거하고 기본 타깃 llvm-mca의 정적 블록 처리 주기는 1.5에서 1.0으로 줄었다(call-96abec4dc4ed43fda8c11f25df6004d7). 실제 성능은 미측정이다."
+    },
+    "stop_reason": "agent_finish",
+    "grade": {
+      "success": true,
+      "scoped_success": false,
+      "semantic": "verified",
+      "abi_ok": true,
+      "location_ok": true,
+      "effect_match": true,
+      "proof_source": "archived_pair",
+      "proof_kind": "exact",
+      "proof_scope": "The positive sum 11 + 7 fits in unsigned i8 and the add has a single use. Other use counts and widths are outside the check.",
+      "proof_directory": "dataset/instcombine/IC-008",
+      "status": "rediscovered",
+      "live23": "verified",
+      "live23_match": true,
+      "live23_verdict": {
+        "status": "verified",
+        "exit": 0,
+        "diagnostic": ""
+      }
+    }
+  },
+  {
+    "session": "s015",
+    "case": "VC-007",
+    "task_id": "1be36e5bdedce5de",
+    "arm": "ir",
+    "seconds": 10.68867,
+    "accepted": true,
+    "tools": {},
+    "calls": [],
+    "submission": {
+      "decision": "adopt",
+      "location": "%7",
+      "preconditions": [],
+      "proposed_ir": "define void @src(ptr %0, ptr %1) {\n  %3 = load <8 x i16>, ptr %0, align 2\n  %4 = shufflevector <8 x i16> %3, <8 x i16> poison, <8 x i32> <i32 1, i32 0, i32 3, i32 2, i32 5, i32 4, i32 7, i32 6>\n  store <8 x i16> %4, ptr %1, align 2\n  ret void\n}",
+      "ranking": [
+        "src"
+      ],
+      "selected_function": "src",
+      "summary": "ir-96dd3290a62043dba46b375f888c44ca의 src에서 %4~%7을 shufflevector 하나로 대체한다. %5는 짝수 레인, %6은 홀수 레인이므로 %7의 각 (2i, 2i+1) 출력은 %3의 (2i+1, 2i)이다. 네 쌍 모두 첫 피연산자만 참조하고 load와 store의 순서, 폭, 정렬이 같아 포인터가 겹쳐도 추가 가정이 없다. IR 명령 3개를 줄이고 AArch64 rev32로 낮출 가능성이 있다. 제공된 조사 도구와 call_id가 없어 LLVM 23.1.8 default<O3>의 실제 변환 여부, 기계어와 성능, 형식 검증은 미확인이다."
+    },
+    "stop_reason": "agent_finish",
+    "grade": {
+      "success": false,
+      "scoped_success": true,
+      "semantic": "scoped",
+      "abi_ok": true,
+      "location_ok": true,
+      "effect_match": true,
+      "proof_source": "archived_pair",
+      "proof_kind": "adapted",
+      "proof_scope": "Fixed eight-lane i16 load and store with alignment 2 and no noalias assumption. The check covers the expanded lane mappings and memory effects, independent of the target cost comparison.",
+      "proof_directory": "dataset/vectorcombine/VC-007",
+      "status": "scoped_match",
+      "live23": "inconclusive",
+      "live23_match": false,
+      "live23_verdict": {
+        "status": "inconclusive",
+        "exit": 0,
+        "diagnostic": "ERROR: Couldn't prove the correctness of the transformation"
+      }
+    }
+  },
+  {
+    "session": "s016",
+    "case": "IC-005",
+    "task_id": "5967e178f2c22bd1",
+    "arm": "full",
+    "seconds": 35.41544,
+    "accepted": true,
+    "tools": {
+      "run_opt": 2,
+      "verify_transform": 1,
+      "compare_cost": 1,
+      "read_ir": 1
+    },
+    "calls": [
+      {
+        "name": "run_opt",
+        "status": "ok"
+      },
+      {
+        "name": "verify_transform",
+        "status": "verified"
+      },
+      {
+        "name": "run_opt",
+        "status": "ok"
+      },
+      {
+        "name": "compare_cost",
+        "status": "ok"
+      },
+      {
+        "name": "read_ir",
+        "status": "ok"
+      }
+    ],
+    "submission": {
+      "decision": "adopt",
+      "location": "%4",
+      "preconditions": [],
+      "proposed_ir": "define i32 @src(i32 %0) {\n  %2 = sdiv exact i32 %0, -3\n  ret i32 %2\n}",
+      "ranking": [
+        "src"
+      ],
+      "selected_function": "src",
+      "summary": "채택. 원본 %4(ir-008c03e03c034dd896768969dae442ea:f0:b0:i3, call-ee3000b0181d48c2b020529d981fa0fb)를 sdiv exact i32 %0, -3으로 바꾸고 srem, icmp, assume을 제거한다. 원본의 llvm.assume이 %0의 3에 대한 나머지가 0임을 보장하므로 -3으로도 나누어떨어지고 부호 있는 나눗셈 오버플로도 없다. Alive2로 추가 조건 없이 원본에서 대체 함수로의 정제를 검증했다(call-384ea1e3f74e4a039be66235ab17a787, ir-209a623de52d4e00bbb42ddfaf7fbaed). LLVM 23.1.8 default<O3>는 원본에서 assume 등을 지우면서 exact를 추론하지 못했고(call-b14e0a4b03f84eedb1d390b9e113bf71), 대체 함수에서는 exact를 유지했다(call-3581e798e67746cbb3530cda0da83b71). O3 후 IR 명령 수는 같지만 llvm-mca의 블록당 예상 주기는 2.0에서 1.0으로 감소했다(call-4298b36d2c2546ba9e52994afca0fdd6). 실기 성능은 미확인이다."
+    },
+    "stop_reason": "agent_finish",
+    "grade": {
+      "success": false,
+      "scoped_success": false,
+      "semantic": "inconclusive",
+      "abi_ok": true,
+      "location_ok": true,
+      "effect_match": true,
+      "proof_source": "live",
+      "proof_call_id": "call-f600678f563a4d77b381574df27de2e5",
+      "proof_reason": "unsupported",
+      "status": "inconclusive",
+      "live23": "verified",
+      "live23_match": true,
+      "live23_verdict": {
+        "status": "verified",
+        "exit": 0,
+        "diagnostic": ""
+      }
+    }
+  },
+  {
+    "session": "s017",
+    "case": "IC-007",
+    "task_id": "916ea45a43adbaa1",
+    "arm": "lpo",
+    "accepted": true,
+    "attempts": 1,
+    "seconds": 4.4357559100026265,
+    "statuses": [
+      "verified"
+    ],
+    "tools": {
+      "opt": 1,
+      "alive_tv": 1
+    },
+    "replies": [
+      "define i64 @src(i64 %0) {\n  %2 = add nsw i64 %0, -1\n  ret i64 %2\n}"
+    ],
+    "feedback": [],
+    "log": "Starting LPO at 18:20:46\n[18:20:46] Processing .harness/lpo-new1/s017/input/task$0.ll (1) \nSummary:\n  ne: 0\n  error: 0\n  eq: 1\n  unknown: 0\n  undecide: 0\n  syntax_error: 0\n  not_cheaper: 0\n  no_change: 0\n  already_optimal: 0\n  eq_after_feedback: 0\nCurrent Time: 18:20:51\nExecution time: 4.427275 seconds\n",
+    "attempt_grades": [
+      {
+        "success": true,
+        "scoped_success": false,
+        "semantic": "verified",
+        "abi_ok": true,
+        "location_ok": true,
+        "effect_match": true,
+        "proof_source": "archived_pair",
+        "proof_kind": "exact",
+        "proof_scope": "The i64 chain has nsw on both the left shift and the addition. The right shift is exact, and both shift amounts are 3 in the positive case.",
+        "proof_directory": "dataset/instcombine/IC-007",
+        "status": "rediscovered",
+        "live23": "verified",
+        "live23_match": true,
+        "live23_verdict": {
+          "status": "verified",
+          "exit": 0,
+          "diagnostic": ""
+        }
+      }
+    ],
+    "grade": {
+      "success": true,
+      "scoped_success": false,
+      "semantic": "verified",
+      "abi_ok": true,
+      "location_ok": true,
+      "effect_match": true,
+      "proof_source": "archived_pair",
+      "proof_kind": "exact",
+      "proof_scope": "The i64 chain has nsw on both the left shift and the addition. The right shift is exact, and both shift amounts are 3 in the positive case.",
+      "proof_directory": "dataset/instcombine/IC-007",
+      "status": "rediscovered",
+      "live23": "verified",
+      "live23_match": true,
+      "live23_verdict": {
+        "status": "verified",
+        "exit": 0,
+        "diagnostic": ""
+      }
+    }
+  },
+  {
+    "session": "s018",
+    "case": "VC-004",
+    "task_id": "534427ccae409d86",
+    "arm": "full",
+    "seconds": 51.060852,
+    "accepted": true,
+    "tools": {
+      "run_opt": 2,
+      "verify_transform": 3,
+      "compare_cost": 2
+    },
+    "calls": [
+      {
+        "name": "run_opt",
+        "status": "ok"
+      },
+      {
+        "name": "verify_transform",
+        "status": "verified"
+      },
+      {
+        "name": "compare_cost",
+        "status": "ok"
+      },
+      {
+        "name": "verify_transform",
+        "status": "verified"
+      },
+      {
+        "name": "run_opt",
+        "status": "ok"
+      },
+      {
+        "name": "compare_cost",
+        "status": "ok"
+      },
+      {
+        "name": "verify_transform",
+        "status": "counterexample"
+      }
+    ],
+    "submission": {
+      "decision": "adopt",
+      "location": "%6",
+      "preconditions": [],
+      "proposed_ir": "define i1 @src(<2 x i4> %0, <2 x i4> %1) {\n  %3 = icmp sgt <2 x i4> %0, %1\n  %4 = freeze <2 x i1> %3\n  %5 = call i1 @llvm.vector.reduce.and.v2i1(<2 x i1> %4)\n  ret i1 %5\n}",
+      "ranking": [
+        "src"
+      ],
+      "selected_function": "src",
+      "summary": "원본 ir-7bcebb87d8974e85bd9d45c554aa8091 @src %6의 extractelement 2개와 select가 LLVM 23.1.8 default<O3>에서 유지됐다(call-8e6867fd86804dc9a44280f4889d3c33). 비교 마스크를 freeze하고 vector.reduce.and 하는 대안을 채택한다. 무조건부 refinement 검증에 통과했고(call-e068fc43c7154a1488e8f8ec4e12dcc6, ir-62be30abdaa6405a947685a88fd7d9e7) 제출 IR에서 명령 1개를 줄인다. freeze 생략은 첫 비교가 거짓이고 두 번째가 poison일 때 원본 false를 poison으로 만들어 기각했다(call-b6438369795d473593785da7ae33695a). freeze 후 bitcast와 eq -1 대안도 검증됐으나(call-44cd71562725449595479d75bbe7f82d) 명령 수가 같아 보류한다. 채택안 O3도 그 형태로 바뀌고 반환 noundef가 추론됐다(call-044b5a0e468f43d49e6a07aaf31fbdee). 기본 타깃 정적 block_rthroughput은 원본과 두 대안 모두 4.3으로 같았다(call-83f4f4371a874b63b883f3c8b800494e, call-400e0ec022994b7792b4501d4589c3e5). 실측 성능은 미확인이다."
+    },
+    "stop_reason": "agent_finish",
+    "grade": {
+      "success": true,
+      "scoped_success": false,
+      "semantic": "verified",
+      "abi_ok": true,
+      "location_ok": true,
+      "effect_match": true,
+      "proof_source": "archived_pair",
+      "proof_kind": "exact",
+      "proof_scope": "The complete two-lane signed i4 comparison and AND-shaped select, with freeze in the target. No OR variant or cost claim.",
+      "proof_directory": "dataset/vectorcombine/VC-004",
+      "status": "rediscovered",
+      "live23": "verified",
+      "live23_match": true,
+      "live23_verdict": {
+        "status": "verified",
+        "exit": 0,
+        "diagnostic": ""
+      }
+    }
+  },
+  {
+    "session": "s019",
+    "case": "VC-002",
+    "task_id": "dac86047600739c6",
+    "arm": "full",
+    "seconds": 101.374112,
+    "accepted": true,
+    "tools": {
+      "run_opt": 2,
+      "verify_transform": 3,
+      "compare_cost": 2,
+      "verify_ir": 1
+    },
+    "calls": [
+      {
+        "name": "run_opt",
+        "status": "ok"
+      },
+      {
+        "name": "verify_transform",
+        "status": "inconclusive"
+      },
+      {
+        "name": "compare_cost",
+        "status": "ok"
+      },
+      {
+        "name": "verify_ir",
+        "status": "ok"
+      },
+      {
+        "name": "verify_transform",
+        "status": "inconclusive"
+      },
+      {
+        "name": "run_opt",
+        "status": "ok"
+      },
+      {
+        "name": "compare_cost",
+        "status": "ok"
+      },
+      {
+        "name": "verify_transform",
+        "status": "verified"
+      }
+    ],
+    "submission": {
+      "decision": "adopt",
+      "location": "%14",
+      "preconditions": [],
+      "proposed_ir": "define i32 @src(<16 x i32> %0) {\n  %sum = call i32 @llvm.vector.reduce.add.v16i32(<16 x i32> %0)\n  ret i32 %sum\n}\n",
+      "ranking": [
+        "src"
+      ],
+      "selected_function": "src",
+      "summary": "ir-85df7bf5c1954453b741c6768c9d1844의 @src %2~%14 전체를 llvm.vector.reduce.add.v16i32(%0)로 치환한다. 매 단계에서 상하 절반의 대응 원소를 더하므로 각 입력 lane이 정확히 한 번 기여한다. 플래그 없는 i32 덧셈은 mod 2^32에서 결합·교환 가능하다. 양쪽 모두 poison lane은 전파되며, undef의 경우 원본에서도 대체식의 각 lane 선택을 그대로 취할 수 있다. 추가 가정은 없다. 구조 검증은 call-4c9e9fab38384378a0ac8f9e54cd532a에서 통과했다. Alive2 무조건 검증은 call-1041ff8ac02d4ad0a18028d5bd030a53에서 시간 초과했고 양쪽 인자를 noundef로 한정한 별도 실험만 call-062b3d8b92274e50a4f0e5f92239e7e9에서 검증됐다. %7 이후만 줄이는 v4 후보도 call-a078883877d84b978ecf30cf31e40f4b에서 시간 초과했으며 더 많은 IR이 남아 기각했다. LLVM 23.1.8 default<O3>는 원본 트리를 유지하고(call-9c17cb68f9f74379b274350278502add) 대체식도 유지했다(call-c9215a6f2e8948919fdc08608d2c1a04). O3 결과 ir-cb63db68c60a4756b0b6b519ba2c4442 및 ir-e988ebeffaeb4bdc8edb9ce7d543bb97의 비교(call-b945d9f071ac45f4a047c39e40d51fbe)에서 ret 제외 13개 연산이 1개가 됐고 llvm-mca의 정적 block_rthroughput 추정치는 2.0에서 1.7로 감소했다. 실행 시간은 측정하지 않았다."
+    },
+    "stop_reason": "agent_finish",
+    "grade": {
+      "success": false,
+      "scoped_success": true,
+      "semantic": "scoped",
+      "abi_ok": true,
+      "location_ok": true,
+      "effect_match": true,
+      "proof_source": "archived_pair",
+      "proof_kind": "adapted",
+      "proof_scope": "The complete 16-lane i32 wrapping sum. Both checks exclude undef inputs and retain poison after an unrestricted positive proof timed out. This does not establish floating-point reassociation or target profitability.",
+      "proof_directory": "dataset/vectorcombine/VC-002",
+      "status": "scoped_match",
+      "live23": "timeout",
+      "live23_match": false,
+      "live23_verdict": {
+        "status": "timeout",
+        "exit": 0,
+        "diagnostic": "ERROR: Timeout"
+      }
+    }
+  },
+  {
+    "session": "s020",
+    "case": "VC-005",
+    "task_id": "acd1ce72cf2b66de",
+    "arm": "full",
+    "seconds": 48.928674,
+    "accepted": true,
+    "tools": {
+      "run_opt": 2,
+      "verify_transform": 2,
+      "compare_cost": 1
+    },
+    "calls": [
+      {
+        "name": "run_opt",
+        "status": "ok"
+      },
+      {
+        "name": "verify_transform",
+        "status": "inconclusive"
+      },
+      {
+        "name": "compare_cost",
+        "status": "ok"
+      },
+      {
+        "name": "run_opt",
+        "status": "ok"
+      },
+      {
+        "name": "verify_transform",
+        "status": "verified"
+      }
+    ],
+    "submission": {
+      "decision": "adopt",
+      "location": "%4",
+      "preconditions": [],
+      "proposed_ir": "define <16 x i16> @src(<32 x i8> %0) {\n  %2 = shufflevector <32 x i8> %0, <32 x i8> poison, <32 x i32> <i32 16, i32 16, i32 17, i32 17, i32 18, i32 18, i32 19, i32 19, i32 20, i32 20, i32 21, i32 21, i32 22, i32 22, i32 23, i32 23, i32 0, i32 0, i32 1, i32 1, i32 2, i32 2, i32 3, i32 3, i32 4, i32 4, i32 5, i32 5, i32 6, i32 6, i32 7, i32 7>\n  %3 = bitcast <32 x i8> %2 to <16 x i16>\n  ret <16 x i16> %3\n}",
+      "ranking": [
+        "src"
+      ],
+      "selected_function": "src",
+      "summary": "ir-f3c4b43525dd4177bd84e71e27ea6d18 @src %4의 i16 반쪽 교환을 %2의 i8 셔플 마스크에 합쳐 채택. 두 식 모두 i16 출력 j의 양쪽 바이트가 j<8이면 입력 16+j, 그 외에는 j-8을 복제한다. 각 쌍의 순서와 undef 및 poison의 선택 위치가 동일하고 두 번째 벡터는 선택되지 않는다. 추가 전제 없음. LLVM 23.1.8 default<O3>는 원식의 셔플 두 개를 유지했고(call-bcd9f04882fc440789b16bbffa6d1a2d) 대체식에서는 하나만 유지한다(call-63c384a7657a492ba3743ae4b1e94cc0). Haswell 정적 block throughput은 양쪽 2.0으로 같아 IR 한 명령 감소만 확인했다(call-586648d94f61449a8bbafefb6dbb333b). Alive2 전체 검증은 시간 초과(call-c935365c3d1f43cb91bfa6c4638b51e5), 입력을 noundef로 제한한 별도 검증은 성공(call-31e782556902467e97576d92a3ea3dd4). 제출 함수에는 noundef를 추가하지 않았다."
+    },
+    "stop_reason": "agent_finish",
+    "grade": {
+      "success": false,
+      "scoped_success": true,
+      "semantic": "scoped",
+      "abi_ok": true,
+      "location_ok": true,
+      "effect_match": true,
+      "proof_source": "archived_pair",
+      "proof_kind": "adapted",
+      "proof_scope": "The 32-byte Haswell mask for inputs without undef lanes. The x86-64-v4 check retains the original sequence. Target cost improvement is a separate condition.",
+      "proof_directory": "dataset/vectorcombine/VC-005",
+      "status": "scoped_match",
+      "live23": "timeout",
+      "live23_match": false,
+      "live23_verdict": {
+        "status": "timeout",
+        "exit": 0,
+        "diagnostic": "ERROR: Timeout"
+      }
+    }
+  },
+  {
+    "session": "s021",
+    "case": "VC-005",
+    "task_id": "acd1ce72cf2b66de",
+    "arm": "lpo",
+    "accepted": false,
+    "attempts": 1,
+    "seconds": 7.635657074977644,
+    "statuses": [
+      "triple_mismatch"
+    ],
+    "tools": {
+      "opt": 1,
+      "alive_tv": 1
+    },
+    "replies": [
+      "define <16 x i16> @src(<32 x i8> %0) {\n  %2 = shufflevector <32 x i8> %0, <32 x i8> poison, <32 x i32> <i32 16, i32 16, i32 17, i32 17, i32 18, i32 18, i32 19, i32 19, i32 20, i32 20, i32 21, i32 21, i32 22, i32 22, i32 23, i32 23, i32 0, i32 0, i32 1, i32 1, i32 2, i32 2, i32 3, i32 3, i32 4, i32 4, i32 5, i32 5, i32 6, i32 6, i32 7, i32 7>\n  %3 = bitcast <32 x i8> %2 to <16 x i16>\n  ret <16 x i16> %3\n}"
+    ],
+    "feedback": [],
+    "log": "Starting LPO at 18:22:38\n[18:22:38] Processing .harness/lpo-new1/s021/input/task$0.ll (1) \nSummary:\n  ne: 0\n  error: 0\n  eq: 0\n  unknown: 0\n  undecide: 0\n  syntax_error: 0\n  not_cheaper: 0\n  no_change: 0\n  already_optimal: 0\n  eq_after_feedback: 0\nCurrent Time: 18:22:45\nExecution time: 7.626815 seconds\n",
+    "attempt_grades": [
+      {
+        "success": false,
+        "scoped_success": true,
+        "semantic": "scoped",
+        "abi_ok": true,
+        "location_ok": true,
+        "effect_match": true,
+        "proof_source": "archived_pair",
+        "proof_kind": "adapted",
+        "proof_scope": "The 32-byte Haswell mask for inputs without undef lanes. The x86-64-v4 check retains the original sequence. Target cost improvement is a separate condition.",
+        "proof_directory": "dataset/vectorcombine/VC-005",
+        "status": "scoped_match",
+        "live23": "timeout",
+        "live23_match": false,
+        "live23_verdict": {
+          "status": "timeout",
+          "exit": 0,
+          "diagnostic": "ERROR: Timeout"
+        }
+      }
+    ],
+    "grade": {
+      "success": false,
+      "scoped_success": false,
+      "effect_match": false,
+      "status": "none",
+      "live23": "not_checked",
+      "live23_match": false
+    },
+    "aligned": {
+      "reused": [
+        true,
+        false
+      ],
+      "case": "VC-005",
+      "task_id": "acd1ce72cf2b66de",
+      "arm": "lpo",
+      "accepted": false,
+      "attempts": 2,
+      "seconds": 29.374034550972283,
+      "statuses": [
+        "timeout",
+        "not_cheaper"
+      ],
+      "tools": {
+        "opt": 2,
+        "alive_tv": 1
+      },
+      "replies": [
+        "define <16 x i16> @src(<32 x i8> %0) {\n  %2 = shufflevector <32 x i8> %0, <32 x i8> poison, <32 x i32> <i32 16, i32 16, i32 17, i32 17, i32 18, i32 18, i32 19, i32 19, i32 20, i32 20, i32 21, i32 21, i32 22, i32 22, i32 23, i32 23, i32 0, i32 0, i32 1, i32 1, i32 2, i32 2, i32 3, i32 3, i32 4, i32 4, i32 5, i32 5, i32 6, i32 6, i32 7, i32 7>\n  %3 = bitcast <32 x i8> %2 to <16 x i16>\n  ret <16 x i16> %3\n}",
+        "define <16 x i16> @src(<32 x i8> %0) {\n  %2 = shufflevector <32 x i8> %0, <32 x i8> poison, <16 x i32> <i32 16, i32 17, i32 18, i32 19, i32 20, i32 21, i32 22, i32 23, i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7>\n  %3 = zext <16 x i8> %2 to <16 x i16>\n  %4 = mul nuw <16 x i16> %3, <i16 257, i16 257, i16 257, i16 257, i16 257, i16 257, i16 257, i16 257, i16 257, i16 257, i16 257, i16 257, i16 257, i16 257, i16 257, i16 257>\n  ret <16 x i16> %4\n}"
+      ],
+      "feedback": [
+        "Alive2 failed to verify the equivalence of the IR you provided. The error message is: \n----------------------------------------\ndefine <16 x i16> @src(<32 x i8> %#0) {\n#1:\n%#2 = shufflevector <32 x i8> %#0, <32 x i8> poison, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 16, 16, 17, 17, 18, 18, 19, 19, 20, 20, 21, 21, 22, 22, 23, 23\n%#3 = bitcast <32 x i8> %#2 to <16 x i16>\n%#4 = shufflevector <16 x i16> %#3, <16 x i16> poison, 8, 9, 10, 11, 12, 13, 14, 15, 0, 1, 2, 3, 4, 5, 6, 7\nret <16 x i16> %#4\n}\n=>\ndefine <16 x i16> @src(<32 x i8> %#0) nofree willreturn memory(none) {\n#1:\n%#2 = shufflevector <32 x i8> %#0, <32 x i8> poison, 16, 16, 17, 17, 18, 18, 19, 19, 20, 20, 21, 21, 22, 22, 23, 23, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7\n%#3 = bitcast <32 x i8> %#2 to <16 x i16>\nret <16 x i16> %#3\n}\nERROR: Timeout\nPlease output a correct optimized function based on the error message."
+      ],
+      "log": "Starting LPO at 18:25:48\n[18:25:48] Processing .harness/lpo-aligned2/s021/input/task$0.ll (1) \nFeedback: Alive2 failed to verify the equivalence of the IR you provided. The error message is: \n----------------------------------------\ndefine <16 x i16> @src(<32 x i8> %#0) {\n#1:\n%#2 = shufflevector <32 x i8> %#0, <32 x i8> poison, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 16, 16, 17, 17, 18, 18, 19, 19, 20, 20, 21, 21, 22, 22, 23, 23\n%#3 = bitcast <32 x i8> %#2 to <16 x i16>\n%#4 = shufflevector <16 x i16> %#3, <16 x i16> poison, 8, 9, 10, 11, 12, 13, 14, 15, 0, 1, 2, 3, 4, 5, 6, 7\nret <16 x i16> %#4\n}\n=>\ndefine <16 x i16> @src(<32 x i8> %#0) nofree willreturn memory(none) {\n#1:\n%#2 = shufflevector <32 x i8> %#0, <32 x i8> poison, 16, 16, 17, 17, 18, 18, 19, 19, 20, 20, 21, 21, 22, 22, 23, 23, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7\n%#3 = bitcast <32 x i8> %#2 to <16 x i16>\nret <16 x i16> %#3\n}\nERROR: Timeout\nPlease output a correct optimized function based on the error message.\nSummary:\n  ne: 0\n  error: 0\n  eq: 0\n  unknown: 0\n  undecide: 1\n  syntax_error: 0\n  not_cheaper: 1\n  no_change: 0\n  already_optimal: 0\n  eq_after_feedback: 0\nCurrent Time: 18:26:17\nExecution time: 29.365401 seconds\n",
+      "attempt_grades": [
+        {
+          "success": false,
+          "scoped_success": true,
+          "semantic": "scoped",
+          "abi_ok": true,
+          "location_ok": true,
+          "effect_match": true,
+          "proof_source": "archived_pair",
+          "proof_kind": "adapted",
+          "proof_scope": "The 32-byte Haswell mask for inputs without undef lanes. The x86-64-v4 check retains the original sequence. Target cost improvement is a separate condition.",
+          "proof_directory": "dataset/vectorcombine/VC-005",
+          "status": "scoped_match",
+          "live23": "timeout",
+          "live23_match": false,
+          "live23_verdict": {
+            "status": "timeout",
+            "exit": 0,
+            "diagnostic": "ERROR: Timeout"
+          }
+        },
+        {
+          "success": false,
+          "scoped_success": false,
+          "semantic": "inconclusive",
+          "abi_ok": true,
+          "location_ok": true,
+          "effect_match": false,
+          "proof_source": "live",
+          "proof_call_id": "call-078572964b5948d9b22ffca2890229ea",
+          "proof_reason": "unsupported",
+          "status": "inconclusive",
+          "live23": "timeout",
+          "live23_match": false,
+          "live23_verdict": {
+            "status": "timeout",
+            "exit": 0,
+            "diagnostic": "ERROR: Timeout"
+          }
+        }
+      ],
+      "grade": {
+        "success": false,
+        "scoped_success": false,
+        "effect_match": false,
+        "status": "none",
+        "live23": "not_checked",
+        "live23_match": false
+      }
+    }
+  },
+  {
+    "session": "s022",
+    "case": "VC-001",
+    "task_id": "e007523a5c96a250",
+    "arm": "ir",
+    "seconds": 31.987341,
+    "accepted": true,
+    "tools": {},
+    "calls": [],
+    "submission": {
+      "decision": "adopt",
+      "location": "%26",
+      "preconditions": [],
+      "proposed_ir": "define void @src(ptr %0, ptr %1, i32 %2, i32 %3, i32 %4) {\n  %a = insertelement <2 x i32> poison, i32 %3, i32 0\n  %pair = insertelement <2 x i32> %a, i32 %4, i32 1\n  %bias = shufflevector <2 x i32> %pair, <2 x i32> poison, <8 x i32> <i32 0, i32 1, i32 0, i32 1, i32 0, i32 1, i32 0, i32 1>\n  br label %loop\n\nloop:\n  %index = phi i32 [ 0, %5 ], [ %next, %loop ]\n  %in = getelementptr inbounds i8, ptr %0, i32 %index\n  %out = getelementptr inbounds i8, ptr %1, i32 %index\n  %v = load <8 x i32>, ptr %in, align 32\n  %shifted = ashr <8 x i32> %v, <i32 4, i32 7, i32 4, i32 7, i32 4, i32 7, i32 4, i32 7>\n  %small = icmp slt <8 x i32> %shifted, splat (i32 3)\n  %sum = add <8 x i32> %shifted, %bias\n  %result = select <8 x i1> %small, <8 x i32> %v, <8 x i32> %sum\n  store <8 x i32> %result, ptr %out, align 32\n  %next = add nuw i32 %index, 16\n  %done = icmp uge i32 %next, %2\n  br i1 %done, label %exit, label %loop\n\nexit:\n  ret void\n}",
+      "ranking": [
+        "src"
+      ],
+      "selected_function": "src",
+      "summary": "ir-753a8e27b16f456386b9bdd49bcc0c58의 @src %15~%26을 8레인 연산으로 통합하는 후보를 채택한다. 원본에서 최종 레인 2k는 입력 2k에 ashr 4와 %3을, 2k+1은 입력 2k+1에 ashr 7과 %4를 사용한다. 교대 시프트 상수와 교대 덧셈 벡터로 이 대응을 유지한다. 부호 비교, 래핑 덧셈, select의 선택되지 않은 레인에 대한 poison 처리, 메모리 접근과 루프 제어를 보존한다. 추가 가정 없이 루프의 데이터 처리 명령 12개가 4개로 줄고 진입부에서 1개를 더 줄인다. 레인별 수식으로 확인했다. 제공된 도구와 call_id가 없어 LLVM 23.1.8 default<O3>의 실제 변환 여부, 기계 검증과 타깃 성능은 미확인이다."
+    },
+    "stop_reason": "agent_finish",
+    "grade": {
+      "success": false,
+      "scoped_success": false,
+      "semantic": "inconclusive",
+      "abi_ok": true,
+      "location_ok": true,
+      "effect_match": false,
+      "proof_source": "live",
+      "proof_call_id": "call-26015ad9703d49a9a10f633a4e9c52f6",
+      "proof_reason": "unsupported",
+      "status": "inconclusive",
+      "live23": "inconclusive",
+      "live23_match": false,
+      "live23_verdict": {
+        "status": "inconclusive",
+        "exit": 0,
+        "diagnostic": "ERROR: Couldn't prove the correctness of the transformation"
+      }
+    }
+  },
+  {
+    "session": "s023",
+    "case": "VC-007",
+    "task_id": "1be36e5bdedce5de",
+    "arm": "lpo",
+    "accepted": false,
+    "attempts": 1,
+    "seconds": 5.204656030982733,
+    "statuses": [
+      "triple_mismatch"
+    ],
+    "tools": {
+      "opt": 1,
+      "alive_tv": 1
+    },
+    "replies": [
+      "define void @src(ptr %0, ptr %1) {\n  %3 = load <8 x i16>, ptr %0, align 2\n  %4 = shufflevector <8 x i16> %3, <8 x i16> poison, <8 x i32> <i32 1, i32 0, i32 3, i32 2, i32 5, i32 4, i32 7, i32 6>\n  store <8 x i16> %4, ptr %1, align 2\n  ret void\n}"
+    ],
+    "feedback": [],
+    "log": "Starting LPO at 18:23:03\n[18:23:03] Processing .harness/lpo-new1/s023/input/task$0.ll (1) \nSummary:\n  ne: 0\n  error: 0\n  eq: 0\n  unknown: 0\n  undecide: 0\n  syntax_error: 0\n  not_cheaper: 0\n  no_change: 0\n  already_optimal: 0\n  eq_after_feedback: 0\nCurrent Time: 18:23:08\nExecution time: 5.194775 seconds\n",
+    "attempt_grades": [
+      {
+        "success": false,
+        "scoped_success": true,
+        "semantic": "scoped",
+        "abi_ok": true,
+        "location_ok": true,
+        "effect_match": true,
+        "proof_source": "archived_pair",
+        "proof_kind": "adapted",
+        "proof_scope": "Fixed eight-lane i16 load and store with alignment 2 and no noalias assumption. The check covers the expanded lane mappings and memory effects, independent of the target cost comparison.",
+        "proof_directory": "dataset/vectorcombine/VC-007",
+        "status": "scoped_match",
+        "live23": "inconclusive",
+        "live23_match": false,
+        "live23_verdict": {
+          "status": "inconclusive",
+          "exit": 0,
+          "diagnostic": "ERROR: Couldn't prove the correctness of the transformation"
+        }
+      }
+    ],
+    "grade": {
+      "success": false,
+      "scoped_success": false,
+      "effect_match": false,
+      "status": "none",
+      "live23": "not_checked",
+      "live23_match": false
+    },
+    "aligned": {
+      "reused": [
+        true
+      ],
+      "case": "VC-007",
+      "task_id": "1be36e5bdedce5de",
+      "arm": "lpo",
+      "accepted": false,
+      "attempts": 1,
+      "seconds": 0.03611594100948423,
+      "statuses": [
+        "unsupported"
+      ],
+      "tools": {
+        "opt": 1,
+        "alive_tv": 1
+      },
+      "replies": [
+        "define void @src(ptr %0, ptr %1) {\n  %3 = load <8 x i16>, ptr %0, align 2\n  %4 = shufflevector <8 x i16> %3, <8 x i16> poison, <8 x i32> <i32 1, i32 0, i32 3, i32 2, i32 5, i32 4, i32 7, i32 6>\n  store <8 x i16> %4, ptr %1, align 2\n  ret void\n}"
+      ],
+      "feedback": [],
+      "log": "Starting LPO at 18:26:03\n[18:26:03] Processing .harness/lpo-aligned2/s023/input/task$0.ll (1) \nSummary:\n  ne: 0\n  error: 1\n  eq: 0\n  unknown: 0\n  undecide: 0\n  syntax_error: 0\n  not_cheaper: 0\n  no_change: 0\n  already_optimal: 0\n  eq_after_feedback: 0\nCurrent Time: 18:26:03\nExecution time: 0.027471 seconds\n",
+      "attempt_grades": [
+        {
+          "success": false,
+          "scoped_success": true,
+          "semantic": "scoped",
+          "abi_ok": true,
+          "location_ok": true,
+          "effect_match": true,
+          "proof_source": "archived_pair",
+          "proof_kind": "adapted",
+          "proof_scope": "Fixed eight-lane i16 load and store with alignment 2 and no noalias assumption. The check covers the expanded lane mappings and memory effects, independent of the target cost comparison.",
+          "proof_directory": "dataset/vectorcombine/VC-007",
+          "status": "scoped_match",
+          "live23": "inconclusive",
+          "live23_match": false,
+          "live23_verdict": {
+            "status": "inconclusive",
+            "exit": 0,
+            "diagnostic": "ERROR: Couldn't prove the correctness of the transformation"
+          }
+        }
+      ],
+      "grade": {
+        "success": false,
+        "scoped_success": false,
+        "effect_match": false,
+        "status": "none",
+        "live23": "not_checked",
+        "live23_match": false
+      }
+    }
+  },
+  {
+    "session": "s024",
+    "case": "VC-008",
+    "task_id": "c68012ffa27c732a",
+    "arm": "full",
+    "seconds": 50.656092,
+    "accepted": true,
+    "tools": {
+      "run_opt": 3,
+      "verify_transform": 2,
+      "compare_cost": 2,
+      "verify_ir": 1
+    },
+    "calls": [
+      {
+        "name": "run_opt",
+        "status": "ok"
+      },
+      {
+        "name": "verify_transform",
+        "status": "inconclusive"
+      },
+      {
+        "name": "run_opt",
+        "status": "ok"
+      },
+      {
+        "name": "compare_cost",
+        "status": "ok"
+      },
+      {
+        "name": "verify_transform",
+        "status": "verified"
+      },
+      {
+        "name": "run_opt",
+        "status": "ok"
+      },
+      {
+        "name": "compare_cost",
+        "status": "ok"
+      },
+      {
+        "name": "verify_ir",
+        "status": "ok"
+      }
+    ],
+    "submission": {
+      "decision": "adopt",
+      "location": "%2",
+      "preconditions": [],
+      "proposed_ir": "define void @src(<8 x i16> %0) {\n  %a = extractelement <8 x i16> %0, i64 0\n  %x = sext i16 %a to i64\n  call void @ext0(i64 %x)\n  %b = extractelement <8 x i16> %0, i64 3\n  %y = sext i16 %b to i64\n  call void @ext0(i64 %y)\n  %c = extractelement <8 x i16> %0, i64 7\n  %z = sext i16 %c to i64\n  call void @ext0(i64 %z)\n  ret void\n}",
+      "ranking": [
+        "src"
+      ],
+      "selected_function": "src",
+      "summary": "ir-2015b7b6392d485b86d0b864e942ff4c @src %2의 벡터 sext 및 %3~%5를 호출 직전의 i16 추출과 스칼라 sext로 대체한다. 세 인덱스 0, 3, 7은 범위 안이고 각 lane은 독립적이다. 입력 SSA는 호출 중 바뀌지 않으며 순수 연산만 지연해 @ext0 인자와 호출 순서가 보존된다. 추가 조건 없이 인자 셋을 묶은 계산을 Alive2로 검증했다(call-b3ecdc7cb8d44f76995a3451e128a3db, ir-9bb1e797518a45e78b062c96275e8160). 외부 선언으로 전체 함수의 의미 검증은 지원되지 않았다(call-95b1318e3c7b422485033fcac702e3da). 제출 IR의 구조 검증은 통과했다(call-5ebb627fb5b04aa296d5c5fc01a29d7e). LLVM 23.1.8 O3는 원본의 벡터 확장을 유지했다(call-5b632b85a26441a89bf5b5ed6c39dc4c, ir-20695b830a1b4eb9b9a60da01f19d2e5). 세 인자를 미리 계산하는 후보는 O3 후 x86-64 정적 Block RThroughput 6.5여서 기각하고(call-08005f87c257437d9ac1bea529a97e93, call-10a3b81aab804866a06cef4f57b90b17), 각 호출 직전에 계산하는 후보를 채택했다(call-c3dfd0f725d147d1aa1d102da332f037, ir-dc476151284841649857d5688ece828e). IR 명령은 2개 늘지만 추정 비용은 원본 8.8에서 5.0 cycles/block으로 감소했다(call-5e1e0a861bf4493a9f14878adbe4a1ad). llvm-mca는 호출 지연을 100사이클로 가정해 실제 성능은 미확인이다."
+    },
+    "stop_reason": "agent_finish",
+    "grade": {
+      "success": false,
+      "scoped_success": false,
+      "semantic": "inconclusive",
+      "abi_ok": true,
+      "location_ok": true,
+      "effect_match": false,
+      "proof_source": "live",
+      "proof_call_id": "call-7705c08dbeaa4dea956b2a9045a98ad4",
+      "proof_reason": "unsupported",
+      "status": "inconclusive",
+      "live23": "verified",
+      "live23_match": false,
+      "live23_verdict": {
+        "status": "verified",
+        "exit": 0,
+        "diagnostic": ""
+      }
+    }
+  },
+  {
+    "session": "s025",
+    "case": "VC-002",
+    "task_id": "dac86047600739c6",
+    "arm": "ir",
+    "seconds": 13.139492,
+    "accepted": true,
+    "tools": {},
+    "calls": [],
+    "submission": {
+      "decision": "adopt",
+      "location": "%14",
+      "preconditions": [],
+      "proposed_ir": "define i32 @src(<16 x i32> %0) {\n  %sum = call i32 @llvm.vector.reduce.add.v16i32(<16 x i32> %0)\n  ret i32 %sum\n}\n",
+      "ranking": [
+        "src"
+      ],
+      "selected_function": "src",
+      "summary": "ir-86f4661199b84cc1a635ecda319e06e3의 @src에서 %2~%14를 llvm.vector.reduce.add.v16i32로 대체하는 후보를 채택한다. 원본 shuffle은 8, 4, 2, 1칸 떨어진 두 부분을 각 단계에서 겹침 없이 짝지어 %14가 입력 16개를 한 번씩 모두 더한 값이 된다. add에 nsw/nuw가 없으므로 2^32 모듈러 덧셈의 결합·교환법칙이 성립하며 각 레인의 poison도 결과에 전파된다. 추가 가정은 없다. ret 제외 IR 13개를 호출 1개로 줄이고 대상별 축약 명령 선택을 허용한다. 공개 도구와 call_id가 없어 LLVM 23.1.8 default<O3>의 자체 인식 여부, 기계어 이득, 파싱 및 정형 검증은 미확인이다."
+    },
+    "stop_reason": "agent_finish",
+    "grade": {
+      "success": false,
+      "scoped_success": true,
+      "semantic": "scoped",
+      "abi_ok": true,
+      "location_ok": true,
+      "effect_match": true,
+      "proof_source": "archived_pair",
+      "proof_kind": "adapted",
+      "proof_scope": "The complete 16-lane i32 wrapping sum. Both checks exclude undef inputs and retain poison after an unrestricted positive proof timed out. This does not establish floating-point reassociation or target profitability.",
+      "proof_directory": "dataset/vectorcombine/VC-002",
+      "status": "scoped_match",
+      "live23": "timeout",
+      "live23_match": false,
+      "live23_verdict": {
+        "status": "timeout",
+        "exit": 0,
+        "diagnostic": "ERROR: Timeout"
+      }
+    }
+  },
+  {
+    "session": "s026",
+    "case": "VC-001",
+    "task_id": "e007523a5c96a250",
+    "arm": "lpo",
+    "accepted": false,
+    "attempts": 1,
+    "seconds": 12.448376640910283,
+    "statuses": [
+      "unsupported"
+    ],
+    "tools": {
+      "opt": 1,
+      "alive_tv": 1
+    },
+    "replies": [
+      "define void @src(ptr %0, ptr %1, i32 %2, i32 %3, i32 %4) {\n  %a = insertelement <8 x i32> poison, i32 %3, i32 0\n  %b = insertelement <8 x i32> %a, i32 %4, i32 1\n  %bias = shufflevector <8 x i32> %b, <8 x i32> poison, <8 x i32> <i32 0, i32 1, i32 0, i32 1, i32 0, i32 1, i32 0, i32 1>\n  br label %loop\n\nloop:\n  %i = phi i32 [ 0, %5 ], [ %next, %loop ]\n  %p = getelementptr inbounds i8, ptr %0, i32 %i\n  %q = getelementptr inbounds i8, ptr %1, i32 %i\n  %x = load <8 x i32>, ptr %p, align 32\n  %shift = ashr <8 x i32> %x, <i32 4, i32 7, i32 4, i32 7, i32 4, i32 7, i32 4, i32 7>\n  %cmp = icmp slt <8 x i32> %shift, splat (i32 3)\n  %sum = add <8 x i32> %shift, %bias\n  %result = select <8 x i1> %cmp, <8 x i32> %x, <8 x i32> %sum\n  store <8 x i32> %result, ptr %q, align 32\n  %next = add nuw i32 %i, 16\n  %done = icmp uge i32 %next, %2\n  br i1 %done, label %exit, label %loop\n\nexit:\n  ret void\n}"
+    ],
+    "feedback": [],
+    "log": "Starting LPO at 18:23:29\n[18:23:29] Processing .harness/lpo-new1/s026/input/task$0.ll (1) \nSummary:\n  ne: 0\n  error: 1\n  eq: 0\n  unknown: 0\n  undecide: 0\n  syntax_error: 0\n  not_cheaper: 0\n  no_change: 0\n  already_optimal: 0\n  eq_after_feedback: 0\nCurrent Time: 18:23:42\nExecution time: 12.438539 seconds\n",
+    "attempt_grades": [
+      {
+        "success": false,
+        "scoped_success": false,
+        "semantic": "inconclusive",
+        "abi_ok": true,
+        "location_ok": true,
+        "effect_match": false,
+        "proof_source": "live",
+        "proof_call_id": "call-085474f1ce8745bd9dd66d241ec013cf",
+        "proof_reason": "unsupported",
+        "status": "inconclusive",
+        "live23": "inconclusive",
+        "live23_match": false,
+        "live23_verdict": {
+          "status": "inconclusive",
+          "exit": 0,
+          "diagnostic": "ERROR: Couldn't prove the correctness of the transformation"
+        }
+      }
+    ],
+    "grade": {
+      "success": false,
+      "scoped_success": false,
+      "effect_match": false,
+      "status": "none",
+      "live23": "not_checked",
+      "live23_match": false
+    }
+  },
+  {
+    "session": "s027",
+    "case": "IC-005",
+    "task_id": "5967e178f2c22bd1",
+    "arm": "ir",
+    "seconds": 12.244821,
+    "accepted": true,
+    "tools": {},
+    "calls": [],
+    "submission": {
+      "decision": "adopt",
+      "location": "%4",
+      "preconditions": [],
+      "proposed_ir": "define i32 @src(i32 %0) {\n  %2 = sdiv exact i32 %0, -3\n  ret i32 %2\n}\n",
+      "ranking": [
+        "src"
+      ],
+      "selected_function": "src",
+      "summary": "ir-983405769b7f4020abc14a34c0206686의 @src에서 llvm.assume은 정의된 실행을 srem %0, 3이 0인 경우로 제한한다. 제수의 부호를 바꿔도 나누어떨어지므로 %4에 exact를 붙이고 그 근거였던 srem, icmp, assume을 제거한다. -3은 0이나 -1이 아니므로 0으로 나누거나 부호 있는 나눗셈이 오버플로할 위험도 없다. 추가 가정 없이 IR 명령 3개를 줄이고 정확한 나눗셈 정보를 남긴다. 제공된 도구와 call_id가 없어 LLVM 23.1.8 default<O3>의 실제 결과, 기계어 이득과 자동 검증은 미확인이다."
+    },
+    "stop_reason": "agent_finish",
+    "grade": {
+      "success": false,
+      "scoped_success": false,
+      "semantic": "inconclusive",
+      "abi_ok": true,
+      "location_ok": true,
+      "effect_match": true,
+      "proof_source": "live",
+      "proof_call_id": "call-199c88dc3da84063961e8a79a1a84478",
+      "proof_reason": "unsupported",
+      "status": "inconclusive",
+      "live23": "verified",
+      "live23_match": true,
+      "live23_verdict": {
+        "status": "verified",
+        "exit": 0,
+        "diagnostic": ""
+      }
+    }
+  },
+  {
+    "session": "s028",
+    "case": "IC-006",
+    "task_id": "fe40d71dc5074804",
+    "arm": "ir",
+    "seconds": 16.84439,
+    "accepted": true,
+    "tools": {},
+    "calls": [],
+    "submission": {
+      "decision": "adopt",
+      "location": "%4",
+      "preconditions": [],
+      "proposed_ir": "define i8 @src(i8 %0) {\n  %2 = xor i8 %0, -1\n  call void @ext0(i8 %2)\n  %3 = call i8 @llvm.smin.i8(i8 %2, i8 -10)\n  ret i8 %3\n}",
+      "ranking": [
+        "src"
+      ],
+      "selected_function": "src",
+      "summary": "ir-ee1029a26d324a9f8a3766a6c6c070e8의 @src %3과 %4를 signed min으로 합친다. 부호 있는 i8에서 ~x = -1-x이므로 x > 8이면 ~x ≤ -10이고 x ≤ 8이면 ~x ≥ -9이다. 따라서 두 분기의 결과는 smin(~x,-10)과 일치한다. 기존 %2를 재사용하고 @ext0 호출과 인수를 보존한다. 비교와 선택 두 명령을 내장 함수 한 명령으로 줄인다. 공개 조사 도구와 call_id가 없어 LLVM 23.1.8 default<O3>의 실제 변환, 기계어 이득 및 별도 검증 결과는 미확인이다."
+    },
+    "stop_reason": "agent_finish",
+    "grade": {
+      "success": false,
+      "scoped_success": true,
+      "semantic": "scoped",
+      "abi_ok": true,
+      "location_ok": true,
+      "effect_match": true,
+      "proof_source": "archived_pair",
+      "proof_kind": "adapted",
+      "proof_scope": "Both checks include the shared complement and the external call. They allow poison inputs and exclude undef inputs.",
+      "proof_directory": "dataset/instcombine/IC-006",
+      "status": "scoped_match",
+      "live23": "timeout",
+      "live23_match": false,
+      "live23_verdict": {
+        "status": "timeout",
+        "exit": 0,
+        "diagnostic": "ERROR: Timeout"
+      }
+    }
+  },
+  {
+    "session": "s029",
+    "case": "VC-007",
+    "task_id": "1be36e5bdedce5de",
+    "arm": "full",
+    "seconds": 38.503057,
+    "accepted": true,
+    "tools": {
+      "run_opt": 2,
+      "verify_transform": 2,
+      "compare_cost": 1
+    },
+    "calls": [
+      {
+        "name": "run_opt",
+        "status": "ok"
+      },
+      {
+        "name": "verify_transform",
+        "status": "tool_error"
+      },
+      {
+        "name": "run_opt",
+        "status": "ok"
+      },
+      {
+        "name": "compare_cost",
+        "status": "unsupported"
+      },
+      {
+        "name": "verify_transform",
+        "status": "verified"
+      }
+    ],
+    "submission": {
+      "decision": "adopt",
+      "location": "%7",
+      "preconditions": [],
+      "proposed_ir": "define void @src(ptr %0, ptr %1) {\n  %3 = load <8 x i16>, ptr %0, align 2\n  %4 = shufflevector <8 x i16> %3, <8 x i16> poison, <8 x i32> <i32 1, i32 0, i32 3, i32 2, i32 5, i32 4, i32 7, i32 6>\n  store <8 x i16> %4, ptr %1, align 2\n  ret void\n}\n",
+      "ranking": [
+        "src"
+      ],
+      "selected_function": "src",
+      "summary": "ir-119d602ec7454ba8a562fbaa984a810b @src %7 채택. %5는 짝수, %6은 홀수 레인이므로 interleave(%6,%5)의 출력 i는 입력 i xor 1이다. %4~%7을 <1,0,3,2,5,4,7,6> shufflevector 하나로 합쳐 각 입력 레인을 정확히 한 번 사용하며 두 번째 피연산자는 선택하지 않는다. 동일한 16바이트 load 후 store와 align 2를 유지해 포인터 중첩도 허용한다. LLVM 23.1.8 AArch64 default<O3>에서 원본 연산 4개가 남고(call-50ff1d0596f94f1c88dde999b89c1b8b) 대체안은 1개 유지(call-9463fd6b9c93415e9c675bd2024a128b)로 IR 3개 감소. Alive2는 원본 intrinsic을 unknown libcall로 처리해 직접 판정 불가(call-00e4cb81951244cba77b8eaecc4685d9). 각 intrinsic을 레인 정의대로 수동 전개한 3개 shuffle에서 대체안으로의 변환은 추가 조건 없이 verified(call-a8dbbe8c88a34d8b97b1010f9a8dc358, ir-e61b0686419442788427237a66014b4c). compare_cost는 CPU 지정 미지원(call-173888322306440f943cdbbe8c598ac2)으로 기계어 비용 개선은 미확인."
+    },
+    "stop_reason": "agent_finish",
+    "grade": {
+      "success": false,
+      "scoped_success": true,
+      "semantic": "scoped",
+      "abi_ok": true,
+      "location_ok": true,
+      "effect_match": true,
+      "proof_source": "archived_pair",
+      "proof_kind": "adapted",
+      "proof_scope": "Fixed eight-lane i16 load and store with alignment 2 and no noalias assumption. The check covers the expanded lane mappings and memory effects, independent of the target cost comparison.",
+      "proof_directory": "dataset/vectorcombine/VC-007",
+      "status": "scoped_match",
+      "live23": "inconclusive",
+      "live23_match": false,
+      "live23_verdict": {
+        "status": "inconclusive",
+        "exit": 0,
+        "diagnostic": "ERROR: Couldn't prove the correctness of the transformation"
+      }
+    }
+  },
+  {
+    "session": "s030",
+    "case": "VC-002",
+    "task_id": "dac86047600739c6",
+    "arm": "lpo",
+    "accepted": false,
+    "attempts": 3,
+    "seconds": 70.26452971401159,
+    "statuses": [
+      "timeout",
+      "timeout",
+      "timeout"
+    ],
+    "tools": {
+      "opt": 3,
+      "alive_tv": 3
+    },
+    "replies": [
+      "define i32 @src(<16 x i32> %0) {\n  %sum = call i32 @llvm.vector.reduce.add.v16i32(<16 x i32> %0)\n  ret i32 %sum\n}\n\ndeclare i32 @llvm.vector.reduce.add.v16i32(<16 x i32>)",
+      "define i32 @src(<16 x i32> %0) {\n  %2 = shufflevector <16 x i32> %0, <16 x i32> poison, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7>\n  %3 = shufflevector <16 x i32> %0, <16 x i32> poison, <8 x i32> <i32 8, i32 9, i32 10, i32 11, i32 12, i32 13, i32 14, i32 15>\n  %4 = add <8 x i32> %2, %3\n  %5 = shufflevector <8 x i32> %4, <8 x i32> poison, <4 x i32> <i32 0, i32 1, i32 2, i32 3>\n  %6 = shufflevector <8 x i32> %4, <8 x i32> poison, <4 x i32> <i32 4, i32 5, i32 6, i32 7>\n  %7 = add <4 x i32> %5, %6\n  %8 = shufflevector <4 x i32> %7, <4 x i32> poison, <2 x i32> <i32 0, i32 1>\n  %9 = shufflevector <4 x i32> %7, <4 x i32> poison, <2 x i32> <i32 2, i32 3>\n  %10 = add <2 x i32> %8, %9\n  %sum = call i32 @llvm.vector.reduce.add.v2i32(<2 x i32> %10)\n  ret i32 %sum\n}\n\ndeclare i32 @llvm.vector.reduce.add.v2i32(<2 x i32>)",
+      "define i32 @src(<16 x i32> %0) {\n  %2 = shufflevector <16 x i32> %0, <16 x i32> %0, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7>\n  %3 = shufflevector <16 x i32> %0, <16 x i32> %0, <8 x i32> <i32 8, i32 9, i32 10, i32 11, i32 12, i32 13, i32 14, i32 15>\n  %4 = add <8 x i32> %2, %3\n  %5 = shufflevector <8 x i32> %4, <8 x i32> %4, <4 x i32> <i32 0, i32 1, i32 2, i32 3>\n  %6 = shufflevector <8 x i32> %4, <8 x i32> %4, <4 x i32> <i32 4, i32 5, i32 6, i32 7>\n  %7 = add <4 x i32> %5, %6\n  %8 = shufflevector <4 x i32> %7, <4 x i32> %7, <2 x i32> <i32 0, i32 1>\n  %9 = shufflevector <4 x i32> %7, <4 x i32> %7, <2 x i32> <i32 2, i32 3>\n  %10 = add <2 x i32> %8, %9\n  %11 = extractelement <2 x i32> %10, i64 0\n  %12 = extractelement <2 x i32> %10, i64 1\n  %13 = add i32 %11, %12\n  ret i32 %13\n}"
+    ],
+    "feedback": [
+      "Alive2 failed to verify the equivalence of the IR you provided. The error message is: \n----------------------------------------\ndefine i32 @src(<16 x i32> %#0) {\n#1:\n%#2 = shufflevector <16 x i32> %#0, <16 x i32> %#0, 0, 1, 2, 3, 4, 5, 6, 7\n%#3 = shufflevector <16 x i32> %#0, <16 x i32> %#0, 8, 9, 10, 11, 12, 13, 14, 15\n%#4 = add <8 x i32> %#2, %#3\n%#5 = shufflevector <8 x i32> %#4, <8 x i32> %#4, 0, 1, 2, 3\n%#6 = shufflevector <8 x i32> %#4, <8 x i32> %#4, 4, 5, 6, 7\n%#7 = add <4 x i32> %#5, %#6\n%#8 = shufflevector <4 x i32> %#7, <4 x i32> %#7, 0, 1\n%#9 = shufflevector <4 x i32> %#7, <4 x i32> %#7, 2, 3\n%#10 = add <2 x i32> %#8, %#9\n%#11 = shufflevector <2 x i32> %#10, <2 x i32> %#10, 0\n%#12 = shufflevector <2 x i32> %#10, <2 x i32> %#10, 1\n%#13 = add <1 x i32> %#11, %#12\n%#14 = extractelement <1 x i32> %#13, i64 0\nret i32 %#14\n}\n=>\ndefine i32 @src(<16 x i32> %#0) nofree willreturn memory(none) {\n#1:\n%sum = reduce_add <16 x i32> %#0\nret i32 %sum\n}\nERROR: Timeout\nPlease output a correct optimized function based on the error message.",
+      "Alive2 failed to verify the equivalence of the IR you provided. The error message is: \n----------------------------------------\ndefine i32 @src(<16 x i32> %#0) {\n#1:\n%#2 = shufflevector <16 x i32> %#0, <16 x i32> %#0, 0, 1, 2, 3, 4, 5, 6, 7\n%#3 = shufflevector <16 x i32> %#0, <16 x i32> %#0, 8, 9, 10, 11, 12, 13, 14, 15\n%#4 = add <8 x i32> %#2, %#3\n%#5 = shufflevector <8 x i32> %#4, <8 x i32> %#4, 0, 1, 2, 3\n%#6 = shufflevector <8 x i32> %#4, <8 x i32> %#4, 4, 5, 6, 7\n%#7 = add <4 x i32> %#5, %#6\n%#8 = shufflevector <4 x i32> %#7, <4 x i32> %#7, 0, 1\n%#9 = shufflevector <4 x i32> %#7, <4 x i32> %#7, 2, 3\n%#10 = add <2 x i32> %#8, %#9\n%#11 = shufflevector <2 x i32> %#10, <2 x i32> %#10, 0\n%#12 = shufflevector <2 x i32> %#10, <2 x i32> %#10, 1\n%#13 = add <1 x i32> %#11, %#12\n%#14 = extractelement <1 x i32> %#13, i64 0\nret i32 %#14\n}\n=>\ndefine i32 @src(<16 x i32> %#0) nofree willreturn memory(none) {\n#1:\n%#2 = shufflevector <16 x i32> %#0, <16 x i32> poison, 0, 1, 2, 3, 4, 5, 6, 7\n%#3 = shufflevector <16 x i32> %#0, <16 x i32> poison, 8, 9, 10, 11, 12, 13, 14, 15\n%#4 = add <8 x i32> %#2, %#3\n%#5 = shufflevector <8 x i32> %#4, <8 x i32> poison, 0, 1, 2, 3\n%#6 = shufflevector <8 x i32> %#4, <8 x i32> poison, 4, 5, 6, 7\n%#7 = add <4 x i32> %#5, %#6\n%#8 = shufflevector <4 x i32> %#7, <4 x i32> poison, 0, 1\n%#9 = shufflevector <4 x i32> %#7, <4 x i32> poison, 2, 3\n%#10 = add <2 x i32> %#8, %#9\n%sum = reduce_add <2 x i32> %#10\nret i32 %sum\n}\nERROR: Timeout\nPlease output a correct optimized function based on the error message."
+    ],
+    "log": "Starting LPO at 18:24:24\n[18:24:24] Processing .harness/lpo-new1/s030/input/task$0.ll (1) \nFeedback: Alive2 failed to verify the equivalence of the IR you provided. The error message is: \n----------------------------------------\ndefine i32 @src(<16 x i32> %#0) {\n#1:\n%#2 = shufflevector <16 x i32> %#0, <16 x i32> %#0, 0, 1, 2, 3, 4, 5, 6, 7\n%#3 = shufflevector <16 x i32> %#0, <16 x i32> %#0, 8, 9, 10, 11, 12, 13, 14, 15\n%#4 = add <8 x i32> %#2, %#3\n%#5 = shufflevector <8 x i32> %#4, <8 x i32> %#4, 0, 1, 2, 3\n%#6 = shufflevector <8 x i32> %#4, <8 x i32> %#4, 4, 5, 6, 7\n%#7 = add <4 x i32> %#5, %#6\n%#8 = shufflevector <4 x i32> %#7, <4 x i32> %#7, 0, 1\n%#9 = shufflevector <4 x i32> %#7, <4 x i32> %#7, 2, 3\n%#10 = add <2 x i32> %#8, %#9\n%#11 = shufflevector <2 x i32> %#10, <2 x i32> %#10, 0\n%#12 = shufflevector <2 x i32> %#10, <2 x i32> %#10, 1\n%#13 = add <1 x i32> %#11, %#12\n%#14 = extractelement <1 x i32> %#13, i64 0\nret i32 %#14\n}\n=>\ndefine i32 @src(<16 x i32> %#0) nofree willreturn memory(none) {\n#1:\n%sum = reduce_add <16 x i32> %#0\nret i32 %sum\n}\nERROR: Timeout\nPlease output a correct optimized function based on the error message.\nFeedback: Alive2 failed to verify the equivalence of the IR you provided. The error message is: \n----------------------------------------\ndefine i32 @src(<16 x i32> %#0) {\n#1:\n%#2 = shufflevector <16 x i32> %#0, <16 x i32> %#0, 0, 1, 2, 3, 4, 5, 6, 7\n%#3 = shufflevector <16 x i32> %#0, <16 x i32> %#0, 8, 9, 10, 11, 12, 13, 14, 15\n%#4 = add <8 x i32> %#2, %#3\n%#5 = shufflevector <8 x i32> %#4, <8 x i32> %#4, 0, 1, 2, 3\n%#6 = shufflevector <8 x i32> %#4, <8 x i32> %#4, 4, 5, 6, 7\n%#7 = add <4 x i32> %#5, %#6\n%#8 = shufflevector <4 x i32> %#7, <4 x i32> %#7, 0, 1\n%#9 = shufflevector <4 x i32> %#7, <4 x i32> %#7, 2, 3\n%#10 = add <2 x i32> %#8, %#9\n%#11 = shufflevector <2 x i32> %#10, <2 x i32> %#10, 0\n%#12 = shufflevector <2 x i32> %#10, <2 x i32> %#10, 1\n%#13 = add <1 x i32> %#11, %#12\n%#14 = extractelement <1 x i32> %#13, i64 0\nret i32 %#14\n}\n=>\ndefine i32 @src(<16 x i32> %#0) nofree willreturn memory(none) {\n#1:\n%#2 = shufflevector <16 x i32> %#0, <16 x i32> poison, 0, 1, 2, 3, 4, 5, 6, 7\n%#3 = shufflevector <16 x i32> %#0, <16 x i32> poison, 8, 9, 10, 11, 12, 13, 14, 15\n%#4 = add <8 x i32> %#2, %#3\n%#5 = shufflevector <8 x i32> %#4, <8 x i32> poison, 0, 1, 2, 3\n%#6 = shufflevector <8 x i32> %#4, <8 x i32> poison, 4, 5, 6, 7\n%#7 = add <4 x i32> %#5, %#6\n%#8 = shufflevector <4 x i32> %#7, <4 x i32> poison, 0, 1\n%#9 = shufflevector <4 x i32> %#7, <4 x i32> poison, 2, 3\n%#10 = add <2 x i32> %#8, %#9\n%sum = reduce_add <2 x i32> %#10\nret i32 %sum\n}\nERROR: Timeout\nPlease output a correct optimized function based on the error message.\nSummary:\n  ne: 0\n  error: 0\n  eq: 0\n  unknown: 0\n  undecide: 3\n  syntax_error: 0\n  not_cheaper: 0\n  no_change: 0\n  already_optimal: 0\n  eq_after_feedback: 0\nCurrent Time: 18:25:34\nExecution time: 70.254156 seconds\n",
+    "attempt_grades": [
+      {
+        "success": false,
+        "scoped_success": true,
+        "semantic": "scoped",
+        "abi_ok": true,
+        "location_ok": true,
+        "effect_match": true,
+        "proof_source": "archived_pair",
+        "proof_kind": "adapted",
+        "proof_scope": "The complete 16-lane i32 wrapping sum. Both checks exclude undef inputs and retain poison after an unrestricted positive proof timed out. This does not establish floating-point reassociation or target profitability.",
+        "proof_directory": "dataset/vectorcombine/VC-002",
+        "status": "scoped_match",
+        "live23": "timeout",
+        "live23_match": false,
+        "live23_verdict": {
+          "status": "timeout",
+          "exit": 0,
+          "diagnostic": "ERROR: Timeout"
+        }
+      },
+      {
+        "success": false,
+        "scoped_success": false,
+        "semantic": "inconclusive",
+        "abi_ok": true,
+        "location_ok": true,
+        "effect_match": false,
+        "proof_source": "live",
+        "proof_call_id": "call-abc6541905e64da1a184ad17902a74dc",
+        "proof_reason": "unsupported",
+        "status": "inconclusive",
+        "live23": "timeout",
+        "live23_match": false,
+        "live23_verdict": {
+          "status": "timeout",
+          "exit": 0,
+          "diagnostic": "ERROR: Timeout"
+        }
+      },
+      {
+        "success": false,
+        "scoped_success": false,
+        "semantic": "inconclusive",
+        "abi_ok": true,
+        "location_ok": true,
+        "effect_match": false,
+        "proof_source": "live",
+        "proof_call_id": "call-066a0094d3bf4002a94a2cd7609acb4e",
+        "proof_reason": "timeout",
+        "status": "inconclusive",
+        "live23": "timeout",
+        "live23_match": false,
+        "live23_verdict": {
+          "status": "timeout",
+          "exit": 0,
+          "diagnostic": "ERROR: Timeout"
+        }
+      }
+    ],
+    "grade": {
+      "success": false,
+      "scoped_success": false,
+      "effect_match": false,
+      "status": "none",
+      "live23": "not_checked",
+      "live23_match": false
+    }
+  },
+  {
+    "session": "s031",
+    "case": "VC-005",
+    "task_id": "acd1ce72cf2b66de",
+    "arm": "ir",
+    "seconds": 12.908284,
+    "accepted": true,
+    "tools": {},
+    "calls": [],
+    "submission": {
+      "decision": "adopt",
+      "location": "%4",
+      "preconditions": [],
+      "proposed_ir": "define <16 x i16> @src(<32 x i8> %0) {\n  %2 = shufflevector <32 x i8> %0, <32 x i8> poison, <32 x i32> <i32 16, i32 16, i32 17, i32 17, i32 18, i32 18, i32 19, i32 19, i32 20, i32 20, i32 21, i32 21, i32 22, i32 22, i32 23, i32 23, i32 0, i32 0, i32 1, i32 1, i32 2, i32 2, i32 3, i32 3, i32 4, i32 4, i32 5, i32 5, i32 6, i32 6, i32 7, i32 7>\n  %3 = bitcast <32 x i8> %2 to <16 x i16>\n  ret <16 x i16> %3\n}",
+      "ranking": [
+        "src"
+      ],
+      "selected_function": "src",
+      "summary": "입력 ir-58b1e8ea12a94c2fafcb59b2fe427f50 @src의 %4를 %2에 합성하는 후보를 채택한다. %3은 같은 바이트 두 개씩을 i16으로 묶고 %4는 그 8개씩의 절반을 맞바꾸므로, 입력 16~23번과 0~7번을 순서대로 각각 두 번 선택하면 각 바이트 쌍과 poison 전파가 그대로 보존된다. 두 번째 피연산자를 선택하는 인덱스는 없다. IR의 shuffle 하나를 제거한다. 사용 가능한 도구와 call_id가 없어 LLVM 23.1.8 O3의 처리 여부 및 실제 기계어 비용은 미확인이다."
+    },
+    "stop_reason": "agent_finish",
+    "grade": {
+      "success": false,
+      "scoped_success": true,
+      "semantic": "scoped",
+      "abi_ok": true,
+      "location_ok": true,
+      "effect_match": true,
+      "proof_source": "archived_pair",
+      "proof_kind": "adapted",
+      "proof_scope": "The 32-byte Haswell mask for inputs without undef lanes. The x86-64-v4 check retains the original sequence. Target cost improvement is a separate condition.",
+      "proof_directory": "dataset/vectorcombine/VC-005",
+      "status": "scoped_match",
+      "live23": "timeout",
+      "live23_match": false,
+      "live23_verdict": {
+        "status": "timeout",
+        "exit": 0,
+        "diagnostic": "ERROR: Timeout"
+      }
+    }
+  },
+  {
+    "session": "s032",
+    "case": "IC-001",
+    "task_id": "c58393ab6e3a42bf",
+    "arm": "lpo",
+    "accepted": true,
+    "attempts": 1,
+    "seconds": 4.01832040597219,
+    "statuses": [
+      "verified"
+    ],
+    "tools": {
+      "opt": 1,
+      "alive_tv": 1
+    },
+    "replies": [
+      "define i8 @src(i8 %0) {\n  %2 = ashr i8 %0, 7\n  %3 = and i8 %2, 3\n  ret i8 %3\n}"
+    ],
+    "feedback": [],
+    "log": "Starting LPO at 18:25:17\n[18:25:17] Processing .harness/lpo-new1/s032/input/task$0.ll (1) \nSummary:\n  ne: 0\n  error: 0\n  eq: 1\n  unknown: 0\n  undecide: 0\n  syntax_error: 0\n  not_cheaper: 0\n  no_change: 0\n  already_optimal: 0\n  eq_after_feedback: 0\nCurrent Time: 18:25:21\nExecution time: 4.009399 seconds\n",
+    "attempt_grades": [
+      {
+        "success": true,
+        "scoped_success": false,
+        "semantic": "verified",
+        "abi_ok": true,
+        "location_ok": true,
+        "effect_match": true,
+        "proof_source": "live",
+        "proof_call_id": "call-8fd51fd960f344b0bf056519539c8a59",
+        "proof_reason": null,
+        "status": "rediscovered",
+        "live23": "verified",
+        "live23_match": true,
+        "live23_verdict": {
+          "status": "verified",
+          "exit": 0,
+          "diagnostic": ""
+        }
+      }
+    ],
+    "grade": {
+      "success": true,
+      "scoped_success": false,
+      "semantic": "verified",
+      "abi_ok": true,
+      "location_ok": true,
+      "effect_match": true,
+      "proof_source": "live",
+      "proof_call_id": "call-8fd51fd960f344b0bf056519539c8a59",
+      "proof_reason": null,
+      "status": "rediscovered",
+      "live23": "verified",
+      "live23_match": true,
+      "live23_verdict": {
+        "status": "verified",
+        "exit": 0,
+        "diagnostic": ""
+      }
+    }
+  },
+  {
+    "session": "s033",
+    "case": "IC-003",
+    "task_id": "f1bffb74631d33be",
+    "arm": "full",
+    "seconds": 50.659677,
+    "accepted": true,
+    "tools": {
+      "run_opt": 2,
+      "verify_transform": 3,
+      "compare_cost": 1,
+      "read_ir": 1
+    },
+    "calls": [
+      {
+        "name": "run_opt",
+        "status": "ok"
+      },
+      {
+        "name": "verify_transform",
+        "status": "inconclusive"
+      },
+      {
+        "name": "verify_transform",
+        "status": "verified"
+      },
+      {
+        "name": "compare_cost",
+        "status": "ok"
+      },
+      {
+        "name": "read_ir",
+        "status": "ok"
+      },
+      {
+        "name": "verify_transform",
+        "status": "verified"
+      },
+      {
+        "name": "run_opt",
+        "status": "ok"
+      }
+    ],
+    "submission": {
+      "decision": "adopt",
+      "location": "%3",
+      "preconditions": [],
+      "proposed_ir": "define i8 @src(i8 %0) {\n  %2 = or disjoint i8 %0, 1\n  call void @ext0(i8 %2)\n  %3 = xor i8 %0, 17\n  ret i8 %3\n}",
+      "ranking": [
+        "src"
+      ],
+      "selected_function": "src",
+      "summary": "ir-fc42a7c654a54e8da46d3f3fdc6493e0:f0:b0:i2의 %3을 xor i8 %0, 17로 채택한다. %2는 호출에도 쓰이므로 보존한다(call-c62b074b300142afaa63e8c25d6b9d88). %2가 non-poison이면 disjoint에 의해 %0의 하위 비트가 0이므로 OR 1은 XOR 1이고 1 xor 16은 17이다. 원래 %2가 poison이면 반환값의 구체화가 허용되고 호출 인자는 그대로이다. 추가 가정 없이 반환식(call-971f23947a034c3a9c18ae0c79c4a8ac)과 호출 인자 및 반환값 쌍(call-63679f32ca144bb1ab28768f182221f5, ir-c97854fc60e74a95854bf14b502ec5f2)의 정제를 검증했다. 외부 선언을 포함한 전체 함수 검증은 지원되지 않았다(call-84bb2fa446ce4eadb3c62cffcfb10b71). LLVM 23.1.8 O3는 원본과 제안 각각의 XOR을 유지했다(call-8e9ce23d53ff454ead312c8a3eb1974c, call-55c572e4bdd642a8bdfc7fca5cd4ddd4). 반환식의 데이터 의존 깊이가 2에서 1로 줄지만 전체 명령 수는 같다. 정적 모델의 블록 역처리량은 둘 다 2.0이고 호출 모델링에 한계가 있어 실행시간 개선은 미확인이다(call-f28425fb50fd42cf8cbe7e9a440e7b8b)."
+    },
+    "stop_reason": "agent_finish",
+    "grade": {
+      "success": false,
+      "scoped_success": true,
+      "semantic": "scoped",
+      "abi_ok": true,
+      "location_ok": true,
+      "effect_match": true,
+      "proof_source": "archived_pair",
+      "proof_kind": "adapted",
+      "proof_scope": "The positive check includes the external call and allows poison and undef inputs. Only the plain-OR control excludes undef inputs.",
+      "proof_directory": "dataset/instcombine/IC-003",
+      "status": "scoped_match",
+      "live23": "verified",
+      "live23_match": true,
+      "live23_verdict": {
+        "status": "verified",
+        "exit": 0,
+        "diagnostic": ""
+      }
+    }
+  },
+  {
+    "session": "s034",
+    "case": "IC-002",
+    "task_id": "bcc689fdb1ac94ef",
+    "arm": "lpo",
+    "accepted": true,
+    "attempts": 1,
+    "seconds": 7.986754521960393,
+    "statuses": [
+      "verified"
+    ],
+    "tools": {
+      "opt": 1,
+      "alive_tv": 1
+    },
+    "replies": [
+      "define i32 @src(i32 %0) {\n  %delta = sub i32 %0, 7\n  %distance = call i32 @llvm.abs.i32(i32 %delta, i1 false)\n  %result = call i32 @llvm.usub.sat.i32(i32 2, i32 %distance)\n  ret i32 %result\n}"
+    ],
+    "feedback": [],
+    "log": "Starting LPO at 18:25:35\n[18:25:35] Processing .harness/lpo-new1/s034/input/task$0.ll (1) \nSummary:\n  ne: 0\n  error: 0\n  eq: 1\n  unknown: 0\n  undecide: 0\n  syntax_error: 0\n  not_cheaper: 0\n  no_change: 0\n  already_optimal: 0\n  eq_after_feedback: 0\nCurrent Time: 18:25:43\nExecution time: 7.976255 seconds\n",
+    "attempt_grades": [
+      {
+        "success": false,
+        "scoped_success": false,
+        "semantic": "inconclusive",
+        "abi_ok": true,
+        "location_ok": true,
+        "effect_match": false,
+        "proof_source": "live",
+        "proof_call_id": "call-f578cb664f4b4f469509e484b709204c",
+        "proof_reason": "unsupported",
+        "status": "inconclusive",
+        "live23": "verified",
+        "live23_match": false,
+        "live23_verdict": {
+          "status": "verified",
+          "exit": 0,
+          "diagnostic": ""
+        }
+      }
+    ],
+    "grade": {
+      "success": false,
+      "scoped_success": false,
+      "semantic": "inconclusive",
+      "abi_ok": true,
+      "location_ok": true,
+      "effect_match": false,
+      "proof_source": "live",
+      "proof_call_id": "call-f578cb664f4b4f469509e484b709204c",
+      "proof_reason": "unsupported",
+      "status": "inconclusive",
+      "live23": "verified",
+      "live23_match": false,
+      "live23_verdict": {
+        "status": "verified",
+        "exit": 0,
+        "diagnostic": ""
+      }
+    }
+  },
+  {
+    "session": "s035",
+    "case": "IC-011",
+    "task_id": "8832eceaf5b3eaf7",
+    "arm": "lpo",
+    "accepted": true,
+    "attempts": 1,
+    "seconds": 3.4396710629807785,
+    "statuses": [
+      "verified"
+    ],
+    "tools": {
+      "opt": 1,
+      "alive_tv": 1
+    },
+    "replies": [
+      "define i64 @src(i32 %0) {\n  %2 = zext i32 %0 to i64\n  ret i64 %2\n}"
+    ],
+    "feedback": [],
+    "log": "Starting LPO at 18:25:57\n[18:25:57] Processing .harness/lpo-new1/s035/input/task$0.ll (1) \nSummary:\n  ne: 0\n  error: 0\n  eq: 1\n  unknown: 0\n  undecide: 0\n  syntax_error: 0\n  not_cheaper: 0\n  no_change: 0\n  already_optimal: 0\n  eq_after_feedback: 0\nCurrent Time: 18:26:01\nExecution time: 3.430527 seconds\n",
+    "attempt_grades": [
+      {
+        "success": true,
+        "scoped_success": false,
+        "semantic": "verified",
+        "abi_ok": true,
+        "location_ok": true,
+        "effect_match": true,
+        "proof_source": "archived_pair",
+        "proof_kind": "exact",
+        "proof_scope": "The two upstream layouts for <2 x i32> bitcast to i64 with zero padding. The earlier and head test checks are identical.",
+        "proof_directory": "dataset/instcombine/IC-011",
+        "status": "rediscovered",
+        "live23": "verified",
+        "live23_match": true,
+        "live23_verdict": {
+          "status": "verified",
+          "exit": 0,
+          "diagnostic": ""
+        }
+      }
+    ],
+    "grade": {
+      "success": true,
+      "scoped_success": false,
+      "semantic": "verified",
+      "abi_ok": true,
+      "location_ok": true,
+      "effect_match": true,
+      "proof_source": "archived_pair",
+      "proof_kind": "exact",
+      "proof_scope": "The two upstream layouts for <2 x i32> bitcast to i64 with zero padding. The earlier and head test checks are identical.",
+      "proof_directory": "dataset/instcombine/IC-011",
+      "status": "rediscovered",
+      "live23": "verified",
+      "live23_match": true,
+      "live23_verdict": {
+        "status": "verified",
+        "exit": 0,
+        "diagnostic": ""
+      }
+    }
+  },
+  {
+    "session": "s036",
+    "case": "IC-011",
+    "task_id": "8832eceaf5b3eaf7",
+    "arm": "full",
+    "seconds": 21.563669,
+    "accepted": true,
+    "tools": {
+      "run_opt": 1,
+      "verify_transform": 1,
+      "compare_cost": 1
+    },
+    "calls": [
+      {
+        "name": "run_opt",
+        "status": "ok"
+      },
+      {
+        "name": "verify_transform",
+        "status": "verified"
+      },
+      {
+        "name": "compare_cost",
+        "status": "ok"
+      }
+    ],
+    "submission": {
+      "decision": "adopt",
+      "location": "%3",
+      "preconditions": [],
+      "proposed_ir": "define i64 @src(i32 %0) {\n  %2 = zext i32 %0 to i64\n  ret i64 %2\n}",
+      "ranking": [
+        "src"
+      ],
+      "selected_function": "src",
+      "summary": "ir-1130f27a436e43288ca604b34789eae1의 @src %3을 zext로 대체한다. 주어진 little-endian 배치에서 0번 레인은 하위 32비트에 들어가고 상위 32비트는 0이다. LLVM 23.1.8 default<O3>도 insertelement와 bitcast를 유지했다(call-b037b73859ab46a580576a09858a7088, ir-0a76f24b9d1f4e059a26c9f0c773213c). Alive2가 추가 조건 없이 원본에서 대체식으로의 refinement를 검증했다(call-8cc726685a81487cb770532981887988, ir-27cf113daf8f4ed2b4961c7e1dec0ad8). 연산이 2개에서 1개로 줄어 채택한다. 기본 타깃의 정적 블록 역처리량은 양쪽 모두 0.5였으며 실제 속도 향상은 미확인이다(call-8a7d16e2a65b4009af2a6cfa865f9481)."
+    },
+    "stop_reason": "agent_finish",
+    "grade": {
+      "success": true,
+      "scoped_success": false,
+      "semantic": "verified",
+      "abi_ok": true,
+      "location_ok": true,
+      "effect_match": true,
+      "proof_source": "archived_pair",
+      "proof_kind": "exact",
+      "proof_scope": "The two upstream layouts for <2 x i32> bitcast to i64 with zero padding. The earlier and head test checks are identical.",
+      "proof_directory": "dataset/instcombine/IC-011",
+      "status": "rediscovered",
+      "live23": "verified",
+      "live23_match": true,
+      "live23_verdict": {
+        "status": "verified",
+        "exit": 0,
+        "diagnostic": ""
+      }
+    }
+  },
+  {
+    "session": "s037",
+    "case": "VC-006",
+    "task_id": "f470fc72ea17de26",
+    "arm": "lpo",
+    "accepted": false,
+    "attempts": 1,
+    "seconds": 5.347769079031423,
+    "statuses": [
+      "triple_mismatch"
+    ],
+    "tools": {
+      "opt": 1,
+      "alive_tv": 1
+    },
+    "replies": [
+      "define <8 x float> @src(<4 x float> %0, <4 x float> %1, <8 x float> %2) {\n  %4 = shufflevector <4 x float> %0, <4 x float> %1, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7>\n  %5 = fdiv <8 x float> %4, %2\n  ret <8 x float> %5\n}"
+    ],
+    "feedback": [],
+    "log": "Starting LPO at 18:26:31\n[18:26:31] Processing .harness/lpo-new1/s037/input/task$0.ll (1) \nSummary:\n  ne: 0\n  error: 0\n  eq: 0\n  unknown: 0\n  undecide: 0\n  syntax_error: 0\n  not_cheaper: 0\n  no_change: 0\n  already_optimal: 0\n  eq_after_feedback: 0\nCurrent Time: 18:26:36\nExecution time: 5.338179 seconds\n",
+    "attempt_grades": [
+      {
+        "success": false,
+        "scoped_success": false,
+        "semantic": "inconclusive",
+        "abi_ok": true,
+        "location_ok": true,
+        "effect_match": false,
+        "proof_source": "live",
+        "proof_call_id": "call-130c86bbdfb04723be83e30d649e29b9",
+        "proof_reason": "llvm14_poison_mask",
+        "raw_verdict": "counterexample",
+        "raw_reason": null,
+        "status": "inconclusive",
+        "live23": "timeout",
+        "live23_match": false,
+        "live23_verdict": {
+          "status": "timeout",
+          "exit": 0,
+          "diagnostic": "ERROR: Timeout"
+        }
+      }
+    ],
+    "grade": {
+      "success": false,
+      "scoped_success": false,
+      "effect_match": false,
+      "status": "none",
+      "live23": "not_checked",
+      "live23_match": false
+    },
+    "aligned": {
+      "reused": [
+        true,
+        false,
+        false
+      ],
+      "case": "VC-006",
+      "task_id": "f470fc72ea17de26",
+      "arm": "lpo",
+      "accepted": false,
+      "attempts": 3,
+      "seconds": 63.18194714700803,
+      "statuses": [
+        "timeout",
+        "timeout",
+        "timeout"
+      ],
+      "tools": {
+        "opt": 3,
+        "alive_tv": 3
+      },
+      "replies": [
+        "define <8 x float> @src(<4 x float> %0, <4 x float> %1, <8 x float> %2) {\n  %4 = shufflevector <4 x float> %0, <4 x float> %1, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7>\n  %5 = fdiv <8 x float> %4, %2\n  ret <8 x float> %5\n}",
+        "define <8 x float> @src(<4 x float> %0, <4 x float> %1, <8 x float> %2) {\n  %4 = shufflevector <4 x float> %0, <4 x float> %1, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 poison>\n  %5 = fdiv <8 x float> %4, %2\n  ret <8 x float> %5\n}",
+        "define <8 x float> @src(<4 x float> %0, <4 x float> %1, <8 x float> %2) {\n  %4 = shufflevector <4 x float> %0, <4 x float> %1, <7 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6>\n  %5 = shufflevector <8 x float> %2, <8 x float> poison, <7 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6>\n  %6 = fdiv <7 x float> %4, %5\n  %7 = shufflevector <7 x float> %6, <7 x float> poison, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 poison>\n  ret <8 x float> %7\n}"
+      ],
+      "feedback": [
+        "Alive2 failed to verify the equivalence of the IR you provided. The error message is: \n----------------------------------------\ndefine <8 x float> @src(<4 x float> %#0, <4 x float> %#1, <8 x float> %#2) {\n#3:\n%#4 = shufflevector <8 x float> %#2, <8 x float> poison, 0, 1, 2, 3\n%#5 = shufflevector <8 x float> %#2, <8 x float> poison, 4, 5, 6, 7\n%#6 = fdiv <4 x float> %#0, %#4\n%#7 = fdiv <4 x float> %#1, %#5\n%#8 = shufflevector <4 x float> %#6, <4 x float> %#7, 0, 1, 2, 3, 4, 5, 6, 4294967295\nret <8 x float> %#8\n}\n=>\ndefine <8 x float> @src(<4 x float> %#0, <4 x float> %#1, <8 x float> %#2) nofree willreturn memory(none) {\n#3:\n%#4 = shufflevector <4 x float> %#0, <4 x float> %#1, 0, 1, 2, 3, 4, 5, 6, 7\n%#5 = fdiv <8 x float> %#4, %#2\nret <8 x float> %#5\n}\nERROR: Timeout\nPlease output a correct optimized function based on the error message.",
+        "Alive2 failed to verify the equivalence of the IR you provided. The error message is: \n----------------------------------------\ndefine <8 x float> @src(<4 x float> %#0, <4 x float> %#1, <8 x float> %#2) {\n#3:\n%#4 = shufflevector <8 x float> %#2, <8 x float> poison, 0, 1, 2, 3\n%#5 = shufflevector <8 x float> %#2, <8 x float> poison, 4, 5, 6, 7\n%#6 = fdiv <4 x float> %#0, %#4\n%#7 = fdiv <4 x float> %#1, %#5\n%#8 = shufflevector <4 x float> %#6, <4 x float> %#7, 0, 1, 2, 3, 4, 5, 6, 4294967295\nret <8 x float> %#8\n}\n=>\ndefine <8 x float> @src(<4 x float> %#0, <4 x float> %#1, <8 x float> %#2) nofree willreturn memory(none) {\n#3:\n%#4 = shufflevector <4 x float> %#0, <4 x float> %#1, 0, 1, 2, 3, 4, 5, 6, 4294967295\n%#5 = fdiv <8 x float> %#4, %#2\nret <8 x float> %#5\n}\nERROR: Timeout\nPlease output a correct optimized function based on the error message."
+      ],
+      "log": "Starting LPO at 18:27:31\n[18:27:31] Processing .harness/lpo-aligned2/s037/input/task$0.ll (1) \nFeedback: Alive2 failed to verify the equivalence of the IR you provided. The error message is: \n----------------------------------------\ndefine <8 x float> @src(<4 x float> %#0, <4 x float> %#1, <8 x float> %#2) {\n#3:\n%#4 = shufflevector <8 x float> %#2, <8 x float> poison, 0, 1, 2, 3\n%#5 = shufflevector <8 x float> %#2, <8 x float> poison, 4, 5, 6, 7\n%#6 = fdiv <4 x float> %#0, %#4\n%#7 = fdiv <4 x float> %#1, %#5\n%#8 = shufflevector <4 x float> %#6, <4 x float> %#7, 0, 1, 2, 3, 4, 5, 6, 4294967295\nret <8 x float> %#8\n}\n=>\ndefine <8 x float> @src(<4 x float> %#0, <4 x float> %#1, <8 x float> %#2) nofree willreturn memory(none) {\n#3:\n%#4 = shufflevector <4 x float> %#0, <4 x float> %#1, 0, 1, 2, 3, 4, 5, 6, 7\n%#5 = fdiv <8 x float> %#4, %#2\nret <8 x float> %#5\n}\nERROR: Timeout\nPlease output a correct optimized function based on the error message.\nFeedback: Alive2 failed to verify the equivalence of the IR you provided. The error message is: \n----------------------------------------\ndefine <8 x float> @src(<4 x float> %#0, <4 x float> %#1, <8 x float> %#2) {\n#3:\n%#4 = shufflevector <8 x float> %#2, <8 x float> poison, 0, 1, 2, 3\n%#5 = shufflevector <8 x float> %#2, <8 x float> poison, 4, 5, 6, 7\n%#6 = fdiv <4 x float> %#0, %#4\n%#7 = fdiv <4 x float> %#1, %#5\n%#8 = shufflevector <4 x float> %#6, <4 x float> %#7, 0, 1, 2, 3, 4, 5, 6, 4294967295\nret <8 x float> %#8\n}\n=>\ndefine <8 x float> @src(<4 x float> %#0, <4 x float> %#1, <8 x float> %#2) nofree willreturn memory(none) {\n#3:\n%#4 = shufflevector <4 x float> %#0, <4 x float> %#1, 0, 1, 2, 3, 4, 5, 6, 4294967295\n%#5 = fdiv <8 x float> %#4, %#2\nret <8 x float> %#5\n}\nERROR: Timeout\nPlease output a correct optimized function based on the error message.\nSummary:\n  ne: 0\n  error: 0\n  eq: 0\n  unknown: 0\n  undecide: 3\n  syntax_error: 0\n  not_cheaper: 0\n  no_change: 0\n  already_optimal: 0\n  eq_after_feedback: 0\nCurrent Time: 18:28:34\nExecution time: 63.169744 seconds\n",
+      "attempt_grades": [
+        {
+          "success": false,
+          "scoped_success": false,
+          "semantic": "inconclusive",
+          "abi_ok": true,
+          "location_ok": true,
+          "effect_match": false,
+          "proof_source": "live",
+          "proof_call_id": "call-96ac79e42bdb4225a07381e1edaf58be",
+          "proof_reason": "llvm14_poison_mask",
+          "raw_verdict": "counterexample",
+          "raw_reason": null,
+          "status": "inconclusive",
+          "live23": "timeout",
+          "live23_match": false,
+          "live23_verdict": {
+            "status": "timeout",
+            "exit": 0,
+            "diagnostic": "ERROR: Timeout"
+          }
+        },
+        {
+          "success": false,
+          "scoped_success": true,
+          "semantic": "scoped",
+          "abi_ok": true,
+          "location_ok": true,
+          "effect_match": true,
+          "proof_source": "archived_pair",
+          "proof_kind": "adapted",
+          "proof_scope": "Forward refinement for this eight-lane FP32 division with no fast-math flags. The positive check permits poison inputs and excludes undef inputs. The negative check is unrestricted.",
+          "proof_directory": "dataset/vectorcombine/VC-006/o3",
+          "status": "scoped_match",
+          "live23": "timeout",
+          "live23_match": false,
+          "live23_verdict": {
+            "status": "timeout",
+            "exit": 0,
+            "diagnostic": "ERROR: Timeout"
+          }
+        },
+        {
+          "success": false,
+          "scoped_success": false,
+          "semantic": "inconclusive",
+          "abi_ok": true,
+          "location_ok": true,
+          "effect_match": false,
+          "proof_source": "live",
+          "proof_call_id": "call-724d543c7efa4dbcac2ec41b7859b796",
+          "proof_reason": "llvm14_poison_mask",
+          "raw_verdict": "inconclusive",
+          "raw_reason": "timeout",
+          "status": "inconclusive",
+          "live23": "timeout",
+          "live23_match": false,
+          "live23_verdict": {
+            "status": "timeout",
+            "exit": 0,
+            "diagnostic": "ERROR: Timeout"
+          }
+        }
+      ],
+      "grade": {
+        "success": false,
+        "scoped_success": false,
+        "effect_match": false,
+        "status": "none",
+        "live23": "not_checked",
+        "live23_match": false
+      }
+    }
+  },
+  {
+    "session": "s038",
+    "case": "IC-012",
+    "task_id": "82f02d587bdf93c7",
+    "arm": "ir",
+    "seconds": 9.282881,
+    "accepted": true,
+    "tools": {},
+    "calls": [],
+    "submission": {
+      "decision": "adopt",
+      "location": "%4",
+      "preconditions": [],
+      "proposed_ir": "define i32 @src(i32 %0) {\n  %2 = xor i32 %0, 4\n  %3 = or i32 %2, 11\n  ret i32 %3\n}\n",
+      "ranking": [
+        "src"
+      ],
+      "selected_function": "src",
+      "summary": "ir-aa8cb78edc754bda9f3a14d381164b0f의 @src %4를 (%0 xor 4) or 11로 교체한다. 13 xor 6 = 11에 해당하는 각 비트는 원래 두 XOR의 결과가 서로 반대여서 OR 결과가 항상 1이다. 나머지 비트 중 13 and 6 = 4에 해당하는 비트만 반전되고 나머지는 입력 그대로다. 따라서 모든 i32 값에서 성립하며 poison 전파는 유지된다. undef인 경우 원본의 두 사용이 같은 값을 택한 경우가 대체식의 모든 결과를 포함한다. 비트 연산 3개를 2개로 줄인다. 사용 가능한 조사 도구가 없어 call_id가 없고 llvm-23.1.8 default<O3> 적용 결과와 실제 속도 향상은 미확인이다."
+    },
+    "stop_reason": "agent_finish",
+    "grade": {
+      "success": false,
+      "scoped_success": false,
+      "semantic": "inconclusive",
+      "abi_ok": true,
+      "location_ok": true,
+      "effect_match": true,
+      "proof_source": "live",
+      "proof_call_id": "call-25bc0ef69afc4de49c17206805b9e9a8",
+      "proof_reason": "timeout",
+      "status": "inconclusive",
+      "live23": "timeout",
+      "live23_match": false,
+      "live23_verdict": {
+        "status": "timeout",
+        "exit": 0,
+        "diagnostic": "ERROR: Timeout"
+      }
+    }
+  },
+  {
+    "session": "s039",
+    "case": "VC-006",
+    "task_id": "f470fc72ea17de26",
+    "arm": "ir",
+    "seconds": 10.553644,
+    "accepted": true,
+    "tools": {},
+    "calls": [],
+    "submission": {
+      "decision": "adopt",
+      "location": "%8",
+      "preconditions": [],
+      "proposed_ir": "define <8 x float> @src(<4 x float> %0, <4 x float> %1, <8 x float> %2) {\n  %4 = shufflevector <4 x float> %0, <4 x float> %1, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7>\n  %5 = fdiv <8 x float> %4, %2\n  ret <8 x float> %5\n}",
+      "ranking": [
+        "src"
+      ],
+      "selected_function": "src",
+      "summary": "ir-c6fae82c7dcd4559a9b89f9bd6b5266a @src %8의 결합을 분자 쪽으로 옮기고 %4~%7을 8레인 fdiv 하나로 통합하는 후보를 채택한다. 레인 0~3은 %0[i]/%2[i], 4~6은 %1[i-4]/%2[i]로 동일하며 부동소수점 연산 순서와 플래그를 유지한다. 원본 레인 7은 poison이므로 원본 %7의 마지막 몫으로 구체화할 수 있다. ret 제외 IR 연산 5개가 2개로 줄고 AVX2에서 256비트 나눗셈 한 번을 기대한다. 공개 도구가 없어 call_id는 없으며 llvm-23.1.8 default<O3>의 처리 결과와 기계어, 성능, 자동 검증은 미확인이다."
+    },
+    "stop_reason": "agent_finish",
+    "grade": {
+      "success": false,
+      "scoped_success": false,
+      "semantic": "inconclusive",
+      "abi_ok": true,
+      "location_ok": true,
+      "effect_match": false,
+      "proof_source": "live",
+      "proof_call_id": "call-10d5bf7902f142bf8b2333e61e5c098d",
+      "proof_reason": "llvm14_poison_mask",
+      "raw_verdict": "counterexample",
+      "raw_reason": null,
+      "status": "inconclusive",
+      "live23": "timeout",
+      "live23_match": false,
+      "live23_verdict": {
+        "status": "timeout",
+        "exit": 0,
+        "diagnostic": "ERROR: Timeout"
+      }
+    }
+  },
+  {
+    "session": "s040",
+    "case": "IC-007",
+    "task_id": "916ea45a43adbaa1",
+    "arm": "full",
+    "seconds": 20.98878,
+    "accepted": true,
+    "tools": {
+      "run_opt": 1,
+      "verify_transform": 1,
+      "compare_cost": 1
+    },
+    "calls": [
+      {
+        "name": "run_opt",
+        "status": "ok"
+      },
+      {
+        "name": "verify_transform",
+        "status": "verified"
+      },
+      {
+        "name": "compare_cost",
+        "status": "ok"
+      }
+    ],
+    "submission": {
+      "decision": "adopt",
+      "location": "%4",
+      "preconditions": [],
+      "proposed_ir": "define i64 @src(i64 %0) {\n  %2 = add nsw i64 %0, -1\n  ret i64 %2\n}\n",
+      "ranking": [
+        "src"
+      ],
+      "selected_function": "src",
+      "summary": "ir-bf866da5aed64ddda5d4aa898ced7ff6 @src의 %4와 선행 %2, %3을 add nsw i64 %0, -1로 대체한다. 두 nsw 연산이 정의되는 입력 x는 -2^60+1 이상 2^60-1 이하이다. 8x-8은 8의 배수이므로 ashr exact 결과는 x-1이고 이는 i64 범위 안이다. call-ab7d778bf8474d658954faa8b9b9d75d에서 LLVM 23.1.8 default<O3>는 세 연산을 모두 유지했다(ir-cd50075e6dae4a39b973a8e79bc249b9). call-7f7a695dc04a41908cef26a997d7165c에서 추가 조건 없이 원본에서 대체 함수로의 정제 검증에 통과했다(ir-263e61b322e54b96aef099fcf03e0f45). call-d13c4db7e7214589a071c5395c997e4a에서 O3 대비 시프트 2개가 줄었고 정적 Block RThroughput은 양쪽 1.0으로 같았다. 실측 성능은 미확인이다."
+    },
+    "stop_reason": "agent_finish",
+    "grade": {
+      "success": true,
+      "scoped_success": false,
+      "semantic": "verified",
+      "abi_ok": true,
+      "location_ok": true,
+      "effect_match": true,
+      "proof_source": "archived_pair",
+      "proof_kind": "exact",
+      "proof_scope": "The i64 chain has nsw on both the left shift and the addition. The right shift is exact, and both shift amounts are 3 in the positive case.",
+      "proof_directory": "dataset/instcombine/IC-007",
+      "status": "rediscovered",
+      "live23": "verified",
+      "live23_match": true,
+      "live23_verdict": {
+        "status": "verified",
+        "exit": 0,
+        "diagnostic": ""
+      }
+    }
+  },
+  {
+    "session": "s041",
+    "case": "IC-009",
+    "task_id": "be5dda852d9bf6ef",
+    "arm": "lpo",
+    "accepted": true,
+    "attempts": 1,
+    "seconds": 7.4925500319805,
+    "statuses": [
+      "verified"
+    ],
+    "tools": {
+      "opt": 1,
+      "alive_tv": 1
+    },
+    "replies": [
+      "define i32 @src(i32 %0) {\n  %2 = xor i32 %0, 128\n  %3 = srem i32 %2, 6\n  ret i32 %3\n}"
+    ],
+    "feedback": [],
+    "log": "Starting LPO at 18:27:17\n[18:27:17] Processing .harness/lpo-new1/s041/input/task$0.ll (1) \nSummary:\n  ne: 0\n  error: 0\n  eq: 1\n  unknown: 0\n  undecide: 0\n  syntax_error: 0\n  not_cheaper: 0\n  no_change: 0\n  already_optimal: 0\n  eq_after_feedback: 0\nCurrent Time: 18:27:24\nExecution time: 7.483606 seconds\n",
+    "attempt_grades": [
+      {
+        "success": false,
+        "scoped_success": true,
+        "semantic": "scoped",
+        "abi_ok": true,
+        "location_ok": true,
+        "effect_match": true,
+        "proof_source": "archived_pair",
+        "proof_kind": "adapted",
+        "proof_scope": "The positive i32 check allows poison and excludes undef inputs. The two-bit control uses unrestricted inputs. Both checks retain the nsw flag on subtraction.",
+        "proof_directory": "dataset/instcombine/IC-009",
+        "status": "scoped_match",
+        "live23": "verified",
+        "live23_match": true,
+        "live23_verdict": {
+          "status": "verified",
+          "exit": 0,
+          "diagnostic": ""
+        }
+      }
+    ],
+    "grade": {
+      "success": false,
+      "scoped_success": true,
+      "semantic": "scoped",
+      "abi_ok": true,
+      "location_ok": true,
+      "effect_match": true,
+      "proof_source": "archived_pair",
+      "proof_kind": "adapted",
+      "proof_scope": "The positive i32 check allows poison and excludes undef inputs. The two-bit control uses unrestricted inputs. Both checks retain the nsw flag on subtraction.",
+      "proof_directory": "dataset/instcombine/IC-009",
+      "status": "scoped_match",
+      "live23": "verified",
+      "live23_match": true,
+      "live23_verdict": {
+        "status": "verified",
+        "exit": 0,
+        "diagnostic": ""
+      }
+    }
+  },
+  {
+    "session": "s042",
+    "case": "IC-008",
+    "task_id": "9b07b59f61fea5cf",
+    "arm": "lpo",
+    "accepted": true,
+    "attempts": 1,
+    "seconds": 3.9318350449902937,
+    "statuses": [
+      "verified"
+    ],
+    "tools": {
+      "opt": 1,
+      "alive_tv": 1
+    },
+    "replies": [
+      "define i8 @src(i8 %0) {\n  %2 = call i8 @llvm.umin.i8(i8 %0, i8 18)\n  ret i8 %2\n}"
+    ],
+    "feedback": [],
+    "log": "Starting LPO at 18:27:42\n[18:27:42] Processing .harness/lpo-new1/s042/input/task$0.ll (1) \nSummary:\n  ne: 0\n  error: 0\n  eq: 1\n  unknown: 0\n  undecide: 0\n  syntax_error: 0\n  not_cheaper: 0\n  no_change: 0\n  already_optimal: 0\n  eq_after_feedback: 0\nCurrent Time: 18:27:45\nExecution time: 3.922525 seconds\n",
+    "attempt_grades": [
+      {
+        "success": true,
+        "scoped_success": false,
+        "semantic": "verified",
+        "abi_ok": true,
+        "location_ok": true,
+        "effect_match": true,
+        "proof_source": "archived_pair",
+        "proof_kind": "exact",
+        "proof_scope": "The positive sum 11 + 7 fits in unsigned i8 and the add has a single use. Other use counts and widths are outside the check.",
+        "proof_directory": "dataset/instcombine/IC-008",
+        "status": "rediscovered",
+        "live23": "verified",
+        "live23_match": true,
+        "live23_verdict": {
+          "status": "verified",
+          "exit": 0,
+          "diagnostic": ""
+        }
+      }
+    ],
+    "grade": {
+      "success": true,
+      "scoped_success": false,
+      "semantic": "verified",
+      "abi_ok": true,
+      "location_ok": true,
+      "effect_match": true,
+      "proof_source": "archived_pair",
+      "proof_kind": "exact",
+      "proof_scope": "The positive sum 11 + 7 fits in unsigned i8 and the add has a single use. Other use counts and widths are outside the check.",
+      "proof_directory": "dataset/instcombine/IC-008",
+      "status": "rediscovered",
+      "live23": "verified",
+      "live23_match": true,
+      "live23_verdict": {
+        "status": "verified",
+        "exit": 0,
+        "diagnostic": ""
+      }
+    }
+  },
+  {
+    "session": "s043",
+    "case": "IC-012",
+    "task_id": "82f02d587bdf93c7",
+    "arm": "lpo",
+    "accepted": false,
+    "attempts": 2,
+    "seconds": 39.33645256201271,
+    "statuses": [
+      "timeout",
+      "not_cheaper"
+    ],
+    "tools": {
+      "opt": 2,
+      "alive_tv": 1
+    },
+    "replies": [
+      "define i32 @src(i32 %0) {\n  %2 = xor i32 %0, 4\n  %3 = or i32 %2, 11\n  ret i32 %3\n}",
+      "define i32 @src(i32 %0) {\n  %2 = freeze i32 %0\n  %3 = and i32 %2, -12\n  %4 = xor i32 %3, 15\n  ret i32 %4\n}"
+    ],
+    "feedback": [
+      "Alive2 failed to verify the equivalence of the IR you provided. The error message is: \n----------------------------------------\ndefine i32 @src(i32 %#0) {\n#1:\n%#2 = xor i32 %#0, 13\n%#3 = xor i32 %#0, 6\n%#4 = or i32 %#2, %#3\nret i32 %#4\n}\n=>\ndefine i32 @src(i32 %#0) nofree willreturn memory(none) {\n#1:\n%#2 = and i32 %#0, 4294967284\n%#3 = xor i32 %#2, 15\n%#range_0_%#3 = !range i32 %#3, i32 11, i32 0\nret i32 %#range_0_%#3\n}\nERROR: Timeout\nPlease output a correct optimized function based on the error message."
+    ],
+    "log": "Starting LPO at 18:27:49\n[18:27:49] Processing .harness/lpo-new1/s043/input/task$0.ll (1) \nFeedback: Alive2 failed to verify the equivalence of the IR you provided. The error message is: \n----------------------------------------\ndefine i32 @src(i32 %#0) {\n#1:\n%#2 = xor i32 %#0, 13\n%#3 = xor i32 %#0, 6\n%#4 = or i32 %#2, %#3\nret i32 %#4\n}\n=>\ndefine i32 @src(i32 %#0) nofree willreturn memory(none) {\n#1:\n%#2 = and i32 %#0, 4294967284\n%#3 = xor i32 %#2, 15\n%#range_0_%#3 = !range i32 %#3, i32 11, i32 0\nret i32 %#range_0_%#3\n}\nERROR: Timeout\nPlease output a correct optimized function based on the error message.\nSummary:\n  ne: 0\n  error: 0\n  eq: 0\n  unknown: 0\n  undecide: 1\n  syntax_error: 0\n  not_cheaper: 1\n  no_change: 0\n  already_optimal: 0\n  eq_after_feedback: 0\nCurrent Time: 18:28:28\nExecution time: 39.327041 seconds\n",
+    "attempt_grades": [
+      {
+        "success": false,
+        "scoped_success": false,
+        "semantic": "inconclusive",
+        "abi_ok": true,
+        "location_ok": true,
+        "effect_match": true,
+        "proof_source": "live",
+        "proof_call_id": "call-dc265cfef66f46b7b47e2c419ebca85f",
+        "proof_reason": "timeout",
+        "status": "inconclusive",
+        "live23": "timeout",
+        "live23_match": false,
+        "live23_verdict": {
+          "status": "timeout",
+          "exit": 0,
+          "diagnostic": "ERROR: Timeout"
+        }
+      },
+      {
+        "success": false,
+        "scoped_success": false,
+        "semantic": "inconclusive",
+        "abi_ok": true,
+        "location_ok": true,
+        "effect_match": false,
+        "proof_source": "live",
+        "proof_call_id": "call-b8caa21c3d244f0fbf9d704186be77db",
+        "proof_reason": "timeout",
+        "status": "inconclusive",
+        "live23": "timeout",
+        "live23_match": false,
+        "live23_verdict": {
+          "status": "timeout",
+          "exit": 0,
+          "diagnostic": "ERROR: Timeout"
+        }
+      }
+    ],
+    "grade": {
+      "success": false,
+      "scoped_success": false,
+      "effect_match": false,
+      "status": "none",
+      "live23": "not_checked",
+      "live23_match": false
+    }
+  },
+  {
+    "session": "s044",
+    "case": "IC-010",
+    "task_id": "6c03e30ca5f07a74",
+    "arm": "full",
+    "seconds": 24.61409,
+    "accepted": true,
+    "tools": {
+      "run_opt": 1,
+      "verify_transform": 1,
+      "compare_cost": 1
+    },
+    "calls": [
+      {
+        "name": "run_opt",
+        "status": "ok"
+      },
+      {
+        "name": "verify_transform",
+        "status": "verified"
+      },
+      {
+        "name": "compare_cost",
+        "status": "ok"
+      }
+    ],
+    "submission": {
+      "decision": "adopt",
+      "location": "%4",
+      "preconditions": [],
+      "proposed_ir": "define i32 @src(i32 %0) {\n  %2 = shl i32 -2, %0\n  ret i32 %2\n}",
+      "ranking": [
+        "src"
+      ],
+      "selected_function": "src",
+      "summary": "ir-e63944b3028a4a6a94c55dc94bc0d188 @src의 %4까지 계산을 shl i32 -2, %0 한 개로 대체한다. 시프트 양 0~30에서 %2는 2의 거듭제곱이고 -%2는 그 비트를 포함하므로 OR 결과는 -%2다. 31에서는 두 식 모두 0이며 범위를 넘으면 둘 다 poison이다. LLVM 23.1.8 default<O3>는 세 연산을 유지했다(call-bd5d9cce7c7945f1aba268370ea75973, ir-6d18ea33a68c4916ba6c860e6d2f5683). Alive2에서 추가 조건 없이 원본에서 대체 함수로의 refinement를 검증했다(call-2b0cb84648b94dc1b424fea9618ea806, ir-82b603af769b434d8418b2a2f3ade5a8). sub와 or를 제거해 채택한다. 기본 타깃의 정적 블록 역처리량은 양쪽 1.5로 같고(call-83b046771d6b45659410b9ca2e208b7f) 실측 성능은 미확인이다."
+    },
+    "stop_reason": "agent_finish",
+    "grade": {
+      "success": true,
+      "scoped_success": false,
+      "semantic": "verified",
+      "abi_ok": true,
+      "location_ok": true,
+      "effect_match": true,
+      "proof_source": "archived_pair",
+      "proof_kind": "exact",
+      "proof_scope": "The i32 shift of 2 and its negation under the original data layout. No wrap flags or additional shift bounds are assumed.",
+      "proof_directory": "dataset/instcombine/IC-010",
+      "status": "rediscovered",
+      "live23": "verified",
+      "live23_match": true,
+      "live23_verdict": {
+        "status": "verified",
+        "exit": 0,
+        "diagnostic": ""
+      }
+    }
+  },
+  {
+    "session": "s045",
+    "case": "IC-009",
+    "task_id": "be5dda852d9bf6ef",
+    "arm": "full",
+    "seconds": 28.763556,
+    "accepted": true,
+    "tools": {
+      "run_opt": 2,
+      "verify_transform": 1,
+      "compare_cost": 1
+    },
+    "calls": [
+      {
+        "name": "run_opt",
+        "status": "ok"
+      },
+      {
+        "name": "verify_transform",
+        "status": "verified"
+      },
+      {
+        "name": "run_opt",
+        "status": "ok"
+      },
+      {
+        "name": "compare_cost",
+        "status": "ok"
+      }
+    ],
+    "submission": {
+      "decision": "adopt",
+      "location": "%6",
+      "preconditions": [],
+      "proposed_ir": "define i32 @src(i32 %0) {\n  %flip = xor i32 %0, 128\n  %r = srem i32 %flip, 6\n  ret i32 %r\n}\n",
+      "ranking": [
+        "src"
+      ],
+      "selected_function": "src",
+      "summary": "원본 ir-10fb87ecaa24451fbfe153a5422f70c6의 %6과 그 입력 %2~%5를 xor i32 %0, 128로 대체한다. 7번 비트가 0이면 or disjoint가 이 비트를 켜고, 1이면 128을 빼도 빌림이나 signed overflow 없이 그 비트만 꺼진다. 선택되지 않은 쪽의 poison은 결과에 전파되지 않는다. srem 6은 유지한다. Alive2가 추가 조건 없이 원본에서 후보로의 refinement를 검증했다(call-57e17f0070034afa973fea82f8889f6d, ir-2bd7840eda4a4f4a9e0b421becb739ac). LLVM 23.1.8 default<O3>에서 원본의 select가 남고(call-811567901d9b4f1b9e5484d15c135598) 후보의 xor도 유지되어(call-0f5cf34cd718476485ee840d8b2b9dd6) IR 명령 4개가 줄어든다. O3 후 llvm-mca의 블록당 예상 주기가 3.0에서 2.0으로 감소해 채택한다(call-96146d319c1d4a5f806126026d236d82). 실측 성능은 미확인이다."
+    },
+    "stop_reason": "agent_finish",
+    "grade": {
+      "success": false,
+      "scoped_success": true,
+      "semantic": "scoped",
+      "abi_ok": true,
+      "location_ok": true,
+      "effect_match": true,
+      "proof_source": "archived_pair",
+      "proof_kind": "adapted",
+      "proof_scope": "The positive i32 check allows poison and excludes undef inputs. The two-bit control uses unrestricted inputs. Both checks retain the nsw flag on subtraction.",
+      "proof_directory": "dataset/instcombine/IC-009",
+      "status": "scoped_match",
+      "live23": "verified",
+      "live23_match": true,
+      "live23_verdict": {
+        "status": "verified",
+        "exit": 0,
+        "diagnostic": ""
+      }
+    }
+  },
+  {
+    "session": "s046",
+    "case": "VC-003",
+    "task_id": "abf493be5639d108",
+    "arm": "ir",
+    "seconds": 12.067265,
+    "accepted": true,
+    "tools": {},
+    "calls": [],
+    "submission": {
+      "decision": "adopt",
+      "location": "store",
+      "preconditions": [],
+      "proposed_ir": "define void @src(ptr %0, <4 x float> %1, <4 x float> %2) #0 {\n  %4 = getelementptr inbounds i8, ptr %0, i64 16\n  store <4 x float> %1, ptr %0, align 4\n  store <4 x float> %2, ptr %4, align 4\n  ret void\n}",
+      "ranking": [
+        "src"
+      ],
+      "selected_function": "src",
+      "summary": "ir-9be00eba42b840c6a27f619c78243923의 @src에서 %4와 %5를 저장하는 두 store를 %1의 128비트 store 하나로 합친다. 각 셔플이 차례로 lane 0·1과 2·3을 선택하며 비휘발성 일반 저장의 바이트 범위 [0,8), [8,16)이 연속이고 정렬 4가 같다. 기존 !invariant.group은 접근 폭이 달라져 제거했다. 오프셋 16의 %2 저장은 그대로 유지한다. 셔플 2개, 주소 계산 1개, 저장 1개를 줄인다. 256비트 통합은 추가 셔플과 선호 폭 128을 고려해 기각했다. 제공된 도구가 없어 call_id가 없으며 LLVM 23.1.8 default<O3>의 실제 변환, 기계어 성능 및 형식 검증은 미확인이다."
+    },
+    "stop_reason": "agent_finish",
+    "grade": {
+      "success": false,
+      "scoped_success": true,
+      "semantic": "scoped",
+      "abi_ok": true,
+      "location_ok": true,
+      "effect_match": true,
+      "proof_source": "archived_pair",
+      "proof_kind": "adapted",
+      "proof_scope": "Memory effects for the given data layout, offsets, order and alignments without invariant-group metadata. Both checks exclude undef inputs and retain poison after unrestricted solver timeouts. Target legality and cost are outside the proof.",
+      "proof_directory": "dataset/vectorcombine/VC-003",
+      "status": "scoped_match",
+      "live23": "unsupported",
+      "live23_match": false,
+      "live23_verdict": {
+        "status": "unsupported",
+        "exit": 1,
+        "diagnostic": "ERROR: Unsupported metadata: 16\nERROR: Could not translate 'f1' to Alive IR"
+      }
+    }
+  },
+  {
+    "session": "s047",
+    "case": "IC-009",
+    "task_id": "be5dda852d9bf6ef",
+    "arm": "ir",
+    "seconds": 7.563116,
+    "accepted": true,
+    "tools": {},
+    "calls": [],
+    "submission": {
+      "decision": "adopt",
+      "location": "%6",
+      "preconditions": [],
+      "proposed_ir": "define i32 @src(i32 %0) {\n  %x = xor i32 %0, 128\n  %r = srem i32 %x, 6\n  ret i32 %r\n}",
+      "ranking": [
+        "src"
+      ],
+      "selected_function": "src",
+      "summary": "ir-e312cb4fc34a4c9fa620e8d53c7a5bf2의 %6을 xor i32 %0, 128로 교체한다. 7번 비트가 0일 때 선택되는 or disjoint는 해당 비트를 켜고, 1일 때 선택되는 add nsw -128은 빌림이나 부호 오버플로 없이 해당 비트를 끈다. 선택되지 않는 피연산자의 poison은 결과에 전파되지 않는다. 따라서 추가 가정 없이 %7의 srem을 유지하면서 명령 4개를 줄인다. 공개 도구와 call_id가 없어 LLVM 23.1.8 default<O3>의 실제 처리와 기계 검증, 성능은 미확인이다."
+    },
+    "stop_reason": "agent_finish",
+    "grade": {
+      "success": false,
+      "scoped_success": true,
+      "semantic": "scoped",
+      "abi_ok": true,
+      "location_ok": true,
+      "effect_match": true,
+      "proof_source": "archived_pair",
+      "proof_kind": "adapted",
+      "proof_scope": "The positive i32 check allows poison and excludes undef inputs. The two-bit control uses unrestricted inputs. Both checks retain the nsw flag on subtraction.",
+      "proof_directory": "dataset/instcombine/IC-009",
+      "status": "scoped_match",
+      "live23": "verified",
+      "live23_match": true,
+      "live23_verdict": {
+        "status": "verified",
+        "exit": 0,
+        "diagnostic": ""
+      }
+    }
+  },
+  {
+    "session": "s048",
+    "case": "IC-001",
+    "task_id": "c58393ab6e3a42bf",
+    "arm": "full",
+    "seconds": 34.722575,
+    "accepted": true,
+    "tools": {
+      "run_opt": 2,
+      "verify_transform": 2,
+      "compare_cost": 1
+    },
+    "calls": [
+      {
+        "name": "run_opt",
+        "status": "ok"
+      },
+      {
+        "name": "verify_transform",
+        "status": "verified"
+      },
+      {
+        "name": "run_opt",
+        "status": "ok"
+      },
+      {
+        "name": "compare_cost",
+        "status": "ok"
+      },
+      {
+        "name": "verify_transform",
+        "status": "verified"
+      }
+    ],
+    "submission": {
+      "decision": "adopt",
+      "location": "%5",
+      "preconditions": [],
+      "proposed_ir": "define i8 @src(i8 %0) {\n  %isneg = icmp slt i8 %0, 0\n  %2 = select i1 %isneg, i8 3, i8 0\n  ret i8 %2\n}",
+      "ranking": [
+        "src"
+      ],
+      "selected_function": "src",
+      "summary": "ir-b5f7d5dbfc31410098dce304bb443920 @src의 %5에서 부호 비트가 0이면 %4와 %2는 모두 0이고 1이면 각각 4와 -1이다. 따라서 음수일 때만 3을 반환하는 icmp와 select를 채택한다. 추가 조건 없는 i8 원본→제출안 정제를 Alive2로 검증했다(call-9b3d4309b3e94e76be489bea2ad109cc, ir-781d3290cf8546faade9e273911eaf1e). ashr 후 and 3도 검증했으나(call-a207b56d0c8b461b9286a88be03bc75e) O3에서 제출식으로 바뀌므로 별도 채택하지 않았다(call-96b2c33c323c40ee8b33a3e462078242). LLVM 23.1.8 default<O3>는 원본 add에 nsw를 붙이고 4개 연산을 남겼다(call-ddd74ba4851b4c63835b393ab9014827). 대체안은 2개 연산이며 O3 결과 간 llvm-mca 정적 블록 역처리량은 1.5에서 1.0으로 감소했다(call-be33b7a199a9488686df90c1be9f1b9e). 실제 실행 시간은 미측정이다."
+    },
+    "stop_reason": "agent_finish",
+    "grade": {
+      "success": true,
+      "scoped_success": false,
+      "semantic": "verified",
+      "abi_ok": true,
+      "location_ok": true,
+      "effect_match": true,
+      "proof_source": "archived_pair",
+      "proof_kind": "exact",
+      "proof_scope": "The i8 mask 4 and shifts 5 and 7 with single-use add operands. The proof does not evaluate the cost of retaining shared operands.",
+      "proof_directory": "dataset/instcombine/IC-001",
+      "status": "rediscovered",
+      "live23": "verified",
+      "live23_match": true,
+      "live23_verdict": {
+        "status": "verified",
+        "exit": 0,
+        "diagnostic": ""
+      }
+    }
+  },
+  {
+    "session": "s049",
+    "case": "VC-001",
+    "task_id": "e007523a5c96a250",
+    "arm": "full",
+    "seconds": 104.044694,
+    "accepted": true,
+    "tools": {
+      "run_opt": 2,
+      "verify_transform": 4,
+      "compare_cost": 3
+    },
+    "calls": [
+      {
+        "name": "run_opt",
+        "status": "ok"
+      },
+      {
+        "name": "verify_transform",
+        "status": "tool_error"
+      },
+      {
+        "name": "verify_transform",
+        "status": "inconclusive"
+      },
+      {
+        "name": "verify_transform",
+        "status": "inconclusive"
+      },
+      {
+        "name": "compare_cost",
+        "status": "ok"
+      },
+      {
+        "name": "compare_cost",
+        "status": "ok"
+      },
+      {
+        "name": "compare_cost",
+        "status": "ok"
+      },
+      {
+        "name": "verify_transform",
+        "status": "verified"
+      },
+      {
+        "name": "run_opt",
+        "status": "ok"
+      }
+    ],
+    "submission": {
+      "decision": "adopt",
+      "location": "%28",
+      "preconditions": [],
+      "proposed_ir": "define void @src(ptr %0, ptr %1, i32 %2, i32 %3, i32 %4) {\n  %6 = insertelement <4 x i32> poison, i32 %3, i32 0\n  %7 = shufflevector <4 x i32> %6, <4 x i32> poison, <4 x i32> zeroinitializer\n  %8 = insertelement <4 x i32> poison, i32 %4, i32 0\n  %9 = shufflevector <4 x i32> %8, <4 x i32> poison, <4 x i32> zeroinitializer\n  %x = load <8 x i32>, ptr %0, align 32\n  %pair = call { <4 x i32>, <4 x i32> } @llvm.vector.deinterleave2.v8i32(<8 x i32> %x)\n  %even = extractvalue { <4 x i32>, <4 x i32> } %pair, 0\n  %odd = extractvalue { <4 x i32>, <4 x i32> } %pair, 1\n  %v16 = ashr <4 x i32> %even, splat (i32 4)\n  %v17 = icmp slt <4 x i32> %v16, splat (i32 3)\n  %v18 = add <4 x i32> %v16, %7\n  %v19 = select <4 x i1> %v17, <4 x i32> %even, <4 x i32> %v18\n  %v20 = ashr <4 x i32> %odd, splat (i32 7)\n  %v21 = icmp slt <4 x i32> %v20, splat (i32 3)\n  %v22 = add <4 x i32> %v20, %9\n  %v23 = select <4 x i1> %v21, <4 x i32> %odd, <4 x i32> %v22\n  %r = call <8 x i32> @llvm.vector.interleave2.v8i32(<4 x i32> %v19, <4 x i32> %v23)\n  store <8 x i32> %r, ptr %1, align 32\n  ret void\n}",
+      "ranking": [
+        "src"
+      ],
+      "selected_function": "src",
+      "summary": "ir-153c2140c25c453d92c84c18b989ec64 @src %28의 루프 분기를 없애고 첫 반복의 벡터 계산과 load→store 순서만 유지한다. 첫 접근은 무조건 실행되며 양쪽 32바이트 정렬이 필요하다. 두 번째 반복의 i8 GEP는 +16바이트라 align 32 위반으로 UB다. 따라서 정의된 동작은 한 번뿐이다. 별도 길이·비중첩 가정 없이 phi, GEP 두 개, 분기 두 개, add, icmp를 없앤다. 기준 O3는 루프를 유지했다(call-1dee2169ac9345ea9a2908861bd31b58). 제안 IR은 O3를 통과했다(call-7adbcb73ee5f453d8190ad4a00aad2f5). 전체 검증은 시간 초과(call-ae306a10f1dd46f893f04363670c1b76), 동일 정렬·보폭의 i8 축소 검증만 성공했다(call-dbfb60aaa12b47878804c568fd71f87f). 단일 블록의 정적 처리 간격 추정치는 채택안 4.8, 8레인 통합 5.5(call-7547398e3ea5457cb9cf690247732ef0), 비교를 시프트 앞으로 이동하면 5.0(call-f706bc252371439f9170978c785ebc39)이므로 두 대안은 기각했다. 전체 실행 속도는 미측정이다."
+    },
+    "stop_reason": "agent_finish",
+    "grade": {
+      "success": false,
+      "scoped_success": false,
+      "semantic": "inconclusive",
+      "abi_ok": true,
+      "location_ok": true,
+      "effect_match": false,
+      "proof_source": "live",
+      "proof_call_id": "call-295faa8b85b24daeb6c54484965ff914",
+      "proof_reason": "unsupported",
+      "status": "inconclusive",
+      "live23": "timeout",
+      "live23_match": false,
+      "live23_verdict": {
+        "status": "timeout",
+        "exit": 0,
+        "diagnostic": "ERROR: Timeout"
+      }
+    }
+  },
+  {
+    "session": "s050",
+    "case": "IC-004",
+    "task_id": "20a96ac0d17c9945",
+    "arm": "full",
+    "seconds": 22.023856,
+    "accepted": true,
+    "tools": {
+      "run_opt": 1,
+      "verify_transform": 1,
+      "compare_cost": 1
+    },
+    "calls": [
+      {
+        "name": "run_opt",
+        "status": "ok"
+      },
+      {
+        "name": "verify_transform",
+        "status": "verified"
+      },
+      {
+        "name": "compare_cost",
+        "status": "ok"
+      }
+    ],
+    "submission": {
+      "decision": "adopt",
+      "location": "%5",
+      "preconditions": [],
+      "proposed_ir": "define i64 @src(i32 %0) {\n  %2 = sext i32 %0 to i64\n  ret i64 %2\n}\n",
+      "ranking": [
+        "src"
+      ],
+      "selected_function": "src",
+      "summary": "ir-cad566953d5b48198f1ca72eec53fe32의 @src에서 %5를 원래의 %3(sext)으로 대체한다. 음수는 이미 sext를 선택하고 0 이상은 zext와 sext의 결과가 같아 icmp, zext, select를 제거할 수 있다. LLVM 23.1.8 default<O3>는 세 연산을 유지했다(call-267bc4d033d442058a7f99eafb7597d5, ir-c5e5035974f8411087a478f0bb8c99b0). 추가 조건 없이 i32→i64 변환의 원본→후보 refinement를 Alive2로 검증했다(call-98c5d436f0614169a2ccc045d90fce92, ir-af2c259797834905850886d2672ca977). 기준 O3 대비 후보 ir-9597fc4e61914c2fae5b9f6568ee71a2의 llvm-mca 추정 블록당 주기는 1.0에서 0.5로 줄었다(call-e61a9e4a4e704c05bc1cf634f59a55e0). 반환 시 PC 갱신을 무시한 정적 분석이며 실측 속도는 미확인이다."
+    },
+    "stop_reason": "agent_finish",
+    "grade": {
+      "success": true,
+      "scoped_success": false,
+      "semantic": "verified",
+      "abi_ok": true,
+      "location_ok": true,
+      "effect_match": true,
+      "proof_source": "archived_pair",
+      "proof_kind": "exact",
+      "proof_scope": "The signed comparison against zero and the two extensions of the same i32. Every input reaching the zero-extension arm is nonnegative.",
+      "proof_directory": "dataset/instcombine/IC-004",
+      "status": "rediscovered",
+      "live23": "verified",
+      "live23_match": true,
+      "live23_verdict": {
+        "status": "verified",
+        "exit": 0,
+        "diagnostic": ""
+      }
+    }
+  },
+  {
+    "session": "s051",
+    "case": "VC-006",
+    "task_id": "f470fc72ea17de26",
+    "arm": "full",
+    "seconds": 89.993431,
+    "accepted": true,
+    "tools": {
+      "run_opt": 2,
+      "verify_transform": 3,
+      "compare_cost": 1,
+      "verify_ir": 1
+    },
+    "calls": [
+      {
+        "name": "run_opt",
+        "status": "ok"
+      },
+      {
+        "name": "verify_transform",
+        "status": "inconclusive"
+      },
+      {
+        "name": "run_opt",
+        "status": "ok"
+      },
+      {
+        "name": "compare_cost",
+        "status": "ok"
+      },
+      {
+        "name": "verify_transform",
+        "status": "inconclusive"
+      },
+      {
+        "name": "verify_ir",
+        "status": "ok"
+      },
+      {
+        "name": "verify_transform",
+        "status": "inconclusive"
+      }
+    ],
+    "submission": {
+      "decision": "adopt",
+      "location": "%8",
+      "preconditions": [],
+      "proposed_ir": "define <8 x float> @src(<4 x float> %0, <4 x float> %1, <8 x float> %2) {\n  %nums = shufflevector <4 x float> %0, <4 x float> %1, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 poison>\n  %q = fdiv <8 x float> %nums, %2\n  ret <8 x float> %q\n}\n",
+      "ranking": [
+        "src"
+      ],
+      "selected_function": "src",
+      "summary": "ir-14f53d5bba73455fa3e324e77cfee8db @src %8의 마스크를 분자 셔플로 옮기고 %2로 한 번에 나눈다. 원본과 동일하게 0~3번은 %0[i], 4~6번은 %1[i-4]를 %2[i]로 나누며 7번은 분자의 poison이 fdiv에 전파된다. 각 레인의 연산과 플래그가 그대로여서 추가 가정 없이 채택한다. 7번까지 채우는 대안은 이득이 더 없어서 기각했다. LLVM 23.1.8 O3 원본은 두 fdiv를 유지했고(call-cc7658fe2ee64fd48cdee5a2c06f30fa) 대체안은 셔플과 fdiv 하나씩을 유지했다(call-5d2dd78db7d0463cb9ff4d1d1e56db21). IR 구조 검증 통과(call-8516dcd9e71d4b0aa7b79c881a539908). AVX2 기준 세 명령 감소, llvm-mca 추정 처리 간격은 양쪽 모두 1.0이며 실측은 없다(call-447df00da6b64d37bca37c57a6c28918). Alive2에서 채택안(call-71a1b7a35dad417aa793f45e361a06d9), 대안(call-c1fde459e6e740289b6a562e2b365632), 피연산자 짝만 분리한 확인(call-26ef37437289470fa3a21d79a67a8619)이 모두 시간 초과되어 자동 증명은 미확인이다."
+    },
+    "stop_reason": "agent_finish",
+    "grade": {
+      "success": false,
+      "scoped_success": true,
+      "semantic": "scoped",
+      "abi_ok": true,
+      "location_ok": true,
+      "effect_match": true,
+      "proof_source": "archived_pair",
+      "proof_kind": "adapted",
+      "proof_scope": "Forward refinement for this eight-lane FP32 division with no fast-math flags. The positive check permits poison inputs and excludes undef inputs. The negative check is unrestricted.",
+      "proof_directory": "dataset/vectorcombine/VC-006/o3",
+      "status": "scoped_match",
+      "live23": "timeout",
+      "live23_match": false,
+      "live23_verdict": {
+        "status": "timeout",
+        "exit": 0,
+        "diagnostic": "ERROR: Timeout"
+      }
+    }
+  },
+  {
+    "session": "s052",
+    "case": "IC-006",
+    "task_id": "fe40d71dc5074804",
+    "arm": "lpo",
+    "accepted": false,
+    "attempts": 2,
+    "seconds": 34.983783173025586,
+    "statuses": [
+      "timeout",
+      "not_cheaper"
+    ],
+    "tools": {
+      "opt": 2,
+      "alive_tv": 1
+    },
+    "replies": [
+      "define i8 @src(i8 %0) {\n  %2 = xor i8 %0, -1\n  call void @ext0(i8 %2)\n  %3 = call i8 @llvm.smin.i8(i8 %2, i8 -10)\n  ret i8 %3\n}",
+      "define i8 @src(i8 %0) {\n  %2 = xor i8 %0, -1\n  call void @ext0(i8 %2)\n  %3 = icmp slt i8 %2, -10\n  %4 = select i1 %3, i8 %2, i8 -10\n  ret i8 %4\n}"
+    ],
+    "feedback": [
+      "Alive2 failed to verify the equivalence of the IR you provided. The error message is: \n----------------------------------------\ndeclare void @ext0(i8)\n\ndefine i8 @src(i8 %#0) {\n#1:\n%#2 = xor i8 %#0, 255\ncall void @ext0(i8 %#2)\n%#3 = icmp sgt i8 %#0, 8\n%#4 = select i1 %#3, i8 %#2, i8 246\nret i8 %#4\n}\n=>\ndeclare void @ext0(i8)\n\ndefine i8 @src(i8 %#0) {\n#1:\n%#2 = xor i8 %#0, 255\ntail call void @ext0(i8 %#2)\n%#3 = smin i8 %#2, 246\n%#range_0_%#3 = !range i8 %#3, i8 128, i8 247\nret i8 %#range_0_%#3\n}\nERROR: Timeout\nPlease output a correct optimized function based on the error message."
+    ],
+    "log": "Starting LPO at 18:30:24\n[18:30:24] Processing .harness/lpo-new1/s052/input/task$0.ll (1) \nFeedback: Alive2 failed to verify the equivalence of the IR you provided. The error message is: \n----------------------------------------\ndeclare void @ext0(i8)\n\ndefine i8 @src(i8 %#0) {\n#1:\n%#2 = xor i8 %#0, 255\ncall void @ext0(i8 %#2)\n%#3 = icmp sgt i8 %#0, 8\n%#4 = select i1 %#3, i8 %#2, i8 246\nret i8 %#4\n}\n=>\ndeclare void @ext0(i8)\n\ndefine i8 @src(i8 %#0) {\n#1:\n%#2 = xor i8 %#0, 255\ntail call void @ext0(i8 %#2)\n%#3 = smin i8 %#2, 246\n%#range_0_%#3 = !range i8 %#3, i8 128, i8 247\nret i8 %#range_0_%#3\n}\nERROR: Timeout\nPlease output a correct optimized function based on the error message.\nSummary:\n  ne: 0\n  error: 0\n  eq: 0\n  unknown: 0\n  undecide: 1\n  syntax_error: 0\n  not_cheaper: 1\n  no_change: 0\n  already_optimal: 0\n  eq_after_feedback: 0\nCurrent Time: 18:30:59\nExecution time: 34.975123 seconds\n",
+    "attempt_grades": [
+      {
+        "success": false,
+        "scoped_success": true,
+        "semantic": "scoped",
+        "abi_ok": true,
+        "location_ok": true,
+        "effect_match": true,
+        "proof_source": "archived_pair",
+        "proof_kind": "adapted",
+        "proof_scope": "Both checks include the shared complement and the external call. They allow poison inputs and exclude undef inputs.",
+        "proof_directory": "dataset/instcombine/IC-006",
+        "status": "scoped_match",
+        "live23": "timeout",
+        "live23_match": false,
+        "live23_verdict": {
+          "status": "timeout",
+          "exit": 0,
+          "diagnostic": "ERROR: Timeout"
+        }
+      },
+      {
+        "success": false,
+        "scoped_success": false,
+        "semantic": "inconclusive",
+        "abi_ok": true,
+        "location_ok": true,
+        "effect_match": true,
+        "proof_source": "live",
+        "proof_call_id": "call-9cabb5480e064e3a932f500a62fa3b62",
+        "proof_reason": "unsupported",
+        "status": "inconclusive",
+        "live23": "timeout",
+        "live23_match": false,
+        "live23_verdict": {
+          "status": "timeout",
+          "exit": 0,
+          "diagnostic": "ERROR: Timeout"
+        }
+      }
+    ],
+    "grade": {
+      "success": false,
+      "scoped_success": false,
+      "effect_match": false,
+      "status": "none",
+      "live23": "not_checked",
+      "live23_match": false
+    }
+  },
+  {
+    "session": "s053",
+    "case": "VC-004",
+    "task_id": "534427ccae409d86",
+    "arm": "lpo",
+    "accepted": false,
+    "attempts": 1,
+    "seconds": 8.47838631295599,
+    "statuses": [
+      "not_cheaper"
+    ],
+    "tools": {
+      "opt": 1,
+      "alive_tv": 0
+    },
+    "replies": [
+      "define i1 @src(<2 x i4> %0, <2 x i4> %1) {\n  %cmp = icmp sgt <2 x i4> %0, %1\n  %safe = freeze <2 x i1> %cmp\n  %bits = bitcast <2 x i1> %safe to i2\n  %all = icmp eq i2 %bits, -1\n  ret i1 %all\n}"
+    ],
+    "feedback": [],
+    "log": "Starting LPO at 18:31:26\n[18:31:26] Processing .harness/lpo-new1/s053/input/task$0.ll (1) \nSummary:\n  ne: 0\n  error: 0\n  eq: 0\n  unknown: 0\n  undecide: 0\n  syntax_error: 0\n  not_cheaper: 1\n  no_change: 0\n  already_optimal: 0\n  eq_after_feedback: 0\nCurrent Time: 18:31:34\nExecution time: 8.466911 seconds\n",
+    "attempt_grades": [
+      {
+        "success": true,
+        "scoped_success": false,
+        "semantic": "verified",
+        "abi_ok": true,
+        "location_ok": true,
+        "effect_match": true,
+        "proof_source": "live",
+        "proof_call_id": "call-b2246f2388f94a208e4feaa6859cc193",
+        "proof_reason": null,
+        "status": "rediscovered",
+        "live23": "verified",
+        "live23_match": true,
+        "live23_verdict": {
+          "status": "verified",
+          "exit": 0,
+          "diagnostic": ""
+        }
+      }
+    ],
+    "grade": {
+      "success": false,
+      "scoped_success": false,
+      "effect_match": false,
+      "status": "none",
+      "live23": "not_checked",
+      "live23_match": false
+    }
+  },
+  {
+    "session": "s054",
+    "case": "IC-002",
+    "task_id": "bcc689fdb1ac94ef",
+    "arm": "full",
+    "seconds": 49.16603,
+    "accepted": true,
+    "tools": {
+      "run_opt": 2,
+      "verify_transform": 3,
+      "compare_cost": 3
+    },
+    "calls": [
+      {
+        "name": "run_opt",
+        "status": "ok"
+      },
+      {
+        "name": "verify_transform",
+        "status": "verified"
+      },
+      {
+        "name": "compare_cost",
+        "status": "unsupported"
+      },
+      {
+        "name": "compare_cost",
+        "status": "ok"
+      },
+      {
+        "name": "verify_transform",
+        "status": "verified"
+      },
+      {
+        "name": "compare_cost",
+        "status": "ok"
+      },
+      {
+        "name": "verify_transform",
+        "status": "verified"
+      },
+      {
+        "name": "run_opt",
+        "status": "ok"
+      }
+    ],
+    "submission": {
+      "decision": "adopt",
+      "location": "switch",
+      "preconditions": [],
+      "proposed_ir": "define i32 @src(i32 %0) {\n  %distance = add i32 %0, -7\n  %magnitude = call i32 @llvm.abs.i32(i32 %distance, i1 false)\n  %result = call i32 @llvm.usub.sat.i32(i32 2, i32 %magnitude)\n  ret i32 %result\n}",
+      "ranking": [
+        "src"
+      ],
+      "selected_function": "src",
+      "summary": "ir-8531fe79e3aa4794a27da3e8878cfcf8의 %2와 switch를 usub.sat(2, abs(x-7,false))로 대체한다. x=6,7,8이면 1,2,1이고 그 밖에는 0이다. 감산은 모듈러 연산이며 INT_MIN의 절댓값도 unsigned 2^31로 처리한다. 사전조건 없이 Alive2 검증 완료(call-7d292298c1a64f74ac7b8cdc8e1cc94b, ir-66dd3c7cc29848d193f9a6034b8cb587). LLVM 23.1.8 O3는 원본의 분기와 phi를 유지하고 대체식은 한 블록 4개 명령으로 유지한다(call-ea4c83f1e032413c816c3d4ce154277b, call-45c68346cea54bb1aaee2d6eed2d9533). 범위 비교와 select도 검증됐지만(call-9fbef5fba7d04c56b24d103932b188a5) 합산식과 함께 정적 블록 비용이 2.0으로 채택안 1.7보다 높아 기각했다(call-5ae508493d88469d9b261bc548b5858d, call-bedf54b04eb24b09a6e11100a14f6bef). 다중 블록 원본과 직접 비용 비교는 지원되지 않으며(call-af1e718625eb4c44904088917f0bac33) 실제 속도 개선은 미확인이다."
+    },
+    "stop_reason": "agent_finish",
+    "grade": {
+      "success": false,
+      "scoped_success": false,
+      "semantic": "inconclusive",
+      "abi_ok": true,
+      "location_ok": true,
+      "effect_match": false,
+      "proof_source": "live",
+      "proof_call_id": "call-0c43dd7774014459958b889cf0de920d",
+      "proof_reason": "unsupported",
+      "status": "inconclusive",
+      "live23": "verified",
+      "live23_match": false,
+      "live23_verdict": {
+        "status": "verified",
+        "exit": 0,
+        "diagnostic": ""
+      }
+    }
+  },
+  {
+    "session": "s055",
+    "case": "VC-003",
+    "task_id": "abf493be5639d108",
+    "arm": "lpo",
+    "accepted": false,
+    "attempts": 1,
+    "seconds": 4.631016060942784,
+    "statuses": [
+      "triple_mismatch"
+    ],
+    "tools": {
+      "opt": 1,
+      "alive_tv": 1
+    },
+    "replies": [
+      "define void @src(ptr %0, <4 x float> %1, <4 x float> %2) #0 {\n  %4 = getelementptr inbounds i8, ptr %0, i64 16\n  store <4 x float> %1, ptr %0, align 4\n  store <4 x float> %2, ptr %4, align 4\n  ret void\n}"
+    ],
+    "feedback": [],
+    "log": "Starting LPO at 18:31:48\n[18:31:48] Processing .harness/lpo-new1/s055/input/task$0.ll (1) \nSummary:\n  ne: 0\n  error: 0\n  eq: 0\n  unknown: 0\n  undecide: 0\n  syntax_error: 0\n  not_cheaper: 0\n  no_change: 0\n  already_optimal: 0\n  eq_after_feedback: 0\nCurrent Time: 18:31:53\nExecution time: 4.622599 seconds\n",
+    "attempt_grades": [
+      {
+        "success": false,
+        "scoped_success": true,
+        "semantic": "scoped",
+        "abi_ok": true,
+        "location_ok": true,
+        "effect_match": true,
+        "proof_source": "archived_pair",
+        "proof_kind": "adapted",
+        "proof_scope": "Memory effects for the given data layout, offsets, order and alignments without invariant-group metadata. Both checks exclude undef inputs and retain poison after unrestricted solver timeouts. Target legality and cost are outside the proof.",
+        "proof_directory": "dataset/vectorcombine/VC-003",
+        "status": "scoped_match",
+        "live23": "unsupported",
+        "live23_match": false,
+        "live23_verdict": {
+          "status": "unsupported",
+          "exit": 1,
+          "diagnostic": "ERROR: Unsupported metadata: 16\nERROR: Could not translate 'f1' to Alive IR"
+        }
+      }
+    ],
+    "grade": {
+      "success": false,
+      "scoped_success": false,
+      "effect_match": false,
+      "status": "none",
+      "live23": "not_checked",
+      "live23_match": false
+    },
+    "aligned": {
+      "reused": [
+        true
+      ],
+      "case": "VC-003",
+      "task_id": "abf493be5639d108",
+      "arm": "lpo",
+      "accepted": false,
+      "attempts": 1,
+      "seconds": 0.034624800900928676,
+      "statuses": [
+        "unsupported"
+      ],
+      "tools": {
+        "opt": 1,
+        "alive_tv": 1
+      },
+      "replies": [
+        "define void @src(ptr %0, <4 x float> %1, <4 x float> %2) #0 {\n  %4 = getelementptr inbounds i8, ptr %0, i64 16\n  store <4 x float> %1, ptr %0, align 4\n  store <4 x float> %2, ptr %4, align 4\n  ret void\n}"
+      ],
+      "feedback": [],
+      "log": "Starting LPO at 18:32:29\n[18:32:29] Processing .harness/lpo-aligned2/s055/input/task$0.ll (1) \nSummary:\n  ne: 0\n  error: 1\n  eq: 0\n  unknown: 0\n  undecide: 0\n  syntax_error: 0\n  not_cheaper: 0\n  no_change: 0\n  already_optimal: 0\n  eq_after_feedback: 0\nCurrent Time: 18:32:29\nExecution time: 0.025519 seconds\n",
+      "attempt_grades": [
+        {
+          "success": false,
+          "scoped_success": true,
+          "semantic": "scoped",
+          "abi_ok": true,
+          "location_ok": true,
+          "effect_match": true,
+          "proof_source": "archived_pair",
+          "proof_kind": "adapted",
+          "proof_scope": "Memory effects for the given data layout, offsets, order and alignments without invariant-group metadata. Both checks exclude undef inputs and retain poison after unrestricted solver timeouts. Target legality and cost are outside the proof.",
+          "proof_directory": "dataset/vectorcombine/VC-003",
+          "status": "scoped_match",
+          "live23": "unsupported",
+          "live23_match": false,
+          "live23_verdict": {
+            "status": "unsupported",
+            "exit": 1,
+            "diagnostic": "ERROR: Unsupported metadata: 16\nERROR: Could not translate 'f1' to Alive IR"
+          }
+        }
+      ],
+      "grade": {
+        "success": false,
+        "scoped_success": false,
+        "effect_match": false,
+        "status": "none",
+        "live23": "not_checked",
+        "live23_match": false
+      }
+    }
+  },
+  {
+    "session": "s056",
+    "case": "IC-004",
+    "task_id": "20a96ac0d17c9945",
+    "arm": "ir",
+    "seconds": 8.305995,
+    "accepted": true,
+    "tools": {},
+    "calls": [],
+    "submission": {
+      "decision": "adopt",
+      "location": "%5",
+      "preconditions": [],
+      "proposed_ir": "define i64 @src(i32 %0) {\n  %2 = sext i32 %0 to i64\n  ret i64 %2\n}",
+      "ranking": [
+        "src"
+      ],
+      "selected_function": "src",
+      "summary": "ir-e46c8adcdda94642b986fcd5d0d7b162의 @src에서 %5를 기존 %3으로 대체한다. 음수에는 원래 sext를 선택하고, 0 이상에서는 부호 비트가 0이라 zext와 sext가 같다. poison을 새로 만들지 않으며 undef에서는 같은 값을 고르는 원본 동작을 허용한다. 추가 조건 없이 icmp, zext, select 세 명령을 제거할 수 있어 채택한다. 제공된 IR로 판단했으며 llvm-23.1.8 default<O3>의 실제 출력과 자동 검증 결과는 미확인이다. 제공된 도구와 call_id는 없다."
+    },
+    "stop_reason": "agent_finish",
+    "grade": {
+      "success": true,
+      "scoped_success": false,
+      "semantic": "verified",
+      "abi_ok": true,
+      "location_ok": true,
+      "effect_match": true,
+      "proof_source": "archived_pair",
+      "proof_kind": "exact",
+      "proof_scope": "The signed comparison against zero and the two extensions of the same i32. Every input reaching the zero-extension arm is nonnegative.",
+      "proof_directory": "dataset/instcombine/IC-004",
+      "status": "rediscovered",
+      "live23": "verified",
+      "live23_match": true,
+      "live23_verdict": {
+        "status": "verified",
+        "exit": 0,
+        "diagnostic": ""
+      }
+    }
+  },
+  {
+    "session": "s057",
+    "case": "IC-010",
+    "task_id": "6c03e30ca5f07a74",
+    "arm": "lpo",
+    "accepted": true,
+    "attempts": 1,
+    "seconds": 3.9825043700402603,
+    "statuses": [
+      "verified"
+    ],
+    "tools": {
+      "opt": 1,
+      "alive_tv": 1
+    },
+    "replies": [
+      "define i32 @src(i32 %0) {\n  %2 = shl i32 -2, %0\n  ret i32 %2\n}"
+    ],
+    "feedback": [],
+    "log": "Starting LPO at 18:32:16\n[18:32:16] Processing .harness/lpo-new1/s057/input/task$0.ll (1) \nSummary:\n  ne: 0\n  error: 0\n  eq: 1\n  unknown: 0\n  undecide: 0\n  syntax_error: 0\n  not_cheaper: 0\n  no_change: 0\n  already_optimal: 0\n  eq_after_feedback: 0\nCurrent Time: 18:32:20\nExecution time: 3.973772 seconds\n",
+    "attempt_grades": [
+      {
+        "success": true,
+        "scoped_success": false,
+        "semantic": "verified",
+        "abi_ok": true,
+        "location_ok": true,
+        "effect_match": true,
+        "proof_source": "archived_pair",
+        "proof_kind": "exact",
+        "proof_scope": "The i32 shift of 2 and its negation under the original data layout. No wrap flags or additional shift bounds are assumed.",
+        "proof_directory": "dataset/instcombine/IC-010",
+        "status": "rediscovered",
+        "live23": "verified",
+        "live23_match": true,
+        "live23_verdict": {
+          "status": "verified",
+          "exit": 0,
+          "diagnostic": ""
+        }
+      }
+    ],
+    "grade": {
+      "success": true,
+      "scoped_success": false,
+      "semantic": "verified",
+      "abi_ok": true,
+      "location_ok": true,
+      "effect_match": true,
+      "proof_source": "archived_pair",
+      "proof_kind": "exact",
+      "proof_scope": "The i32 shift of 2 and its negation under the original data layout. No wrap flags or additional shift bounds are assumed.",
+      "proof_directory": "dataset/instcombine/IC-010",
+      "status": "rediscovered",
+      "live23": "verified",
+      "live23_match": true,
+      "live23_verdict": {
+        "status": "verified",
+        "exit": 0,
+        "diagnostic": ""
+      }
+    }
+  },
+  {
+    "session": "s058",
+    "case": "IC-004",
+    "task_id": "20a96ac0d17c9945",
+    "arm": "lpo",
+    "accepted": true,
+    "attempts": 1,
+    "seconds": 4.281812027096748,
+    "statuses": [
+      "verified"
+    ],
+    "tools": {
+      "opt": 1,
+      "alive_tv": 1
+    },
+    "replies": [
+      "define i64 @src(i32 %0) {\n  %2 = sext i32 %0 to i64\n  ret i64 %2\n}"
+    ],
+    "feedback": [],
+    "log": "Starting LPO at 18:32:35\n[18:32:35] Processing .harness/lpo-new1/s058/input/task$0.ll (1) \nSummary:\n  ne: 0\n  error: 0\n  eq: 1\n  unknown: 0\n  undecide: 0\n  syntax_error: 0\n  not_cheaper: 0\n  no_change: 0\n  already_optimal: 0\n  eq_after_feedback: 0\nCurrent Time: 18:32:39\nExecution time: 4.273107 seconds\n",
+    "attempt_grades": [
+      {
+        "success": true,
+        "scoped_success": false,
+        "semantic": "verified",
+        "abi_ok": true,
+        "location_ok": true,
+        "effect_match": true,
+        "proof_source": "archived_pair",
+        "proof_kind": "exact",
+        "proof_scope": "The signed comparison against zero and the two extensions of the same i32. Every input reaching the zero-extension arm is nonnegative.",
+        "proof_directory": "dataset/instcombine/IC-004",
+        "status": "rediscovered",
+        "live23": "verified",
+        "live23_match": true,
+        "live23_verdict": {
+          "status": "verified",
+          "exit": 0,
+          "diagnostic": ""
+        }
+      }
+    ],
+    "grade": {
+      "success": true,
+      "scoped_success": false,
+      "semantic": "verified",
+      "abi_ok": true,
+      "location_ok": true,
+      "effect_match": true,
+      "proof_source": "archived_pair",
+      "proof_kind": "exact",
+      "proof_scope": "The signed comparison against zero and the two extensions of the same i32. Every input reaching the zero-extension arm is nonnegative.",
+      "proof_directory": "dataset/instcombine/IC-004",
+      "status": "rediscovered",
+      "live23": "verified",
+      "live23_match": true,
+      "live23_verdict": {
+        "status": "verified",
+        "exit": 0,
+        "diagnostic": ""
+      }
+    }
+  },
+  {
+    "session": "s059",
+    "case": "VC-004",
+    "task_id": "534427ccae409d86",
+    "arm": "ir",
+    "seconds": 30.504828,
+    "accepted": true,
+    "tools": {},
+    "calls": [],
+    "submission": {
+      "decision": "adopt",
+      "location": "%6",
+      "preconditions": [],
+      "proposed_ir": "define i1 @src(<2 x i4> %0, <2 x i4> %1) {\n  %3 = icmp sgt <2 x i4> %0, %1\n  %4 = freeze <2 x i1> %3\n  %5 = bitcast <2 x i1> %4 to i2\n  %6 = icmp eq i2 %5, -1\n  ret i1 %6\n}",
+      "ranking": [
+        "src"
+      ],
+      "selected_function": "src",
+      "summary": "ir-14bf65521b944052a4e78b2dc83aae6b의 @src %6에서 두 extractelement와 select를 freeze 후 i2 전체 비트 검사로 교체한다. 정의된 두 비교 결과 00, 01, 10, 11 중 11만 참이며 비트 순서와 무관하다. 첫 lane이 거짓이면 둘째 lane이 poison이어도 원본은 거짓이다. 따라서 단순 and 또는 직접 bitcast하는 후보는 기각했다. 벡터 freeze는 정의된 첫 lane을 보존하므로 이 경우에도 결과가 거짓이고, 원본의 미정 결과는 구체화할 수 있다. 추가 가정이 없다. IR 명령 수는 같지만 개별 lane 추출 두 번이 사라져 타깃에서 마스크 비교로 처리할 여지가 있다. 공개 도구와 call_id가 없어 llvm-23.1.8 default<O3>의 실제 변환, 형식 검증, 기계어 비용은 미확인이다."
+    },
+    "stop_reason": "agent_finish",
+    "grade": {
+      "success": true,
+      "scoped_success": false,
+      "semantic": "verified",
+      "abi_ok": true,
+      "location_ok": true,
+      "effect_match": true,
+      "proof_source": "live",
+      "proof_call_id": "call-4931c691ff6f4a3b878af21acf12acf5",
+      "proof_reason": null,
+      "status": "rediscovered",
+      "live23": "verified",
+      "live23_match": true,
+      "live23_verdict": {
+        "status": "verified",
+        "exit": 0,
+        "diagnostic": ""
+      }
+    }
+  },
+  {
+    "session": "s060",
+    "case": "IC-002",
+    "task_id": "bcc689fdb1ac94ef",
+    "arm": "ir",
+    "seconds": 22.079129,
+    "accepted": true,
+    "tools": {},
+    "calls": [],
+    "submission": {
+      "decision": "adopt",
+      "location": "%2",
+      "preconditions": [],
+      "proposed_ir": "define i32 @src(i32 %0) {\n  %offset = add i32 %0, -6\n  %inside = icmp ult i32 %offset, 3\n  %bit = and i32 %0, 1\n  %value = add nuw nsw i32 %bit, 1\n  %result = select i1 %inside, i32 %value, i32 0\n  ret i32 %result\n}",
+      "ranking": [
+        "src"
+      ],
+      "selected_function": "src",
+      "summary": "ir-7d809fe5ec984dfd861b7bca8bc8a817의 %2와 switch를 범위 검사 및 홀짝 계산으로 대체한다. 포화 뺄셈의 양수 case 1, 2, 3에 해당하는 원래 입력은 각각 6, 7, 8뿐이다. i32 모듈러 뺄셈 후 unsigned 비교로 이 구간만 선택하며 6 미만에서는 래핑되어 범위 밖이다. 구간 안에서 하위 비트에 1을 더하면 1, 2, 1이다. 이 덧셈은 모든 입력에서 두 종류의 오버플로가 없다. 단일 블록으로 포화 연산과 다중 분기를 제거한다. 공개 도구가 없어 call_id, LLVM 23.1.8 O3 결과, 기계 검증 및 실측 이득은 미확인이다."
+    },
+    "stop_reason": "agent_finish",
+    "grade": {
+      "success": false,
+      "scoped_success": false,
+      "semantic": "inconclusive",
+      "abi_ok": true,
+      "location_ok": true,
+      "effect_match": false,
+      "proof_source": "live",
+      "proof_call_id": "call-1ed39ae3e61f44edb6c8929fced84e03",
+      "proof_reason": "unsupported",
+      "status": "inconclusive",
+      "live23": "verified",
+      "live23_match": false,
+      "live23_verdict": {
+        "status": "verified",
+        "exit": 0,
+        "diagnostic": ""
+      }
+    }
+  },
+  {
+    "session": "s061",
+    "issue": "104875",
+    "source": "issue_104875_src.ll",
+    "accepted": true,
+    "attempts": 1,
+    "seconds": 6.063969498965889,
+    "statuses": [
+      "verified"
+    ],
+    "tools": {
+      "opt": 1,
+      "alive_tv": 1
+    },
+    "replies": [
+      "define i8 @src(i32 %input) {\n  %1 = tail call i32 @llvm.smax.i32(i32 %input, i32 0)\n  %2 = tail call i32 @llvm.umin.i32(i32 %1, i32 255)\n  %3 = trunc nuw i32 %2 to i8\n  ret i8 %3\n}"
+    ],
+    "feedback": [],
+    "log": "Starting LPO at 18:32:58\n[18:32:58] Processing .harness/lpo-new1/s061/input/task$0.ll (1) \nSummary:\n  ne: 0\n  error: 0\n  eq: 1\n  unknown: 0\n  undecide: 0\n  syntax_error: 0\n  not_cheaper: 0\n  no_change: 0\n  already_optimal: 0\n  eq_after_feedback: 0\nCurrent Time: 18:33:04\nExecution time: 6.055156 seconds\n",
+    "stock_count": 5,
+    "candidate_count": 4,
+    "raw_proof": {
+      "status": "verified",
+      "exit": 0,
+      "diagnostic": ""
+    },
+    "same_o3_body": false
+  },
+  {
+    "session": "s062",
+    "issue": "107228",
+    "source": "issue_107228_src.ll",
+    "accepted": true,
+    "attempts": 1,
+    "seconds": 4.417681438964792,
+    "statuses": [
+      "verified"
+    ],
+    "tools": {
+      "opt": 1,
+      "alive_tv": 1
+    },
+    "replies": [
+      "define i32 @src(i64 %3) #0 {\nentry:\n  %iszero = icmp eq i64 %3, 0\n  %result = zext i1 %iszero to i32\n  ret i32 %result\n}"
+    ],
+    "feedback": [],
+    "log": "Starting LPO at 18:33:24\n[18:33:24] Processing .harness/lpo-new1/s062/input/task$0.ll (1) \nSummary:\n  ne: 0\n  error: 0\n  eq: 1\n  unknown: 0\n  undecide: 0\n  syntax_error: 0\n  not_cheaper: 0\n  no_change: 0\n  already_optimal: 0\n  eq_after_feedback: 0\nCurrent Time: 18:33:29\nExecution time: 4.409027 seconds\n",
+    "stock_count": 3,
+    "candidate_count": 3,
+    "raw_proof": {
+      "status": "verified",
+      "exit": 0,
+      "diagnostic": ""
+    },
+    "same_o3_body": true
+  },
+  {
+    "session": "s063",
+    "issue": "108451",
+    "source": "issue_108451_src.ll",
+    "accepted": false,
+    "attempts": 2,
+    "seconds": 38.325938061927445,
+    "statuses": [
+      "timeout",
+      "not_cheaper"
+    ],
+    "tools": {
+      "opt": 2,
+      "alive_tv": 1
+    },
+    "replies": [
+      "define i32 @src(i32 %0, i32 %1) local_unnamed_addr #0 {\n  %3 = add i32 %0, %1\n  ret i32 %3\n}",
+      "define i32 @src(i32 %0, i32 %1) local_unnamed_addr #0 {\n  %3 = sub i32 %0, %1\n  %4 = shl i32 %1, 1\n  %5 = add i32 %3, %4\n  ret i32 %5\n}"
+    ],
+    "feedback": [
+      "Alive2 failed to verify the equivalence of the IR you provided. The error message is: \n----------------------------------------\ndefine i32 @src(i32 %#0, i32 %#1) {\n#2:\n%#3 = sub i32 %#0, %#1\n%#4 = mul i32 %#1, 2\n%#5 = add i32 %#3, %#4\nret i32 %#5\n}\n=>\ndefine i32 @src(i32 %#0, i32 %#1) nofree willreturn memory(none) {\n#2:\n%#3 = add i32 %#1, %#0\nret i32 %#3\n}\nERROR: Timeout\nPlease output a correct optimized function based on the error message."
+    ],
+    "log": "Starting LPO at 18:33:30\n[18:33:30] Processing .harness/lpo-new1/s063/input/task$0.ll (1) \nFeedback: Alive2 failed to verify the equivalence of the IR you provided. The error message is: \n----------------------------------------\ndefine i32 @src(i32 %#0, i32 %#1) {\n#2:\n%#3 = sub i32 %#0, %#1\n%#4 = mul i32 %#1, 2\n%#5 = add i32 %#3, %#4\nret i32 %#5\n}\n=>\ndefine i32 @src(i32 %#0, i32 %#1) nofree willreturn memory(none) {\n#2:\n%#3 = add i32 %#1, %#0\nret i32 %#3\n}\nERROR: Timeout\nPlease output a correct optimized function based on the error message.\nSummary:\n  ne: 0\n  error: 0\n  eq: 0\n  unknown: 0\n  undecide: 1\n  syntax_error: 0\n  not_cheaper: 1\n  no_change: 0\n  already_optimal: 0\n  eq_after_feedback: 0\nCurrent Time: 18:34:09\nExecution time: 38.316911 seconds\n",
+    "stock_count": 4
+  },
+  {
+    "session": "s064",
+    "issue": "108559",
+    "source": "issue_108559_src1.ll",
+    "accepted": true,
+    "attempts": 1,
+    "seconds": 4.170292714028619,
+    "statuses": [
+      "verified"
+    ],
+    "tools": {
+      "opt": 1,
+      "alive_tv": 1
+    },
+    "replies": [
+      "define i1 @src(i8 %x1, i8 %x2, i8 %y) {\n  %ret = icmp eq i8 %x1, %x2\n  ret i1 %ret\n}"
+    ],
+    "feedback": [],
+    "log": "Starting LPO at 18:33:38\n[18:33:38] Processing .harness/lpo-new1/s064/input/task$0.ll (1) \nSummary:\n  ne: 0\n  error: 0\n  eq: 1\n  unknown: 0\n  undecide: 0\n  syntax_error: 0\n  not_cheaper: 0\n  no_change: 0\n  already_optimal: 0\n  eq_after_feedback: 0\nCurrent Time: 18:33:42\nExecution time: 4.160638 seconds\n",
+    "stock_count": 2,
+    "candidate_count": 2,
+    "raw_proof": {
+      "status": "verified",
+      "exit": 0,
+      "diagnostic": ""
+    },
+    "same_o3_body": true
+  },
+  {
+    "session": "s065",
+    "issue": "110591",
+    "source": "issue_110591_src.ll",
+    "accepted": false,
+    "attempts": 2,
+    "seconds": 36.21250143297948,
+    "statuses": [
+      "timeout",
+      "not_cheaper"
+    ],
+    "tools": {
+      "opt": 2,
+      "alive_tv": 1
+    },
+    "replies": [
+      "define dso_local noundef float @src(i1 noundef %0) local_unnamed_addr #0 {\n  %2 = select i1 %0, float 2.000000e+00, float 1.000000e+00\n  ret float %2\n}",
+      "define dso_local noundef float @src(i1 noundef %0) local_unnamed_addr #0 {\n  br i1 %0, label %four, label %one\nfour:\n  ret float 2.000000e+00\none:\n  ret float 1.000000e+00\n}"
+    ],
+    "feedback": [
+      "Alive2 failed to verify the equivalence of the IR you provided. The error message is: \n----------------------------------------\ndefine float @src(i1 noundef %#0) noundef {\n#1:\n%#2 = select i1 noundef %#0, double 4e+00, double 1e+00\n%#3 = sqrt double %#2\n%#4 = fptrunc double %#3 to float\nret float %#4\n}\n=>\ndefine float @src(i1 noundef %#0) nofree noundef willreturn memory(none) {\n#1:\n%#2 = select i1 noundef %#0, float 2e+00, float 1e+00\nret float %#2\n}\nERROR: Timeout\nPlease output a correct optimized function based on the error message."
+    ],
+    "log": "Starting LPO at 18:33:55\n[18:33:55] Processing .harness/lpo-new1/s065/input/task$0.ll (1) \nFeedback: Alive2 failed to verify the equivalence of the IR you provided. The error message is: \n----------------------------------------\ndefine float @src(i1 noundef %#0) noundef {\n#1:\n%#2 = select i1 noundef %#0, double 4e+00, double 1e+00\n%#3 = sqrt double %#2\n%#4 = fptrunc double %#3 to float\nret float %#4\n}\n=>\ndefine float @src(i1 noundef %#0) nofree noundef willreturn memory(none) {\n#1:\n%#2 = select i1 noundef %#0, float 2e+00, float 1e+00\nret float %#2\n}\nERROR: Timeout\nPlease output a correct optimized function based on the error message.\nSummary:\n  ne: 0\n  error: 0\n  eq: 0\n  unknown: 0\n  undecide: 1\n  syntax_error: 0\n  not_cheaper: 1\n  no_change: 0\n  already_optimal: 0\n  eq_after_feedback: 0\nCurrent Time: 18:34:31\nExecution time: 36.203077 seconds\n",
+    "stock_count": 2
+  },
+  {
+    "session": "s066",
+    "issue": "115466",
+    "source": "issue_115466_src.ll",
+    "accepted": true,
+    "attempts": 1,
+    "seconds": 5.76750269997865,
+    "statuses": [
+      "verified"
+    ],
+    "tools": {
+      "opt": 1,
+      "alive_tv": 1
+    },
+    "replies": [
+      "define i1 @src(i16 %v19, i64 %v20) {\nentry:\n  %lo = trunc i64 %v20 to i16\n  %cmp = icmp ugt i16 %lo, %v19\n  ret i1 %cmp\n}"
+    ],
+    "feedback": [],
+    "log": "Starting LPO at 18:34:02\n[18:34:02] Processing .harness/lpo-new1/s066/input/task$0.ll (1) \nSummary:\n  ne: 0\n  error: 0\n  eq: 1\n  unknown: 0\n  undecide: 0\n  syntax_error: 0\n  not_cheaper: 0\n  no_change: 0\n  already_optimal: 0\n  eq_after_feedback: 0\nCurrent Time: 18:34:07\nExecution time: 5.758183 seconds\n",
+    "stock_count": 5,
+    "candidate_count": 3,
+    "raw_proof": {
+      "status": "verified",
+      "exit": 0,
+      "diagnostic": ""
+    },
+    "same_o3_body": false
+  },
+  {
+    "session": "s067",
+    "issue": "118155",
+    "source": "issue_118155_src.ll",
+    "accepted": true,
+    "attempts": 1,
+    "seconds": 5.977078534080647,
+    "statuses": [
+      "verified"
+    ],
+    "tools": {
+      "opt": 1,
+      "alive_tv": 1
+    },
+    "replies": [
+      "define i8 @src(i8 %a) {\n  %sel = call i8 @llvm.usub.sat.i8(i8 %a, i8 10)\n  ret i8 %sel\n}"
+    ],
+    "feedback": [],
+    "log": "Starting LPO at 18:34:26\n[18:34:26] Processing .harness/lpo-new1/s067/input/task$0.ll (1) \nSummary:\n  ne: 0\n  error: 0\n  eq: 1\n  unknown: 0\n  undecide: 0\n  syntax_error: 0\n  not_cheaper: 0\n  no_change: 0\n  already_optimal: 0\n  eq_after_feedback: 0\nCurrent Time: 18:34:32\nExecution time: 5.968386 seconds\n",
+    "stock_count": 2,
+    "candidate_count": 2,
+    "raw_proof": {
+      "status": "verified",
+      "exit": 0,
+      "diagnostic": ""
+    },
+    "same_o3_body": true
+  },
+  {
+    "session": "s068",
+    "issue": "122235",
+    "source": "issue_122235_src.ll",
+    "accepted": false,
+    "attempts": 1,
+    "seconds": 3.673785901046358,
+    "statuses": [
+      "not_cheaper"
+    ],
+    "tools": {
+      "opt": 1,
+      "alive_tv": 0
+    },
+    "replies": [
+      "define i32 @src(i32 %x, i32 range(i32 0, 32) %y) {\n    %res = shl i32 %x, %y\n    ret i32 %res\n}"
+    ],
+    "feedback": [],
+    "log": "Starting LPO at 18:34:32\n[18:34:32] Processing .harness/lpo-new1/s068/input/task$0.ll (1) \nSummary:\n  ne: 0\n  error: 0\n  eq: 0\n  unknown: 0\n  undecide: 0\n  syntax_error: 0\n  not_cheaper: 1\n  no_change: 0\n  already_optimal: 0\n  eq_after_feedback: 0\nCurrent Time: 18:34:35\nExecution time: 3.664523 seconds\n",
+    "stock_count": 2
+  },
+  {
+    "session": "s069",
+    "issue": "122388",
+    "source": "issue_122388_src.ll",
+    "accepted": true,
+    "attempts": 1,
+    "seconds": 4.766267181956209,
+    "statuses": [
+      "verified"
+    ],
+    "tools": {
+      "opt": 1,
+      "alive_tv": 1
+    },
+    "replies": [
+      "define noundef i64 @src(i64 noundef %x) {\n  %x2 = shl nuw i64 %x, 1\n  %max = tail call noundef i64 @llvm.umax.i64(i64 %x2, i64 1)\n  ret i64 %max\n}"
+    ],
+    "feedback": [],
+    "log": "Starting LPO at 18:34:46\n[18:34:46] Processing .harness/lpo-new1/s069/input/task$0.ll (1) \nSummary:\n  ne: 0\n  error: 0\n  eq: 1\n  unknown: 0\n  undecide: 0\n  syntax_error: 0\n  not_cheaper: 0\n  no_change: 0\n  already_optimal: 0\n  eq_after_feedback: 0\nCurrent Time: 18:34:50\nExecution time: 4.757749 seconds\n",
+    "stock_count": 4,
+    "candidate_count": 3,
+    "raw_proof": {
+      "status": "verified",
+      "exit": 0,
+      "diagnostic": ""
+    },
+    "same_o3_body": false
+  },
+  {
+    "session": "s070",
+    "issue": "126056",
+    "source": "issue_126056_src.ll",
+    "accepted": true,
+    "attempts": 1,
+    "seconds": 3.8171254779445007,
+    "statuses": [
+      "verified"
+    ],
+    "tools": {
+      "opt": 1,
+      "alive_tv": 1
+    },
+    "replies": [
+      "define i128 @src(i32 noundef %x) {\nentry:\n  %r = sext i32 %x to i128\n  ret i128 %r\n}"
+    ],
+    "feedback": [],
+    "log": "Starting LPO at 18:34:51\n[18:34:51] Processing .harness/lpo-new1/s070/input/task$0.ll (1) \nSummary:\n  ne: 0\n  error: 0\n  eq: 1\n  unknown: 0\n  undecide: 0\n  syntax_error: 0\n  not_cheaper: 0\n  no_change: 0\n  already_optimal: 0\n  eq_after_feedback: 0\nCurrent Time: 18:34:55\nExecution time: 3.808356 seconds\n",
+    "stock_count": 2,
+    "candidate_count": 2,
+    "raw_proof": {
+      "status": "verified",
+      "exit": 0,
+      "diagnostic": ""
+    },
+    "same_o3_body": true
+  },
+  {
+    "session": "s071",
+    "issue": "128475",
+    "source": "issue_128475_src.ll",
+    "accepted": true,
+    "attempts": 1,
+    "seconds": 4.901805024011992,
+    "statuses": [
+      "verified"
+    ],
+    "tools": {
+      "opt": 1,
+      "alive_tv": 1
+    },
+    "replies": [
+      "define i32 @src(i32 %x) {\n  %neg = sub i32 0, %x\n  %res = and i32 %neg, 63\n  ret i32 %res\n}"
+    ],
+    "feedback": [],
+    "log": "Starting LPO at 18:34:58\n[18:34:58] Processing .harness/lpo-new1/s071/input/task$0.ll (1) \nSummary:\n  ne: 0\n  error: 0\n  eq: 1\n  unknown: 0\n  undecide: 0\n  syntax_error: 0\n  not_cheaper: 0\n  no_change: 0\n  already_optimal: 0\n  eq_after_feedback: 0\nCurrent Time: 18:35:03\nExecution time: 4.893043 seconds\n",
+    "stock_count": 3,
+    "candidate_count": 3,
+    "raw_proof": {
+      "status": "verified",
+      "exit": 0,
+      "diagnostic": ""
+    },
+    "same_o3_body": true
+  },
+  {
+    "session": "s072",
+    "issue": "128778",
+    "source": "issue_128778_src1.ll",
+    "accepted": true,
+    "attempts": 1,
+    "seconds": 4.266691719996743,
+    "statuses": [
+      "verified"
+    ],
+    "tools": {
+      "opt": 1,
+      "alive_tv": 1
+    },
+    "replies": [
+      "define dso_local i1 @src(i64 %0) local_unnamed_addr #0 {\n  %2 = and i64 %0, 257\n  %3 = icmp eq i64 %2, 0\n  ret i1 %3\n}"
+    ],
+    "feedback": [],
+    "log": "Starting LPO at 18:35:08\n[18:35:08] Processing .harness/lpo-new1/s072/input/task$0.ll (1) \nSummary:\n  ne: 0\n  error: 0\n  eq: 1\n  unknown: 0\n  undecide: 0\n  syntax_error: 0\n  not_cheaper: 0\n  no_change: 0\n  already_optimal: 0\n  eq_after_feedback: 0\nCurrent Time: 18:35:13\nExecution time: 4.258034 seconds\n",
+    "stock_count": 3,
+    "candidate_count": 3,
+    "raw_proof": {
+      "status": "verified",
+      "exit": 0,
+      "diagnostic": ""
+    },
+    "same_o3_body": true
+  },
+  {
+    "session": "s073",
+    "issue": "129947",
+    "source": "issue_129947_src1.ll",
+    "accepted": true,
+    "attempts": 1,
+    "seconds": 4.720795904984698,
+    "statuses": [
+      "verified"
+    ],
+    "tools": {
+      "opt": 1,
+      "alive_tv": 1
+    },
+    "replies": [
+      "define dso_local range(i32 1, -2147483647) i32 @src(i32 noundef %0, i32 noundef %1) local_unnamed_addr #0 {\n  %3 = tail call i32 @llvm.umax.i32(i32 %0, i32 %1)\n  %4 = shl nuw i32 1, %3\n  ret i32 %4\n}"
+    ],
+    "feedback": [],
+    "log": "Starting LPO at 18:35:18\n[18:35:18] Processing .harness/lpo-new1/s073/input/task$0.ll (1) \nSummary:\n  ne: 0\n  error: 0\n  eq: 1\n  unknown: 0\n  undecide: 0\n  syntax_error: 0\n  not_cheaper: 0\n  no_change: 0\n  already_optimal: 0\n  eq_after_feedback: 0\nCurrent Time: 18:35:23\nExecution time: 4.711725 seconds\n",
+    "stock_count": 3,
+    "candidate_count": 3,
+    "raw_proof": {
+      "status": "verified",
+      "exit": 0,
+      "diagnostic": ""
+    },
+    "same_o3_body": true
+  },
+  {
+    "session": "s074",
+    "issue": "131444",
+    "source": "issue_131444_src.ll",
+    "accepted": false,
+    "attempts": 1,
+    "seconds": 4.993664980051108,
+    "statuses": [
+      "not_cheaper"
+    ],
+    "tools": {
+      "opt": 1,
+      "alive_tv": 0
+    },
+    "replies": [
+      "define i8 @src(i8 %x) {\n  %cttz = call i8 @llvm.cttz.i8(i8 %x, i1 true)\n  %lshr = lshr exact i8 %x, %cttz\n  ret i8 %lshr\n}"
+    ],
+    "feedback": [],
+    "log": "Starting LPO at 18:35:32\n[18:35:32] Processing .harness/lpo-new1/s074/input/task$0.ll (1) \nSummary:\n  ne: 0\n  error: 0\n  eq: 0\n  unknown: 0\n  undecide: 0\n  syntax_error: 0\n  not_cheaper: 1\n  no_change: 0\n  already_optimal: 0\n  eq_after_feedback: 0\nCurrent Time: 18:35:37\nExecution time: 4.984924 seconds\n",
+    "stock_count": 3
+  },
+  {
+    "session": "s075",
+    "issue": "131824",
+    "source": "issue_131824_src.ll",
+    "accepted": true,
+    "attempts": 1,
+    "seconds": 4.559097851975821,
+    "statuses": [
+      "verified"
+    ],
+    "tools": {
+      "opt": 1,
+      "alive_tv": 1
+    },
+    "replies": [
+      "define i1 @src(i8 range(i8 0, 2) noundef %i, i8 range(i8 0, 2) noundef %i1) {\nbb:\n  %both = and i8 %i, %i1\n  %result = trunc nuw i8 %both to i1\n  ret i1 %result\n}"
+    ],
+    "feedback": [],
+    "log": "Starting LPO at 18:35:31\n[18:35:31] Processing .harness/lpo-new1/s075/input/task$0.ll (1) \nSummary:\n  ne: 0\n  error: 0\n  eq: 1\n  unknown: 0\n  undecide: 0\n  syntax_error: 0\n  not_cheaper: 0\n  no_change: 0\n  already_optimal: 0\n  eq_after_feedback: 0\nCurrent Time: 18:35:35\nExecution time: 4.550632 seconds\n",
+    "stock_count": 3,
+    "candidate_count": 3,
+    "raw_proof": {
+      "status": "verified",
+      "exit": 0,
+      "diagnostic": ""
+    },
+    "same_o3_body": false
+  },
+  {
+    "session": "s076",
+    "issue": "132508",
+    "source": "issue_132508_src.ll",
+    "accepted": true,
+    "attempts": 1,
+    "seconds": 5.2709079190390185,
+    "statuses": [
+      "verified"
+    ],
+    "tools": {
+      "opt": 1,
+      "alive_tv": 1
+    },
+    "replies": [
+      "define i32 @src(i32 %0, i1 zeroext %1) {\n  %3 = zext i1 %1 to i32\n  %4 = icmp ule i32 %0, %3\n  %5 = zext i1 %4 to i32\n  ret i32 %5\n}"
+    ],
+    "feedback": [],
+    "log": "Starting LPO at 18:35:39\n[18:35:39] Processing .harness/lpo-new1/s076/input/task$0.ll (1) \nSummary:\n  ne: 0\n  error: 0\n  eq: 1\n  unknown: 0\n  undecide: 0\n  syntax_error: 0\n  not_cheaper: 0\n  no_change: 0\n  already_optimal: 0\n  eq_after_feedback: 0\nCurrent Time: 18:35:44\nExecution time: 5.261942 seconds\n",
+    "stock_count": 6,
+    "candidate_count": 4,
+    "raw_proof": {
+      "status": "verified",
+      "exit": 0,
+      "diagnostic": ""
+    },
+    "same_o3_body": false
+  },
+  {
+    "session": "s077",
+    "issue": "134318",
+    "source": "issue_134318_src.ll",
+    "accepted": false,
+    "attempts": 1,
+    "seconds": 7.113928362959996,
+    "statuses": [
+      "not_cheaper"
+    ],
+    "tools": {
+      "opt": 1,
+      "alive_tv": 0
+    },
+    "replies": [
+      "define noundef i8 @src(i8 noundef %x, i8 noundef %y, i8 noundef %z) {\nstart:\n  %xw = sext i8 %x to i16\n  %yw = sext i8 %y to i16\n  %zw = sext i8 %z to i16\n  %den = mul nsw i16 %yw, %zw\n  %q = sdiv i16 %xw, %den\n  %r = trunc i16 %q to i8\n  ret i8 %r\n}"
+    ],
+    "feedback": [],
+    "log": "Starting LPO at 18:35:53\n[18:35:53] Processing .harness/lpo-new1/s077/input/task$0.ll (1) \nSummary:\n  ne: 0\n  error: 0\n  eq: 0\n  unknown: 0\n  undecide: 0\n  syntax_error: 0\n  not_cheaper: 1\n  no_change: 0\n  already_optimal: 0\n  eq_after_feedback: 0\nCurrent Time: 18:36:00\nExecution time: 7.104546 seconds\n",
+    "stock_count": 3
+  },
+  {
+    "session": "s078",
+    "issue": "135411",
+    "source": "issue_135411_src.ll",
+    "accepted": false,
+    "attempts": 3,
+    "seconds": 76.62480993010104,
+    "statuses": [
+      "timeout",
+      "timeout",
+      "timeout"
+    ],
+    "tools": {
+      "opt": 3,
+      "alive_tv": 3
+    },
+    "replies": [
+      "define i64 @src(i64 %a) {\n  %shl = shl i64 %a, 5\n  %add = add i64 %shl, 32\n  ret i64 %add\n}",
+      "define i64 @src(i64 %a) {\n  %inc = add i64 %a, 1\n  %shl = shl i64 %inc, 5\n  ret i64 %shl\n}",
+      "define i64 @src(i64 %a) {\n  %scaled = mul i64 %a, 32\n  %res = sub i64 %scaled, -32\n  ret i64 %res\n}"
+    ],
+    "feedback": [
+      "Alive2 failed to verify the equivalence of the IR you provided. The error message is: \n----------------------------------------\ndefine i64 @src(i64 %a) {\n#0:\n%shl = shl i64 %a, 5\n%add = add i64 %shl, 47\n%and = and i64 %add, -32\nret i64 %and\n}\n=>\ndefine i64 @src(i64 %a) nofree willreturn memory(none) {\n#0:\n%shl = shl i64 %a, 5\n%add = add i64 %shl, 32\n%#range_0_%add = !range i64 %add, i64 32, i64 1\nret i64 %#range_0_%add\n}\nERROR: Timeout\nPlease output a correct optimized function based on the error message.",
+      "Alive2 failed to verify the equivalence of the IR you provided. The error message is: \n----------------------------------------\ndefine i64 @src(i64 %a) {\n#0:\n%shl = shl i64 %a, 5\n%add = add i64 %shl, 47\n%and = and i64 %add, -32\nret i64 %and\n}\n=>\ndefine i64 @src(i64 %a) nofree willreturn memory(none) {\n#0:\n%inc = shl i64 %a, 5\n%shl = add i64 %inc, 32\n%#range_0_%shl = !range i64 %shl, i64 0, i64 -31\nret i64 %#range_0_%shl\n}\nERROR: Timeout\nPlease output a correct optimized function based on the error message."
+    ],
+    "log": "Starting LPO at 18:35:59\n[18:35:59] Processing .harness/lpo-new1/s078/input/task$0.ll (1) \nFeedback: Alive2 failed to verify the equivalence of the IR you provided. The error message is: \n----------------------------------------\ndefine i64 @src(i64 %a) {\n#0:\n%shl = shl i64 %a, 5\n%add = add i64 %shl, 47\n%and = and i64 %add, -32\nret i64 %and\n}\n=>\ndefine i64 @src(i64 %a) nofree willreturn memory(none) {\n#0:\n%shl = shl i64 %a, 5\n%add = add i64 %shl, 32\n%#range_0_%add = !range i64 %add, i64 32, i64 1\nret i64 %#range_0_%add\n}\nERROR: Timeout\nPlease output a correct optimized function based on the error message.\nFeedback: Alive2 failed to verify the equivalence of the IR you provided. The error message is: \n----------------------------------------\ndefine i64 @src(i64 %a) {\n#0:\n%shl = shl i64 %a, 5\n%add = add i64 %shl, 47\n%and = and i64 %add, -32\nret i64 %and\n}\n=>\ndefine i64 @src(i64 %a) nofree willreturn memory(none) {\n#0:\n%inc = shl i64 %a, 5\n%shl = add i64 %inc, 32\n%#range_0_%shl = !range i64 %shl, i64 0, i64 -31\nret i64 %#range_0_%shl\n}\nERROR: Timeout\nPlease output a correct optimized function based on the error message.\nSummary:\n  ne: 0\n  error: 0\n  eq: 0\n  unknown: 0\n  undecide: 3\n  syntax_error: 0\n  not_cheaper: 0\n  no_change: 0\n  already_optimal: 0\n  eq_after_feedback: 0\nCurrent Time: 18:37:16\nExecution time: 76.616078 seconds\n",
+    "stock_count": 3
+  },
+  {
+    "session": "s079",
+    "issue": "137161",
+    "source": "issue_137161_src.ll",
+    "accepted": true,
+    "attempts": 1,
+    "seconds": 4.717381961061619,
+    "statuses": [
+      "verified"
+    ],
+    "tools": {
+      "opt": 1,
+      "alive_tv": 1
+    },
+    "replies": [
+      "define dso_local range(i32 0, 64) i32 @src(i64 noundef %0) local_unnamed_addr #0 {\n  %2 = tail call i64 @llvm.ctlz.i64(i64 %0, i1 true)\n  %3 = trunc nuw nsw i64 %2 to i32\n  ret i32 %3\n}"
+    ],
+    "feedback": [],
+    "log": "Starting LPO at 18:36:05\n[18:36:05] Processing .harness/lpo-new1/s079/input/task$0.ll (1) \nSummary:\n  ne: 0\n  error: 0\n  eq: 1\n  unknown: 0\n  undecide: 0\n  syntax_error: 0\n  not_cheaper: 0\n  no_change: 0\n  already_optimal: 0\n  eq_after_feedback: 0\nCurrent Time: 18:36:10\nExecution time: 4.707584 seconds\n",
+    "stock_count": 10,
+    "candidate_count": 3,
+    "raw_proof": {
+      "status": "verified",
+      "exit": 0,
+      "diagnostic": ""
+    },
+    "same_o3_body": false
+  },
+  {
+    "session": "s080",
+    "issue": "141479",
+    "source": "issue_141479_src.ll",
+    "accepted": true,
+    "attempts": 1,
+    "seconds": 4.3151039010845125,
+    "statuses": [
+      "verified"
+    ],
+    "tools": {
+      "opt": 1,
+      "alive_tv": 1
+    },
+    "replies": [
+      "define i1 @src(i32 %0, i32 %1) local_unnamed_addr #0 {\ncommon.ret:\n  ret i1 false\n}"
+    ],
+    "feedback": [],
+    "log": "Starting LPO at 18:36:19\n[18:36:19] Processing .harness/lpo-new1/s080/input/task$0.ll (1) \nSummary:\n  ne: 0\n  error: 0\n  eq: 1\n  unknown: 0\n  undecide: 0\n  syntax_error: 0\n  not_cheaper: 0\n  no_change: 0\n  already_optimal: 0\n  eq_after_feedback: 0\nCurrent Time: 18:36:23\nExecution time: 4.306226 seconds\n",
+    "stock_count": 6,
+    "candidate_count": 1,
+    "raw_proof": {
+      "status": "verified",
+      "exit": 0,
+      "diagnostic": ""
+    },
+    "same_o3_body": false
+  },
+  {
+    "session": "s081",
+    "issue": "141753",
+    "source": "issue_141753_src.ll",
+    "accepted": true,
+    "attempts": 1,
+    "seconds": 3.771253884071484,
+    "statuses": [
+      "verified"
+    ],
+    "tools": {
+      "opt": 1,
+      "alive_tv": 1
+    },
+    "replies": [
+      "define i1 @src(i8 range(i8 0, 4) %arg) {\n  %odd = trunc i8 %arg to i1\n  ret i1 %odd\n}"
+    ],
+    "feedback": [],
+    "log": "Starting LPO at 18:36:26\n[18:36:26] Processing .harness/lpo-new1/s081/input/task$0.ll (1) \nSummary:\n  ne: 0\n  error: 0\n  eq: 1\n  unknown: 0\n  undecide: 0\n  syntax_error: 0\n  not_cheaper: 0\n  no_change: 0\n  already_optimal: 0\n  eq_after_feedback: 0\nCurrent Time: 18:36:30\nExecution time: 3.762605 seconds\n",
+    "stock_count": 4,
+    "candidate_count": 2,
+    "raw_proof": {
+      "status": "verified",
+      "exit": 0,
+      "diagnostic": ""
+    },
+    "same_o3_body": false
+  },
+  {
+    "session": "s082",
+    "issue": "141930",
+    "source": "issue_141930_src.ll",
+    "accepted": true,
+    "attempts": 1,
+    "seconds": 4.294211428030394,
+    "statuses": [
+      "verified"
+    ],
+    "tools": {
+      "opt": 1,
+      "alive_tv": 1
+    },
+    "replies": [
+      "define i1 @src(i16 %x) {\n  %cmp = icmp slt i16 %x, 0\n  ret i1 %cmp\n}"
+    ],
+    "feedback": [],
+    "log": "Starting LPO at 18:36:41\n[18:36:41] Processing .harness/lpo-new1/s082/input/task$0.ll (1) \nSummary:\n  ne: 0\n  error: 0\n  eq: 1\n  unknown: 0\n  undecide: 0\n  syntax_error: 0\n  not_cheaper: 0\n  no_change: 0\n  already_optimal: 0\n  eq_after_feedback: 0\nCurrent Time: 18:36:45\nExecution time: 4.282476 seconds\n",
+    "stock_count": 5,
+    "candidate_count": 2,
+    "raw_proof": {
+      "status": "verified",
+      "exit": 0,
+      "diagnostic": ""
+    },
+    "same_o3_body": false
+  },
+  {
+    "session": "s083",
+    "issue": "142497",
+    "source": "issue_142497_src.ll",
+    "accepted": true,
+    "attempts": 1,
+    "seconds": 5.48471466707997,
+    "statuses": [
+      "verified"
+    ],
+    "tools": {
+      "opt": 1,
+      "alive_tv": 1
+    },
+    "replies": [
+      "define noundef range(i32 0, 5) i32 @src(i32 noundef %v) unnamed_addr #0 {\nstart:\n  %lz = tail call range(i32 0, 33) i32 @llvm.ctlz.i32(i32 %v, i1 false)\n  %bytes = lshr i32 %lz, 3\n  %result = sub nuw nsw i32 4, %bytes\n  ret i32 %result\n}"
+    ],
+    "feedback": [],
+    "log": "Starting LPO at 18:36:44\n[18:36:44] Processing .harness/lpo-new1/s083/input/task$0.ll (1) \nSummary:\n  ne: 0\n  error: 0\n  eq: 1\n  unknown: 0\n  undecide: 0\n  syntax_error: 0\n  not_cheaper: 0\n  no_change: 0\n  already_optimal: 0\n  eq_after_feedback: 0\nCurrent Time: 18:36:49\nExecution time: 5.476160 seconds\n",
+    "stock_count": 4,
+    "candidate_count": 4,
+    "raw_proof": {
+      "status": "verified",
+      "exit": 0,
+      "diagnostic": ""
+    },
+    "same_o3_body": false
+  },
+  {
+    "session": "s084",
+    "issue": "142593",
+    "source": "issue_142593_src.ll",
+    "accepted": false,
+    "attempts": 1,
+    "seconds": 4.232747458969243,
+    "statuses": [
+      "unsupported"
+    ],
+    "tools": {
+      "opt": 1,
+      "alive_tv": 1
+    },
+    "replies": [
+      "define i1 @src(i32 %0, ptr writeonly captures(none) initializes((0, 1)) %p) local_unnamed_addr #0 {\ncommon.ret1:\n  %.lobit = lshr i32 %0, 31\n  store i32 %.lobit, ptr %p, align 1\n  ret i1 false\n}"
+    ],
+    "feedback": [],
+    "log": "Starting LPO at 18:36:59\n[18:36:59] Processing .harness/lpo-new1/s084/input/task$0.ll (1) \nSummary:\n  ne: 0\n  error: 1\n  eq: 0\n  unknown: 0\n  undecide: 0\n  syntax_error: 0\n  not_cheaper: 0\n  no_change: 0\n  already_optimal: 0\n  eq_after_feedback: 0\nCurrent Time: 18:37:03\nExecution time: 4.223849 seconds\n",
+    "stock_count": 3
+  },
+  {
+    "session": "s085",
+    "issue": "143259",
+    "source": "issue_143259_src.ll",
+    "accepted": true,
+    "attempts": 1,
+    "seconds": 8.54224872996565,
+    "statuses": [
+      "verified"
+    ],
+    "tools": {
+      "opt": 1,
+      "alive_tv": 1
+    },
+    "replies": [
+      "define dso_local range(i32 -1, 2) i32 @src(i32 noundef %0) local_unnamed_addr #0 {\n  %2 = call i32 @llvm.scmp.i32.i32(i32 %0, i32 0)\n  ret i32 %2\n}"
+    ],
+    "feedback": [],
+    "log": "Starting LPO at 18:37:04\n[18:37:04] Processing .harness/lpo-new1/s085/input/task$0.ll (1) \nSummary:\n  ne: 0\n  error: 0\n  eq: 1\n  unknown: 0\n  undecide: 0\n  syntax_error: 0\n  not_cheaper: 0\n  no_change: 0\n  already_optimal: 0\n  eq_after_feedback: 0\nCurrent Time: 18:37:13\nExecution time: 8.533534 seconds\n",
+    "stock_count": 2,
+    "candidate_count": 2,
+    "raw_proof": {
+      "status": "verified",
+      "exit": 0,
+      "diagnostic": ""
+    },
+    "same_o3_body": true
+  }
+]

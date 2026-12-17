@@ -1,0 +1,117 @@
+[
+  {
+    "session": "s007",
+    "case": "IC-003",
+    "source_lines": 5,
+    "candidate_lines": 5,
+    "post_opt_proof": {
+      "status": "verified",
+      "exit": 0,
+      "diagnostic": ""
+    },
+    "raw_grade": "scoped_match"
+  },
+  {
+    "session": "s011",
+    "case": "VC-008",
+    "source_lines": 9,
+    "candidate_lines": 11,
+    "post_opt_proof": {
+      "status": "triple_mismatch",
+      "exit": 255,
+      "diagnostic": "Modules have different target triples\n"
+    },
+    "raw_grade": "inconclusive"
+  },
+  {
+    "session": "s043",
+    "case": "IC-012",
+    "source_lines": 5,
+    "candidate_lines": 5,
+    "post_opt_proof": {
+      "status": "timeout",
+      "exit": 0,
+      "diagnostic": "ERROR: Timeout"
+    },
+    "raw_grade": "inconclusive"
+  },
+  {
+    "session": "s052",
+    "case": "IC-006",
+    "source_lines": 6,
+    "candidate_lines": 6,
+    "post_opt_proof": {
+      "status": "timeout",
+      "exit": 0,
+      "diagnostic": "ERROR: Timeout"
+    },
+    "raw_grade": "inconclusive"
+  },
+  {
+    "session": "s053",
+    "case": "VC-004",
+    "source_lines": 6,
+    "candidate_lines": 6,
+    "post_opt_proof": {
+      "status": "verified",
+      "exit": 0,
+      "diagnostic": ""
+    },
+    "raw_grade": "rediscovered"
+  },
+  {
+    "session": "s063",
+    "case": "108451",
+    "source_lines": 5,
+    "candidate_lines": 5,
+    "post_opt_proof": {
+      "status": "timeout",
+      "exit": 0,
+      "diagnostic": "ERROR: Timeout"
+    }
+  },
+  {
+    "session": "s065",
+    "case": "110591",
+    "source_lines": 5,
+    "candidate_lines": 6,
+    "post_opt_proof": {
+      "status": "timeout",
+      "exit": 0,
+      "diagnostic": "ERROR: Timeout"
+    }
+  },
+  {
+    "session": "s068",
+    "case": "122235",
+    "source_lines": 3,
+    "candidate_lines": 3,
+    "post_opt_proof": {
+      "status": "verified",
+      "exit": 0,
+      "diagnostic": ""
+    }
+  },
+  {
+    "session": "s074",
+    "case": "131444",
+    "source_lines": 4,
+    "candidate_lines": 4,
+    "post_opt_proof": {
+      "status": "verified",
+      "exit": 0,
+      "diagnostic": ""
+    }
+  },
+  {
+    "session": "s077",
+    "case": "134318",
+    "source_lines": 5,
+    "candidate_lines": 9,
+    "post_opt_proof": {
+      "status": "verified",
+      "exit": 0,
+      "diagnostic": ""
+    }
+  }
+]

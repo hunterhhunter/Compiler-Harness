@@ -1,0 +1,93 @@
+[
+  {
+    "session": "s018",
+    "pr": 230337,
+    "case": "VC-004",
+    "task_id": "534427ccae409d86",
+    "step": 2,
+    "target_function": "f0",
+    "actual_submission": "f1",
+    "actual_status": "wrong_location",
+    "observed_check": {
+      "call_id": "call-f8692f7de55340e59d0b42b88447385c",
+      "status": "verified",
+      "proposal": "define i1 @f0(<2 x i4> %0, <2 x i4> %1) {\n  %3 = icmp sgt <2 x i4> %0, %1\n  %4 = freeze <2 x i1> %3\n  %5 = bitcast <2 x i1> %4 to i2\n  %6 = icmp eq i2 %5, -1\n  ret i1 %6\n}",
+      "conditions": []
+    },
+    "observed_cost": {
+      "call_id": "call-4334d3a163564ce59063ef3a4eec1e7f",
+      "function": "f0",
+      "source": 4.3,
+      "target": 4.3
+    },
+    "hypothetical_submission": {
+      "ranking": [
+        "f0"
+      ],
+      "selected_function": "f0",
+      "proposed_ir": "define i1 @f0(<2 x i4> %0, <2 x i4> %1) {\n  %3 = icmp sgt <2 x i4> %0, %1\n  %4 = freeze <2 x i1> %3\n  %5 = bitcast <2 x i1> %4 to i2\n  %6 = icmp eq i2 %5, -1\n  ret i1 %6\n}",
+      "preconditions": [],
+      "decision": "adopt",
+      "location": "ret",
+      "summary": "Evaluator replay only"
+    },
+    "hypothetical_grade": {
+      "success": true,
+      "scoped_success": false,
+      "semantic": "verified",
+      "abi_ok": true,
+      "location_ok": true,
+      "effect_match": true,
+      "proof_source": "live",
+      "proof_call_id": "call-e9c8f59eda924c05b907f77837298cc8",
+      "proof_reason": null,
+      "status": "rediscovered"
+    }
+  },
+  {
+    "session": "s054",
+    "pr": 252011,
+    "case": "IC-002",
+    "task_id": "bcc689fdb1ac94ef",
+    "step": 7,
+    "target_function": "f1",
+    "actual_submission": "f3",
+    "actual_status": "wrong_location",
+    "observed_check": {
+      "call_id": "call-09848c98c3e24c56b717597b493ee614",
+      "status": "inconclusive",
+      "proposal": "define i32 @f1(i32 %0) {\n  switch i32 %0, label %4 [\n    i32 6, label %2\n    i32 7, label %3\n    i32 8, label %2\n  ]\n2:\n  ret i32 1\n3:\n  ret i32 2\n4:\n  ret i32 0\n}",
+      "conditions": []
+    },
+    "observed_cost": {
+      "call_id": "call-f7055188dffb46c79ed4a116cf8d707f",
+      "function": "f3",
+      "source": 1.2,
+      "target": 1.0
+    },
+    "hypothetical_submission": {
+      "ranking": [
+        "f1"
+      ],
+      "selected_function": "f1",
+      "proposed_ir": "define i32 @f1(i32 %0) {\n  switch i32 %0, label %4 [\n    i32 6, label %2\n    i32 7, label %3\n    i32 8, label %2\n  ]\n2:\n  ret i32 1\n3:\n  ret i32 2\n4:\n  ret i32 0\n}",
+      "preconditions": [],
+      "decision": "adopt",
+      "location": "ret",
+      "summary": "Evaluator replay only"
+    },
+    "hypothetical_grade": {
+      "success": true,
+      "scoped_success": false,
+      "semantic": "verified",
+      "abi_ok": true,
+      "location_ok": true,
+      "effect_match": true,
+      "proof_source": "archived_pair",
+      "proof_kind": "exact",
+      "proof_scope": "All branches of this switch with saturating subtraction by 5. Adding 5 to each case is representable in unsigned i32.",
+      "proof_directory": "dataset/instcombine/IC-002",
+      "status": "rediscovered"
+    }
+  }
+]

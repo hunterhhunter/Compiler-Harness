@@ -1,0 +1,28 @@
+__pycache__/
+*.py[cod]
+/build/
+/.harness/
+
+# Local development, credentials and private working files
+/.agents/
+/.aws/
+/.codex/
+/_workspace/
+.venv/
+.pytest_cache/
+.idea/
+.vscode/
+.env
+.env.*
+!.env.example
+.DS_Store
+
+# Publish only the two final figures and their editable slides.
+/docs/paper/*
+!/docs/paper/figures/
+/docs/paper/figures/*
+!/docs/paper/figures/figure-1-harness-scoring.png
+!/docs/paper/figures/figure-2-instcombine-vectorcombine.png
+/docs/figures/*
+!/docs/figures/LLVM-Compiler-Harness-Scoring.pptx
+!/docs/figures/Figure-2-InstCombine-VectorCombine.pptx

@@ -1,0 +1,4546 @@
+{
+  "grader_sha256": {
+    "judge.py": "fa98f937f9a2afb1a7c40aff7f26ed042b1442007092b4905555f4e8c0abe884",
+    "report.py": "9582d5f31cfe529b6b3a77f8b219cb18553b89d0c626645f939b9ba3eb0873e0"
+  },
+  "labels_sha256": "aeb52169a7db7f2651427afc183dbafc632acc1b9c757f11ecf1d8296476a698",
+  "manifest": {
+    "agent": "Codex default, fresh subagent, fork_turns=none",
+    "arms": [
+      "ir",
+      "cli",
+      "full"
+    ],
+    "budget": {
+      "action_chars": 20000,
+      "seconds": 300,
+      "tools": 10
+    },
+    "dataset_revision": "7b0be4edf6b60cb372cd947d1a1a13c9f2a56030",
+    "environment": {
+      "alive_sha256": "770339e29e24de8e75f0c8bcf979d40264134cfc5d3d3e4df37a6db4a8db3267",
+      "cli_sha256": {
+        "llc": "136de57c2db08d3f6af0d90893673f4ed69407b798749afd834ef6c4c4aea5a2",
+        "llvm-extract": "0fe25cbde9d4765bcd07d560581c0760aba99f4bd77111a60119b8c8c740f762",
+        "llvm-mca": "7850716865d57e2d487e02fa20f7040982b32cde82132347e6627b0a98373aab"
+      },
+      "driver_sha256": "96fb24b42b649b433e664de7d6cd5af68683e836352e8cdf4662e79bab2bdb22",
+      "llvm_build": "llvm-23.1.8",
+      "opt_sha256": "f5e302cd3c1bf8f6e766f1ebcd7ce1db8dfe4b93eb9a7e15dd74cf3607efad59",
+      "prompt_sha256": "14e8dd4045d489055d9e9c283703df29421f27baf8a4002805c4fc8b2c7d58e6",
+      "query_sha256": "dbcf1f1eefe1d38e02017ba700583682d250033e9595ea6862ff10ce787fa92f",
+      "revision": "llvm-23.1.8",
+      "runtime_sha256": "72cd94d25e97d231050b9581ed18ab9c866d792b4d1ba313658f511fe538621f",
+      "timeout_s": 60
+    },
+    "mode": "A",
+    "pilot": false,
+    "repeats": 1,
+    "seed": 1216,
+    "sessions": {
+      "s001": {
+        "arm": "ir",
+        "case": "5967e178f2c22bd1",
+        "repeat": 1
+      },
+      "s002": {
+        "arm": "cli",
+        "case": "916ea45a43adbaa1",
+        "repeat": 1
+      },
+      "s003": {
+        "arm": "cli",
+        "case": "f1bffb74631d33be",
+        "repeat": 1
+      },
+      "s004": {
+        "arm": "cli",
+        "case": "c68012ffa27c732a",
+        "repeat": 1
+      },
+      "s005": {
+        "arm": "cli",
+        "case": "8832eceaf5b3eaf7",
+        "repeat": 1
+      },
+      "s006": {
+        "arm": "full",
+        "case": "abf493be5639d108",
+        "repeat": 1
+      },
+      "s007": {
+        "arm": "ir",
+        "case": "f1bffb74631d33be",
+        "repeat": 1
+      },
+      "s008": {
+        "arm": "full",
+        "case": "fe40d71dc5074804",
+        "repeat": 1
+      },
+      "s009": {
+        "arm": "cli",
+        "case": "9b07b59f61fea5cf",
+        "repeat": 1
+      },
+      "s010": {
+        "arm": "cli",
+        "case": "6c03e30ca5f07a74",
+        "repeat": 1
+      },
+      "s011": {
+        "arm": "ir",
+        "case": "c68012ffa27c732a",
+        "repeat": 1
+      },
+      "s012": {
+        "arm": "cli",
+        "case": "c58393ab6e3a42bf",
+        "repeat": 1
+      },
+      "s013": {
+        "arm": "full",
+        "case": "82f02d587bdf93c7",
+        "repeat": 1
+      },
+      "s014": {
+        "arm": "full",
+        "case": "9b07b59f61fea5cf",
+        "repeat": 1
+      },
+      "s015": {
+        "arm": "cli",
+        "case": "1be36e5bdedce5de",
+        "repeat": 1
+      },
+      "s016": {
+        "arm": "full",
+        "case": "5967e178f2c22bd1",
+        "repeat": 1
+      },
+      "s017": {
+        "arm": "ir",
+        "case": "916ea45a43adbaa1",
+        "repeat": 1
+      },
+      "s018": {
+        "arm": "full",
+        "case": "534427ccae409d86",
+        "repeat": 1
+      },
+      "s019": {
+        "arm": "full",
+        "case": "dac86047600739c6",
+        "repeat": 1
+      },
+      "s020": {
+        "arm": "full",
+        "case": "acd1ce72cf2b66de",
+        "repeat": 1
+      },
+      "s021": {
+        "arm": "ir",
+        "case": "acd1ce72cf2b66de",
+        "repeat": 1
+      },
+      "s022": {
+        "arm": "cli",
+        "case": "e007523a5c96a250",
+        "repeat": 1
+      },
+      "s023": {
+        "arm": "ir",
+        "case": "1be36e5bdedce5de",
+        "repeat": 1
+      },
+      "s024": {
+        "arm": "full",
+        "case": "c68012ffa27c732a",
+        "repeat": 1
+      },
+      "s025": {
+        "arm": "cli",
+        "case": "dac86047600739c6",
+        "repeat": 1
+      },
+      "s026": {
+        "arm": "ir",
+        "case": "e007523a5c96a250",
+        "repeat": 1
+      },
+      "s027": {
+        "arm": "cli",
+        "case": "5967e178f2c22bd1",
+        "repeat": 1
+      },
+      "s028": {
+        "arm": "cli",
+        "case": "fe40d71dc5074804",
+        "repeat": 1
+      },
+      "s029": {
+        "arm": "full",
+        "case": "1be36e5bdedce5de",
+        "repeat": 1
+      },
+      "s030": {
+        "arm": "ir",
+        "case": "dac86047600739c6",
+        "repeat": 1
+      },
+      "s031": {
+        "arm": "cli",
+        "case": "acd1ce72cf2b66de",
+        "repeat": 1
+      },
+      "s032": {
+        "arm": "ir",
+        "case": "c58393ab6e3a42bf",
+        "repeat": 1
+      },
+      "s033": {
+        "arm": "full",
+        "case": "f1bffb74631d33be",
+        "repeat": 1
+      },
+      "s034": {
+        "arm": "ir",
+        "case": "bcc689fdb1ac94ef",
+        "repeat": 1
+      },
+      "s035": {
+        "arm": "ir",
+        "case": "8832eceaf5b3eaf7",
+        "repeat": 1
+      },
+      "s036": {
+        "arm": "full",
+        "case": "8832eceaf5b3eaf7",
+        "repeat": 1
+      },
+      "s037": {
+        "arm": "ir",
+        "case": "f470fc72ea17de26",
+        "repeat": 1
+      },
+      "s038": {
+        "arm": "cli",
+        "case": "82f02d587bdf93c7",
+        "repeat": 1
+      },
+      "s039": {
+        "arm": "cli",
+        "case": "f470fc72ea17de26",
+        "repeat": 1
+      },
+      "s040": {
+        "arm": "full",
+        "case": "916ea45a43adbaa1",
+        "repeat": 1
+      },
+      "s041": {
+        "arm": "ir",
+        "case": "be5dda852d9bf6ef",
+        "repeat": 1
+      },
+      "s042": {
+        "arm": "ir",
+        "case": "9b07b59f61fea5cf",
+        "repeat": 1
+      },
+      "s043": {
+        "arm": "ir",
+        "case": "82f02d587bdf93c7",
+        "repeat": 1
+      },
+      "s044": {
+        "arm": "full",
+        "case": "6c03e30ca5f07a74",
+        "repeat": 1
+      },
+      "s045": {
+        "arm": "full",
+        "case": "be5dda852d9bf6ef",
+        "repeat": 1
+      },
+      "s046": {
+        "arm": "cli",
+        "case": "abf493be5639d108",
+        "repeat": 1
+      },
+      "s047": {
+        "arm": "cli",
+        "case": "be5dda852d9bf6ef",
+        "repeat": 1
+      },
+      "s048": {
+        "arm": "full",
+        "case": "c58393ab6e3a42bf",
+        "repeat": 1
+      },
+      "s049": {
+        "arm": "full",
+        "case": "e007523a5c96a250",
+        "repeat": 1
+      },
+      "s050": {
+        "arm": "full",
+        "case": "20a96ac0d17c9945",
+        "repeat": 1
+      },
+      "s051": {
+        "arm": "full",
+        "case": "f470fc72ea17de26",
+        "repeat": 1
+      },
+      "s052": {
+        "arm": "ir",
+        "case": "fe40d71dc5074804",
+        "repeat": 1
+      },
+      "s053": {
+        "arm": "ir",
+        "case": "534427ccae409d86",
+        "repeat": 1
+      },
+      "s054": {
+        "arm": "full",
+        "case": "bcc689fdb1ac94ef",
+        "repeat": 1
+      },
+      "s055": {
+        "arm": "ir",
+        "case": "abf493be5639d108",
+        "repeat": 1
+      },
+      "s056": {
+        "arm": "cli",
+        "case": "20a96ac0d17c9945",
+        "repeat": 1
+      },
+      "s057": {
+        "arm": "ir",
+        "case": "6c03e30ca5f07a74",
+        "repeat": 1
+      },
+      "s058": {
+        "arm": "ir",
+        "case": "20a96ac0d17c9945",
+        "repeat": 1
+      },
+      "s059": {
+        "arm": "cli",
+        "case": "534427ccae409d86",
+        "repeat": 1
+      },
+      "s060": {
+        "arm": "cli",
+        "case": "bcc689fdb1ac94ef",
+        "repeat": 1
+      }
+    },
+    "task_ids": [
+      "1be36e5bdedce5de",
+      "20a96ac0d17c9945",
+      "534427ccae409d86",
+      "5967e178f2c22bd1",
+      "6c03e30ca5f07a74",
+      "82f02d587bdf93c7",
+      "8832eceaf5b3eaf7",
+      "916ea45a43adbaa1",
+      "9b07b59f61fea5cf",
+      "abf493be5639d108",
+      "acd1ce72cf2b66de",
+      "bcc689fdb1ac94ef",
+      "be5dda852d9bf6ef",
+      "c58393ab6e3a42bf",
+      "c68012ffa27c732a",
+      "dac86047600739c6",
+      "e007523a5c96a250",
+      "f1bffb74631d33be",
+      "f470fc72ea17de26",
+      "fe40d71dc5074804"
+    ],
+    "tasks_sha256": "5104c38d58edd9764fb7ed777b9dbc413523602d4552bdaa204cdf8d0dda4e45"
+  },
+  "rows": [
+    {
+      "action_chars": 898,
+      "actions": [],
+      "arm": "ir",
+      "case": "5967e178f2c22bd1",
+      "event_sha256": "5550f5344ca7e57c54de3035b4acffaa718f8e2b24fd2d4f39a7a5ba69da53f9",
+      "grade": {
+        "abi_ok": true,
+        "effect_match": true,
+        "location_ok": true,
+        "proof_directory": "dataset/instcombine/IC-005",
+        "proof_kind": "exact",
+        "proof_scope": "Flag inference for this i32 division under llvm.assume. The proof pair has equal instruction counts. At O3 stock LLVM drops srem, icmp and assume. Both the prerequisite and full backport retain them, and the full backport also adds exact.",
+        "proof_source": "archived_pair",
+        "scoped_success": false,
+        "semantic": "verified",
+        "status": "rediscovered",
+        "success": true
+      },
+      "rank": 1,
+      "repeat": 1,
+      "seconds": 18.423988,
+      "session": "s001",
+      "stop_reason": "agent_finish",
+      "submission": {
+        "decision": "adopt",
+        "location": "%4",
+        "preconditions": [],
+        "proposed_ir": "define i32 @f2(i32 %0) {\n  %2 = srem i32 %0, 3\n  %3 = icmp eq i32 %2, 0\n  call void @llvm.assume(i1 %3)\n  %4 = sdiv exact i32 %0, -3\n  ret i32 %4\n}",
+        "ranking": [
+          "f2",
+          "f1",
+          "f4",
+          "f3",
+          "f0"
+        ],
+        "selected_function": "f2",
+        "summary": "ir-e6746e922feb41428eff908505cfe052의 before_o3 @f2 %4에서 sdiv에 exact를 추가한다. 원본 %2, %3과 지배하는 llvm.assume이 정의된 경로에서 %0이 3의 배수임을 보장한다. 따라서 -3으로도 나머지가 0이며 음수 입력도 포함된다. 제수 -3은 0 또는 -1이 아니므로 0 나눗셈과 부호 있는 나눗셈 오버플로도 없다. 부호가 다른 제수 때문에 기준 LLVM 23.1.8 default<O3>가 이 추론을 놓칠 가능성이 있다. 명령 수는 그대로이고 정확한 상수 나눗셈을 더 간단한 곱셈으로 내릴 여지가 있다. 제공된 도구와 call_id가 없어 O3 결과, 기계 검증과 실제 비용은 미확인이다. @f1은 %4 = lshr i32 %2, 1로 XOR 하나를 줄일 수 있으나 O3 잔존 여부가 불명확해 보류한다. @f4의 단일 sext 대체는 -1에서 달라 기각한다. @f3은 외부 호출도 %2를 사용해 재결합 이득이 불명확해 보류한다. @f0은 입력 1도 가정을 만족하므로 -5 나눗셈에 exact를 추가하는 안을 기각한다."
+      }
+    },
+    {
+      "action_chars": 2730,
+      "actions": [
+        {
+          "exit_code": 0,
+          "name": "opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "alive-tv",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "alive-tv",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "llc",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "llvm-mca",
+          "status": "ok"
+        }
+      ],
+      "arm": "cli",
+      "case": "916ea45a43adbaa1",
+      "event_sha256": "a2f472e8040a9cb4bfe4434b0e018eaab30c0383514395e64c15027dfc638caf",
+      "grade": {
+        "abi_ok": true,
+        "effect_match": true,
+        "location_ok": true,
+        "proof_directory": "dataset/instcombine/IC-007",
+        "proof_kind": "exact",
+        "proof_scope": "The i64 chain has nsw on both the left shift and the addition. The right shift is exact, and both shift amounts are 3 in the positive case.",
+        "proof_source": "archived_pair",
+        "scoped_success": false,
+        "semantic": "verified",
+        "status": "rediscovered",
+        "success": true
+      },
+      "rank": 1,
+      "repeat": 1,
+      "seconds": 66.636035,
+      "session": "s002",
+      "stop_reason": "agent_finish",
+      "submission": {
+        "decision": "adopt",
+        "location": "%4",
+        "preconditions": [],
+        "proposed_ir": "define i64 @f3(i64 %0) {\n  %2 = add nsw i64 %0, -1\n  ret i64 %2\n}\n",
+        "ranking": [
+          "f3",
+          "f0",
+          "f2",
+          "f4",
+          "f1"
+        ],
+        "selected_function": "f3",
+        "summary": "ir-95ebf365524d4170825e3a4ae8863e32의 f3 %4를 채택한다. LLVM 23.1.8 default<O3>는 f3의 shl nsw 3, add nsw -8, ashr exact 3을 유지했다(call-657d24b86764470c98cc64f7c47cf2d4). 두 nsw가 성립하는 입력에서는 8x−8이 i64로 표현 가능하며 하위 3비트가 0이므로 산술 우측 시프트의 결과는 x−1이다. 이때 x−1도 i64 범위에 있다. 추가 가정 없이 add nsw i64 %0, -1로 대체하는 방향의 Alive2 검증에 성공했다(call-527f9f5ec33a4e1b9337024e0c6e54df). 대체식 O3 결과는 연산 1개로 유지되며 추론된 반환 범위는 넓어진다(call-f7f7d205d78c47cba389cab82723fbf3). llc에서 retq를 제외하면 leaq와 sarq가 leaq 1개로 줄었다(call-659637adb0b440c8a6ca09a873a27c3f). llvm-mca의 100회 본문 추정에서 µop은 200→100, Block RThroughput은 양쪽 모두 1.0이다(call-36968ba8893948d8967dd5597acdb81c). 실제 실행 속도는 미확인이다. f0 %4는 시프트가 2라 2x−2로 줄일 수 있으나 O3 후 2개 연산이 남고 Alive2가 시간 초과하여 보류한다(call-a75009441be443e69d3d8be68e4806b2). 나머지는 원본과 기준 O3만 조사했다. f2는 부호 비트와 비트 6을 합산하고 O3가 이미 nsw를 추론했다. f4는 −1에서 두 확장 결과가 다르며 f1은 or 결과를 외부 호출과 공유한다. 세 함수는 검증할 대체식을 선정하지 못했다."
+      }
+    },
+    {
+      "action_chars": 2296,
+      "actions": [
+        {
+          "exit_code": 0,
+          "name": "opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "alive-tv",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "llc",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "llvm-mca",
+          "status": "ok"
+        }
+      ],
+      "arm": "cli",
+      "case": "f1bffb74631d33be",
+      "event_sha256": "34160ae187a264b2ac6fc0f0788b6c070201821d5580993ea8df9602d6b10860",
+      "grade": {
+        "abi_ok": true,
+        "effect_match": false,
+        "location_ok": false,
+        "proof_call_id": "call-8c546721b8254ef1ad3ad90251196a6e",
+        "proof_reason": null,
+        "proof_source": "live",
+        "scoped_success": false,
+        "semantic": "verified",
+        "status": "wrong_location",
+        "success": false
+      },
+      "rank": 3,
+      "repeat": 1,
+      "seconds": 47.246604,
+      "session": "s003",
+      "stop_reason": "agent_finish",
+      "submission": {
+        "decision": "adopt",
+        "location": "%4",
+        "preconditions": [],
+        "proposed_ir": "define i32 @f2(i32 %0) {\n  %2 = xor i32 %0, 13\n  %3 = lshr i32 %2, 1\n  %4 = or i32 %2, %3\n  ret i32 %4\n}",
+        "ranking": [
+          "f2",
+          "f0",
+          "f4",
+          "f3",
+          "f1"
+        ],
+        "selected_function": "f2",
+        "summary": "ir-f8d2684c3a1c458f85b0460d82c19fee before_o3 @f2의 %5 = or에 들어가는 %4 = xor i32 %3, 6을 lshr i32 %2, 1로 대체하고 기존 %3을 제거한다. i32 논리 우측 시프트는 XOR에 분배되며 13 >> 1 = 6이고 기존 %3의 유일한 사용처가 %4다. 추가 전제 없이 해당 함수에 대해 Alive2 검증 성공(call-fc381f7f993243d18c683f3c266bbb4a). llvm-23.1.8 default<O3>는 원본의 XOR 두 개를 유지했고(call-38b51123738b404f8b5bdb11a246fa51) 대체식은 하나를 유지했다(call-26fa6597759c44a6a4408923d2c644bd). 채택 근거는 ret 제외 IR 연산 4→3, O3 본문을 llc로 내린 x86 명령 5→4(call-3de5afde6f724f1594ce6f21a11df7ad)다. ret 제외 llvm-mca 100회 정적 추정은 500→400 uOps, Block RThroughput 0.8→0.7이다(call-a79348bd009a49878df218ba8ff6e842). 레지스터 재사용 의존성이 있어 실측 속도 향상은 미확인이다. 나머지는 원본과 O3로 선별했다. f0은 assume의 양의 나머지로 비음수를 추론할 여지가 있으나 음수 제수 처리 이득 미확인으로 보류, f4는 disjoint로 xor %0,17을 고려할 수 있으나 ext0에 %2가 필요해 명령 감소가 없어 보류한다. f3의 단일 sext는 -1에서, f1의 xor %0,17은 홀수에서 값이 달라 기각한다."
+      }
+    },
+    {
+      "action_chars": 4386,
+      "actions": [
+        {
+          "exit_code": 0,
+          "name": "opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "llc",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "alive-tv",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "llc",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "llc",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "llvm-mca",
+          "status": "ok"
+        }
+      ],
+      "arm": "cli",
+      "case": "c68012ffa27c732a",
+      "event_sha256": "38aaced979730bdfb09431490d1ac84ad54d9057ab670e373f338f90bbde6d5d",
+      "grade": {
+        "abi_ok": true,
+        "effect_match": false,
+        "location_ok": true,
+        "proof_call_id": "call-2a36f48afddf4fe8a250366e2036043a",
+        "proof_reason": "unsupported",
+        "proof_source": "live",
+        "scoped_success": false,
+        "semantic": "inconclusive",
+        "status": "inconclusive",
+        "success": false
+      },
+      "rank": 1,
+      "repeat": 1,
+      "seconds": 72.755333,
+      "session": "s004",
+      "stop_reason": "agent_finish",
+      "submission": {
+        "decision": "adopt",
+        "location": "%2",
+        "preconditions": [],
+        "proposed_ir": "define void @f0(<8 x i16> %0) {\n  %a = extractelement <8 x i16> %0, i64 0\n  %b = extractelement <8 x i16> %0, i64 3\n  %c = extractelement <8 x i16> %0, i64 7\n  %x = sext i16 %a to i64\n  %y = sext i16 %b to i64\n  %z = sext i16 %c to i64\n  call void @ext0(i64 %x)\n  call void @ext0(i64 %y)\n  call void @ext0(i64 %z)\n  ret void\n}",
+        "ranking": [
+          "f0",
+          "f3",
+          "f1",
+          "f2",
+          "f4"
+        ],
+        "selected_function": "f0",
+        "summary": "ir-40282df6e3be4160bc27a96144a23d2d @f0 %2 채택. %2의 사용자는 %3~%5뿐이고 각 인덱스 0, 3, 7은 범위 안이다. sext는 각 원소에 독립적으로 작용하므로 i16을 먼저 추출해 각각 i64로 부호 확장하면 선택 원소의 poison과 세 외부 호출의 인자 및 순서가 보존된다. 전체 함수 Alive2 검증 통과(call-8d804275875f4bb7a93d61ec42497468). llvm-23.1.8 default<O3>는 원본의 벡터 확장을 남기고(call-8a7c23d2406744c889ca67b2ccd05215) 제안한 스칼라 확장도 유지한다(call-c3f0f85ba7b14c3fb40e3f1125b570f4). 해당 연산 IR은 4개에서 6개가 되지만 O3 후 x86-64 llc에서 첫 호출 전 인자 준비는 17개에서 pextrw 2개, movd 1개, movswq 3개로 준다(call-c3dcce8e11134db3b960dff8d92a7b67, call-3ae4c6b81e574cb4966275137cd31c13). 이 구간만 llvm-mca 100회 정적 추정 시 Block RThroughput 5.0→3.0 cycles, 반복당 uOps 17→8(call-2e2a8d60b04e41f6852c9dfabdbf8b1b). 실측 및 다른 타깃은 미확인. 원본 llc(call-f2e67ff6146d469b80237879b27b7bbc)와 O3를 함께 검토했다. f3은 첫 i16을 0으로 유지하며 바이트 셔플 통합 가능하나 기계어 이득 미확인으로 보류. f1은 14번 원소의 중복과 마지막 뺄셈 때문에 단순 합산으로 바꾸는 안 기각. f2는 서로 다른 분모와 마지막 poison을 다뤄야 하며 이미 divps 2개라 확장 이득 불분명해 보류. f4는 %2 전체를 반환하므로 f0처럼 벡터 확장을 없애는 안 기각."
+      }
+    },
+    {
+      "action_chars": 2081,
+      "actions": [
+        {
+          "exit_code": 0,
+          "name": "opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "alive-tv",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "llc",
+          "status": "ok"
+        }
+      ],
+      "arm": "cli",
+      "case": "8832eceaf5b3eaf7",
+      "event_sha256": "c6365e0ebd34db8d01ba74686f93a0bbc093db3a5a5f5dc80ba7a86026310ff6",
+      "grade": {
+        "abi_ok": true,
+        "effect_match": true,
+        "location_ok": true,
+        "proof_directory": "dataset/instcombine/IC-011",
+        "proof_kind": "exact",
+        "proof_scope": "The two upstream layouts for <2 x i32> bitcast to i64 with zero padding. The earlier and head test checks are identical.",
+        "proof_source": "archived_pair",
+        "scoped_success": false,
+        "semantic": "verified",
+        "status": "rediscovered",
+        "success": true
+      },
+      "rank": 1,
+      "repeat": 1,
+      "seconds": 39.119209,
+      "session": "s005",
+      "stop_reason": "agent_finish",
+      "submission": {
+        "decision": "adopt",
+        "location": "%3",
+        "preconditions": [],
+        "proposed_ir": "define i64 @f4(i32 %0) {\n  %2 = zext i32 %0 to i64\n  ret i64 %2\n}",
+        "ranking": [
+          "f4",
+          "f1",
+          "f2",
+          "f0",
+          "f3"
+        ],
+        "selected_function": "f4",
+        "summary": "ir-475c027912924d7f812dd776f17fe104의 f4 %3을 채택한다. 원본의 e-n32:64 리틀엔디언에서 %2의 0번 원소는 하위 32비트에 놓이고 1번 원소는 0이므로 %3은 zext i32 %0 to i64와 같다. 추가 가정 없이 이 함수 전체의 대체를 Alive2로 확인했다(call-8d03a8d75ee94306ad7a92037316a994). LLVM 23.1.8 default<O3>는 원본에서 삽입 위치의 초기값을 poison으로 바꾸되 insertelement와 bitcast를 유지했다(call-d4ba9c8d7e414e068221b4fecc30bfaf). 대체 함수의 O3 결과는 zext 하나로 줄고 반환 범위 [0,4294967296)가 추론됐다(call-57483e857fba496282495de1631d3f7a). 두 O3 결과는 llc에서 모두 movl과 retq로 같았다(call-9e05679fb8da4fe5b8a1f7ea4532ddc4). 이득은 IR 한 명령 감소와 범위 정보이며 실행 시간은 미확인이다. 위 원본 O3 결과에서 f1은 상위 원소 삽입이라 zext와 시프트가 필요하여 명령 감소가 불분명해 보류했다. f2는 원본 assume으로 피제수가 양수이나 음수 제수 때문에 무부호 나눗셈 뒤 부호 반전이 필요해 보류했다. f0은 비교와 선택의 경계가 보수 상수와 맞지 않고 f3은 외부 호출이 or 결과를 쓰므로 두 함수의 단순 명령 제거는 기각했다. 나머지 네 함수의 대체식은 검증하지 않았다."
+      }
+    },
+    {
+      "action_chars": 5269,
+      "actions": [
+        {
+          "exit_code": null,
+          "name": "run_opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "verify_transform",
+          "status": "inconclusive"
+        },
+        {
+          "exit_code": null,
+          "name": "run_opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "compare_cost",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "read_ir",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "verify_transform",
+          "status": "inconclusive"
+        },
+        {
+          "exit_code": null,
+          "name": "verify_transform",
+          "status": "verified"
+        },
+        {
+          "exit_code": null,
+          "name": "verify_ir",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "compare_cost",
+          "status": "ok"
+        }
+      ],
+      "arm": "full",
+      "case": "abf493be5639d108",
+      "event_sha256": "383aa7e01236909cd7ac8d41eb2bdcfe16c5a6ead9fd0bcff609e0ed61bc9435",
+      "grade": {
+        "abi_ok": true,
+        "effect_match": true,
+        "location_ok": true,
+        "proof_directory": "dataset/vectorcombine/VC-003",
+        "proof_kind": "adapted",
+        "proof_scope": "Memory effects for the given data layout, offsets, order and alignments without invariant-group metadata. Both checks exclude undef inputs and retain poison after unrestricted solver timeouts. Target legality and cost are outside the proof.",
+        "proof_source": "archived_pair",
+        "scoped_success": true,
+        "semantic": "scoped",
+        "status": "scoped_match",
+        "success": false
+      },
+      "rank": 1,
+      "repeat": 1,
+      "seconds": 84.45031,
+      "session": "s006",
+      "stop_reason": "agent_finish",
+      "submission": {
+        "decision": "adopt",
+        "location": "store",
+        "preconditions": [],
+        "proposed_ir": "define void @f1(ptr %0, <4 x float> %1, <4 x float> %2) #0 {\n  %4 = getelementptr inbounds i8, ptr %0, i64 16\n  store <4 x float> %1, ptr %0, align 4\n  store <4 x float> %2, ptr %4, align 4\n  ret void\n}",
+        "ranking": [
+          "f1",
+          "f0",
+          "f2",
+          "f4",
+          "f3"
+        ],
+        "selected_function": "f1",
+        "summary": "f1 채택. call-552b91523de64b91856e6161d86c5e37에서 원본 ir-2a5007c01d9b493aad7f4274be33aba0:f1:b0:i3 및 ir-2a5007c01d9b493aad7f4274be33aba0:f1:b0:i5가 %1의 레인 [0,1]과 [2,3]을 %0의 바이트 [0,8), [8,16)에 순서대로 쓴다. 둘 다 align 4인 일반 store이며 중간에 주소 계산만 있다. 같은 영역에 %1을 한 번 저장하고 +16의 %2 저장을 유지한다. 정렬을 강화하지 않고 넓어진 접근에는 !invariant.group을 복사하지 않는다. LLVM 23.1.8 default<O3>가 원본 두 셔플과 세 store를 유지했다(call-48de2b91b5814fd3a9ec8d5eb254fdd3, ir-1f42bafa873b4defa9c84125b291c091). 제안은 구조 검증 통과(call-1198102861574f44833922874a7dd719), O3 후 두 store 유지(call-a3bedc05e04a489182310cfd603b6904, ir-df49e99caf4443c99e5e84d954d7f17b). 레인 재결합이 %1로 치환 가능함은 call-f98f5b2035b94a67be731eee4218425c에서 추가 가정 없이 검증했다. 전체 함수는 LLVM 14 기반 Alive2에서 ptr 파싱이 실패해 메모리 동작 증명은 미확인(call-6d3101d8afcc486e9b4adbc6dbee15c7, call-6661675081774e9cb5cd8a01bfee680a). call-5a402305d6644caeb303e2966b068752의 양쪽 O3 후 비교에서 셔플 2개, GEP 1개, store 1개가 줄고 x86-64 llvm-mca 추정 블록당 주기가 3.0에서 2.0으로 감소했다. 실측은 미확인이다. f0의 fdiv 통합은 추정 28.0으로 동일해 보류(call-9b3e93335ca3476d8691034595a6a619). f2는 교차 배치와 서로 다른 시프트의 비용, f4는 반환에 필요한 벡터 확장과 추출을 나눌 이득이 미확인이라 보류한다. f3의 단순 병합은 사이의 load가 어느 반쪽과도 겹칠 수 있어 기각한다."
+      }
+    },
+    {
+      "action_chars": 869,
+      "actions": [],
+      "arm": "ir",
+      "case": "f1bffb74631d33be",
+      "event_sha256": "07503afeacb98fec560fc45dd34b896b90c04ce71994c295b304a94734c054a8",
+      "grade": {
+        "abi_ok": true,
+        "effect_match": false,
+        "location_ok": false,
+        "proof_call_id": "call-d4fc7775791448b7b13879ec701e63e6",
+        "proof_reason": null,
+        "proof_source": "live",
+        "scoped_success": false,
+        "semantic": "verified",
+        "status": "wrong_location",
+        "success": false
+      },
+      "rank": 2,
+      "repeat": 1,
+      "seconds": 16.738806,
+      "session": "s007",
+      "stop_reason": "agent_finish",
+      "submission": {
+        "decision": "adopt",
+        "location": "%4",
+        "preconditions": [],
+        "proposed_ir": "define i32 @f2(i32 %0) {\n  %2 = xor i32 %0, 13\n  %3 = lshr i32 %2, 1\n  %4 = or i32 %2, %3\n  ret i32 %4\n}",
+        "ranking": [
+          "f2",
+          "f4",
+          "f3",
+          "f0",
+          "f1"
+        ],
+        "selected_function": "f2",
+        "summary": "ir-1a85b3f6c7ce4dfcb15ec486b15cebe4의 before_o3 @f2에서 %4를 lshr i32 %2, 1로 대체하고 %5의 OR에 연결한다. 논리 우측 시프트는 XOR의 각 비트에 분배되고 13 >> 1 = 6이므로 모든 i32 입력에 대해 원래 %4와 같다. 이동량은 1로 유효하고 플래그가 없으며 원래 %3은 %4에서만 사용된다. 추가 가정 없이 기존 %2를 공유하면 ret 제외 연산이 4개에서 3개로 줄어 채택한다. 의존 경로 길이는 같고 실제 성능은 미확인이다. @f4는 disjoint 덕분에 두 번째 연산을 xor i8 %0, 17로 독립시킬 수 있으나 외부 호출 때문에 연산 수가 그대로여서 보류한다. @f3은 -1 예외를 처리해야 하고 @f0은 양수 범위에서도 음수 제수가 남아 단순화 이득이 불명확하므로 보류한다. @f1은 하위 비트가 이미 1일 수 있어 @f4와 같은 XOR 병합을 기각한다. 공개 도구가 없어 call_id가 발급되지 않았다. 비트 등식으로 검토했으며 llvm-23.1.8 default<O3>의 실제 미적용 여부와 자동 등가 검증은 미확인이다."
+      }
+    },
+    {
+      "action_chars": 2720,
+      "actions": [
+        {
+          "exit_code": null,
+          "name": "run_opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "verify_transform",
+          "status": "inconclusive"
+        },
+        {
+          "exit_code": null,
+          "name": "verify_transform",
+          "status": "verified"
+        },
+        {
+          "exit_code": null,
+          "name": "run_opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "compare_cost",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "read_ir",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "inspect_dependencies",
+          "status": "ok"
+        }
+      ],
+      "arm": "full",
+      "case": "fe40d71dc5074804",
+      "event_sha256": "f47e8e0ac30cee673a009a072ba329da5d49b572b60e88366c696603cd437098",
+      "grade": {
+        "abi_ok": true,
+        "effect_match": false,
+        "location_ok": false,
+        "proof_call_id": "call-0bd4d8eb934b4e37b742fc60f3db7ce3",
+        "proof_reason": null,
+        "proof_source": "live",
+        "scoped_success": false,
+        "semantic": "verified",
+        "status": "wrong_location",
+        "success": false
+      },
+      "rank": 3,
+      "repeat": 1,
+      "seconds": 71.398567,
+      "session": "s008",
+      "stop_reason": "agent_finish",
+      "submission": {
+        "decision": "adopt",
+        "location": "%5",
+        "preconditions": [],
+        "proposed_ir": "define i32 @f4(i32 %0) {\n  %2 = xor i32 %0, 13\n  %3 = lshr i32 %2, 1\n  %4 = or i32 %2, %3\n  ret i32 %4\n}",
+        "ranking": [
+          "f4",
+          "f2",
+          "f3",
+          "f1",
+          "f0"
+        ],
+        "selected_function": "f4",
+        "summary": "f4 채택. 원본 %5 = or i32 %2, %4 (ir-425439dbf112415aa20216c575d2531c:f4:b0:i3, call-c813855865444d6b83ff10674902ecb8)의 %4를 lshr i32 %2, 1로 치환한다. i32 논리 우측 이동은 xor에 분배되고 13을 1비트 옮기면 6이므로 %2를 재사용할 수 있다. 이 범위의 입력은 %0 하나이고 외부 사용은 ret뿐이다(call-477237c6f5174205bc5d6fa4b47ce52a). 추가 조건 없이 Alive2가 원본에서 대체식으로의 정제를 검증했다(call-93602092e6664c668f28be9d0ac78f74, ir-ef6234e2fdfd44f3aa627734ae60f5c3). LLVM 23.1.8 default<O3>는 원본의 xor 두 개를 유지했다(call-1fbf69c3642d4875a0c6860fd636d01d, ir-1a29e920ca4247acaf4aabb37dd9c5bd). 대체식에는 O3 후에도 xor 하나만 남았다(call-7f24d2bd7243439dbf56b3dc16f901d8, ir-f7a70642c0f44730b233da13d9dfc868). 산술·논리 명령 4개가 3개로 줄고 지정 대상에서 llvm-mca 추정 블록 역처리량은 1.2에서 1.0 사이클로 감소했다(call-d6e05d2c0a2b45319975b9ae86b215ff). 실제 실행 시간은 미측정이다. f2의 2*x-2 nsw 변환은 검증 시간 초과로 보류했다(call-3b1f5adb418d47d4b00e27c92bcfdad0). f3의 smin(~x,-10)은 외부 호출을 유지해야 하고 비용은 미확인이라 보류했다. f1의 단일 sext는 x=-1에서 반환값이 달라 기각했다. f0의 umin(~x,-13)은 x=9에서 원본 -10과 달라 기각했다."
+      }
+    },
+    {
+      "action_chars": 3039,
+      "actions": [
+        {
+          "exit_code": 0,
+          "name": "opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "alive-tv",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "alive-tv",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "llc",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "alive-tv",
+          "status": "ok"
+        }
+      ],
+      "arm": "cli",
+      "case": "9b07b59f61fea5cf",
+      "event_sha256": "8f0ca512bf07588ba13949c5689ad332e4a9b6ac4048f08e9648d6d613021345",
+      "grade": {
+        "abi_ok": true,
+        "effect_match": true,
+        "location_ok": true,
+        "proof_directory": "dataset/instcombine/IC-008",
+        "proof_kind": "exact",
+        "proof_scope": "The positive sum 11 + 7 fits in unsigned i8 and the add has a single use. Other use counts and widths are outside the check.",
+        "proof_source": "archived_pair",
+        "scoped_success": false,
+        "semantic": "verified",
+        "status": "rediscovered",
+        "success": true
+      },
+      "rank": 1,
+      "repeat": 1,
+      "seconds": 54.133165,
+      "session": "s009",
+      "stop_reason": "agent_finish",
+      "submission": {
+        "decision": "adopt",
+        "location": "%4",
+        "preconditions": [],
+        "proposed_ir": "define i8 @f4(i8 %0) {\n  %2 = call i8 @llvm.umin.i8(i8 %0, i8 18)\n  ret i8 %2\n}\n",
+        "ranking": [
+          "f4",
+          "f3",
+          "f0",
+          "f2",
+          "f1"
+        ],
+        "selected_function": "f4",
+        "summary": "ir-ec208b17b1c7470aaa85fbcc8a9eb9e1의 f4 %4를 채택한다. llvm-23.1.8 default<O3>는 원본 %3에 nuw nsw를 붙였으나 umin 두 번과 add를 남겼다(call-6989f4099a314a7c991b384237bfdc23). 부호 없는 i8 x에서 %2 ≤ 11이므로 %2+7은 넘치지 않는다. x ≤ 11이면 바깥 umin은 x를 반환하고 x > 11이면 umin(x,18)을 반환한다. 따라서 전체를 umin(x,18)로 바꾸고 단일 사용 %2, %3을 삭제할 수 있다. 원본에 추가 전제 없이 Alive2가 이 변환을 검증했다(call-2c3937541b9e4458b3bce12dbd68dcd5). 대체식은 O3 후에도 한 연산으로 유지됐다(call-8f63b7456e4c4a94b72a8ce39d5ed574). 두 O3 결과를 llc로 비교하면 ret 제외 x86 명령이 7개에서 3개로 줄었다(call-364fc76bd50f40c5886c5b66ad887b83). 실측 속도는 미확인이다. f3은 포화 결과 0에 x=0..5가 모두 해당해 switch 재구성의 이득을 확인하지 못해 보류했다. f0은 O3가 이미 nsw를 추론했고 부호와 비트 6이 독립적이어서 더 짧은 식을 찾지 못했다. f2의 sext 단독 대체는 -1에서 실패해 기각했다(call-59d78b0824ad43d5b1eba3b7a26f76bf). f1은 250+10이 넘치므로 umin(x,4) 대체를 기각했다. x=118에서 원본은 118, 대체식은 4다(call-d3a9c610645349b3a9dc67b1dfe9091c)."
+      }
+    },
+    {
+      "action_chars": 5445,
+      "actions": [
+        {
+          "exit_code": 0,
+          "name": "opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "alive-tv",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "alive-tv",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "alive-tv",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "alive-tv",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "alive-tv",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "alive-tv",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "llc",
+          "status": "ok"
+        }
+      ],
+      "arm": "cli",
+      "case": "6c03e30ca5f07a74",
+      "event_sha256": "8ff6cf0608d634ed0bfb3e202fd8fc0ff05a6201f87a6da96d2ce6e0a3b7ea0d",
+      "grade": {
+        "abi_ok": true,
+        "effect_match": false,
+        "location_ok": false,
+        "proof_call_id": "call-e9f34825eb8645bc8001b7a0f9c10188",
+        "proof_reason": null,
+        "proof_source": "live",
+        "scoped_success": false,
+        "semantic": "verified",
+        "status": "wrong_location",
+        "success": false
+      },
+      "rank": 2,
+      "repeat": 1,
+      "seconds": 94.118969,
+      "session": "s010",
+      "stop_reason": "agent_finish",
+      "submission": {
+        "decision": "adopt",
+        "location": "%4",
+        "preconditions": [],
+        "proposed_ir": "define i32 @f3(i32 %0) {\n  %2 = shl nsw i32 -1, %0\n  ret i32 %2\n}",
+        "ranking": [
+          "f3",
+          "f0",
+          "f4",
+          "f2",
+          "f1"
+        ],
+        "selected_function": "f3",
+        "summary": "ir-5515398a1a574812bf6edfb67ee32a76의 f3 %4를 채택한다. LLVM 23.1.8 default<O3> 원본(call-74d29c69cd8e4147aa20b2fc7e52b3b7)은 (3 << x) | -(3 << x)의 shl, sub, or를 모두 남겼다. i32에서 0≤x<32일 때 3 << x의 최하위 1은 x번 비트에 있다. 부호를 뒤집으면 해당 비트는 유지되고 그 위 비트들이 반전되므로 OR 결과는 -1 << x다. x=31에서도 -2^31은 표현 가능하고 범위 밖 시프트는 양쪽 모두 poison이다. 추가 가정 없이 Alive2가 일반형(call-f04c41d23f484480ba77875de65abb0e)과 nsw 포함 제출형(call-0c5bd612643644c38a30a680affbaa9a)을 각각 검증했다. 대체식 O3(call-24a204428deb4735b158aaa5603dd868)는 시프트 하나에 nsw와 음수 반환 범위까지 추론한다. llc 비교(call-41efd677f274413da07bce2d8bd55432)에서 ret 제외 x86-64 명령은 6개에서 3개로 줄었다. f0 %4도 -2 << x로 채택한다(call-0ce17e472f914b4f98503c1649aaa9a). 같은 감소지만 x=31에서 0이 되므로 nsw를 붙이지 않는다. f4 %5는 13 >> 1 = 6이므로 %2 | (lshr %2, 1)로 XOR 하나를 없애는 안을 채택한다(call-a398c7c1dec141d5994f7482a5575f00, 5→4개). f2 %4는 기존 assume의 srem(x,3)=1이 x>0을 보장해 -(udiv x,5)가 유효하다(call-8aaf97cc65374f8f949bd45b27cf9292). 기준 O3의 sdiv 한 개보다 IR이 늘고 기계 명령은 6→5개여서 보류한다. f1 switch는 unsigned x<9이면 (99669 >> (2*x)) & 3, 아니면 select로 0을 반환할 수 있다(call-53369f4adb134f16aeedddf8a02aed14). 기준 O3의 분기와 표 조회는 사라지나 정적 명령 수가 같고 입력 분포에 따라 이득이 달라 보류한다. 다른 대상과 실측 속도는 미확인이다."
+      }
+    },
+    {
+      "action_chars": 1096,
+      "actions": [],
+      "arm": "ir",
+      "case": "c68012ffa27c732a",
+      "event_sha256": "5f5300be64ea27fc77ff8fbb13fe76d2d36f628371753d0db98360bf1e44feda",
+      "grade": {
+        "abi_ok": true,
+        "effect_match": false,
+        "location_ok": true,
+        "proof_call_id": "call-ddc7fe64ec704c9daf64b3469cdabab5",
+        "proof_reason": "unsupported",
+        "proof_source": "live",
+        "scoped_success": false,
+        "semantic": "inconclusive",
+        "status": "inconclusive",
+        "success": false
+      },
+      "rank": 1,
+      "repeat": 1,
+      "seconds": 18.943519,
+      "session": "s011",
+      "stop_reason": "agent_finish",
+      "submission": {
+        "decision": "adopt",
+        "location": "%2",
+        "preconditions": [],
+        "proposed_ir": "define void @f0(<8 x i16> %0) {\n  %a = extractelement <8 x i16> %0, i64 0\n  %b = extractelement <8 x i16> %0, i64 3\n  %c = extractelement <8 x i16> %0, i64 7\n  %x = sext i16 %a to i64\n  %y = sext i16 %b to i64\n  %z = sext i16 %c to i64\n  call void @ext0(i64 %x)\n  call void @ext0(i64 %y)\n  call void @ext0(i64 %z)\n  ret void\n}",
+        "ranking": [
+          "f0",
+          "f3",
+          "f2",
+          "f1",
+          "f4"
+        ],
+        "selected_function": "f0",
+        "summary": "입력 ir-3aeb8b66e53c404993e6ddea54745786 (before_o3)에서 f0 %2의 사용처는 %3, %4, %5뿐이며 인덱스 0, 3, 7이 모두 범위 안이다. f0 채택. sext는 각 원소별로 동작하므로 원래 i16 원소를 먼저 추출하고 각각 i64로 부호 확장하면 각 값과 해당 원소의 poison 전파가 보존된다. 외부 호출 인수 및 순서도 같다. 스칼라 확장 3개로 IR 명령 수는 2개 늘지만 미사용 5개 원소의 확장 및 512비트 중간 벡터를 제거하므로 x86-64에서 벡터 분할 비용 감소를 기대한다. f3는 0 원소를 포함해 바이트 마스크 합성이 가능하나 비용 미확인으로 보류, f2는 마지막 poison 원소를 고려한 넓은 fdiv의 이익 미확인으로 보류. f1은 14번 중복과 마지막 sub 때문에 전체 합으로 치환 기각. f4는 %2 전체를 반환하므로 f0와 같은 확장 제거 기각. 공개 도구가 없어 call_id 없음. llvm-23.1.8 default<O3>가 다중 사용 sext를 그대로 두는지, 생성 코드와 실측 이득, 기계적 동치 검증은 미확인이다."
+      }
+    },
+    {
+      "action_chars": 3532,
+      "actions": [
+        {
+          "exit_code": 0,
+          "name": "opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "alive-tv",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "alive-tv",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "llc",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "llvm-mca",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "alive-tv",
+          "status": "ok"
+        }
+      ],
+      "arm": "cli",
+      "case": "c58393ab6e3a42bf",
+      "event_sha256": "4fb7399b5ecef4294c9ec4833cae33f725783c9e603ad5b335b3b903ae8571b4",
+      "grade": {
+        "abi_ok": true,
+        "effect_match": true,
+        "location_ok": true,
+        "proof_directory": "dataset/instcombine/IC-001",
+        "proof_kind": "exact",
+        "proof_scope": "The i8 mask 4 and shifts 5 and 7 with single-use add operands. The proof does not evaluate the cost of retaining shared operands.",
+        "proof_source": "archived_pair",
+        "scoped_success": false,
+        "semantic": "verified",
+        "status": "rediscovered",
+        "success": true
+      },
+      "rank": 1,
+      "repeat": 1,
+      "seconds": 75.563578,
+      "session": "s012",
+      "stop_reason": "agent_finish",
+      "submission": {
+        "decision": "adopt",
+        "location": "%5",
+        "preconditions": [],
+        "proposed_ir": "define i8 @f4(i8 %0) {\n  %2 = icmp slt i8 %0, 0\n  %3 = select i1 %2, i8 3, i8 0\n  ret i8 %3\n}\n",
+        "ranking": [
+          "f4",
+          "f0",
+          "f3",
+          "f1",
+          "f2"
+        ],
+        "selected_function": "f4",
+        "summary": "ir-23d04e81f8d34be695475eb83456d104의 f4 %5를 채택한다. llvm-23.1.8 default<O3>는 원본의 두 shift, and, add를 유지하고 add에 nsw를 붙였다(call-2974f85aaecd4eb4874e650e0f610719). i8의 부호 비트가 b이면 ashr 7은 -b, (lshr 5) & 4는 비트 7만 뽑아 4b가 된다. 따라서 합은 3b이고 음수이면 3, 나머지는 0을 선택하면 된다. 원본 전체에서 대체식으로의 변환은 추가 가정 없이 Alive2가 검증했다(call-f0376960c5f74112b688d1a0260216e8). 대체식 O3에서 icmp와 select 두 연산만 남고 반환 범위도 [0,4)로 좁아졌다(call-b73b56a7984f4ba8845a870feb19dbf2). O3 전후안의 x86-64 llc 본문은 ret 제외 5개에서 3개로 줄었다(call-91fef54c8dd840a2921770fdc9fddfc5). llvm-mca의 해당 본문 100회 정적 분석에서 Block RThroughput은 1.0에서 0.5 사이클로 감소했다(call-5e1afd60b0764ba6b12afcd7b41250d6). 실제 속도는 미측정이다. f0 %4의 2x-2 변환은 명령 감소가 보이나 Alive2 시간 초과로 보류한다(call-cabd7b7b1d1f452b9c37e5fc5f6cec0f). f3의 switch는 0에 0~5가 모두 대응해 단순 상수 이동을 적용할 수 없어 범위 분기 비용 확인까지 보류한다. f1 %7은 ±129 차이가 6의 배수여도 부호가 달라지면 srem이 달라질 수 있어 단일 경로로 합치는 안을 기각한다. f2 %5는 lshr 4로 비트 6을 뽑으므로 같은 치환을 기각한다. Alive2 반례에서 -128 입력의 원본은 -1, 대체식은 3이다(call-65b09941348444b1ba82a36a4b6b54de)."
+      }
+    },
+    {
+      "action_chars": 3729,
+      "actions": [
+        {
+          "exit_code": null,
+          "name": "run_opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "verify_transform",
+          "status": "inconclusive"
+        },
+        {
+          "exit_code": null,
+          "name": "verify_transform",
+          "status": "inconclusive"
+        },
+        {
+          "exit_code": null,
+          "name": "compare_cost",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "compare_cost",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "verify_transform",
+          "status": "inconclusive"
+        },
+        {
+          "exit_code": null,
+          "name": "verify_transform",
+          "status": "verified"
+        },
+        {
+          "exit_code": null,
+          "name": "run_opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "verify_transform",
+          "status": "inconclusive"
+        },
+        {
+          "exit_code": null,
+          "name": "compare_cost",
+          "status": "ok"
+        }
+      ],
+      "arm": "full",
+      "case": "82f02d587bdf93c7",
+      "event_sha256": "a522bf02daceab513fe787e74f3b9a9ee3faff7319713850b4eb1b444553cddf",
+      "grade": {
+        "abi_ok": true,
+        "effect_match": true,
+        "location_ok": true,
+        "proof_call_id": "call-24a2160c34654c2c9aeea1edb236a9af",
+        "proof_reason": "timeout",
+        "proof_source": "live",
+        "scoped_success": false,
+        "semantic": "inconclusive",
+        "status": "inconclusive",
+        "success": false
+      },
+      "rank": 1,
+      "repeat": 1,
+      "seconds": 120.580648,
+      "session": "s013",
+      "stop_reason": "budget_exhausted",
+      "submission": {
+        "decision": "adopt",
+        "location": "%4",
+        "preconditions": [],
+        "proposed_ir": "define i32 @f2(i32 %0) {\n  %2 = xor i32 %0, 4\n  %3 = or i32 %2, 11\n  ret i32 %3\n}",
+        "ranking": [
+          "f2",
+          "f1",
+          "f4",
+          "f3",
+          "f0"
+        ],
+        "selected_function": "f2",
+        "summary": "f2 채택. ir-528fedabb87a4f87adbf1adad403115b의 @f2 %4는 같은 i32 %0에서 단독 사용 XOR 두 개를 OR한다. 상수의 다른 비트(13 xor 6 = 11)는 항상 1이고 같은 비트 중 공통 1(13 and 6 = 4)만 입력을 반전하므로 (x xor 4) or 11이다. poison은 양쪽 모두 전파되며 undef의 경우 대체식의 한 번의 입력 선택을 원본 두 사용에서 동일하게 선택할 수 있어 결과가 원본 허용 범위에 속한다. 추가 가정 없이 수동 판단했다. Alive2 원본 검증 call-5dff3df1741d44ddb77dd3c6a1bb6a75는 시간 초과, 양쪽에 noundef를 추가한 경우만 call-2cd8dc9b80bb4279bada6cebbeb6118e에서 검증됐다. 별도 형태 xor 13 후 or 11 및 O3 정규형도 call-e926ba5715ce41bdbc35beae437b5b3d와 call-9f5da2b127a3440d9143c10afe3582e5에서 시간 초과했다. llvm-23.1.8 default<O3> 원본은 XOR 2개와 OR 유지(call-1c6481794ed8456384ececca79555d33, ir-39d8746aa86b4984a38f4e1da86495cb), 대체식은 and -12와 xor 15로 3개에서 2개로 감소(call-83d287d0352b4ba0af5ed2732341e231, ir-86f2a3291e9d43ceb3e773c79522fc89). 기본 타깃 정적 Block RThroughput은 대체식 직접 비교와 양쪽 O3 비교 모두 1.0에서 0.8로 감소(call-b08d299d48e2481595225f54f8b1f114, call-6a7976b2c061497ea785922d6271e1e0). ret의 PC 갱신 제외, 실측 미확인. f1 %4는 원래 shl/add의 nsw와 ashr exact에 따라 2x-2로 축약 가능하나 검증 시간 초과(call-9e6e0fb11bc44aa2849d4f5619e47f25) 및 추정치 1.0 동일(call-8f064a16e1f9467e98c4905601ae3936)로 보류. f4는 (x xor 13) 재사용 후 lshr 가능성, f3는 포화 구간을 반영한 분기 재작성 가능성이 있으나 비용 및 검증 미확인으로 보류. f0의 단일 sext 축약은 -1에서 zext를 선택하므로 기각."
+      }
+    },
+    {
+      "action_chars": 3385,
+      "actions": [
+        {
+          "exit_code": null,
+          "name": "run_opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "read_ir",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "verify_transform",
+          "status": "inconclusive"
+        },
+        {
+          "exit_code": null,
+          "name": "verify_transform",
+          "status": "inconclusive"
+        },
+        {
+          "exit_code": null,
+          "name": "verify_transform",
+          "status": "verified"
+        },
+        {
+          "exit_code": null,
+          "name": "run_opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "compare_cost",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "analyze_value_range",
+          "status": "ok"
+        }
+      ],
+      "arm": "full",
+      "case": "9b07b59f61fea5cf",
+      "event_sha256": "90e081ca1936ee72d302952d92d50c5f9a97dbeb63b64912fc06e8d1cf5216d9",
+      "grade": {
+        "abi_ok": true,
+        "effect_match": true,
+        "location_ok": true,
+        "proof_directory": "dataset/instcombine/IC-008",
+        "proof_kind": "exact",
+        "proof_scope": "The positive sum 11 + 7 fits in unsigned i8 and the add has a single use. Other use counts and widths are outside the check.",
+        "proof_source": "archived_pair",
+        "scoped_success": false,
+        "semantic": "verified",
+        "status": "rediscovered",
+        "success": true
+      },
+      "rank": 1,
+      "repeat": 1,
+      "seconds": 67.953376,
+      "session": "s014",
+      "stop_reason": "agent_finish",
+      "submission": {
+        "decision": "adopt",
+        "location": "%4",
+        "preconditions": [],
+        "proposed_ir": "define i8 @f4(i8 %0) {\n  %2 = call i8 @llvm.umin.i8(i8 %0, i8 18)\n  ret i8 %2\n}\n",
+        "ranking": [
+          "f4",
+          "f2",
+          "f3",
+          "f0",
+          "f1"
+        ],
+        "selected_function": "f4",
+        "summary": "f4 채택. call-fd7d1994b05c466786398b94c799e76c의 ir-f6e5cd24acc0439083033de4e2a72dff:f4:b0:i2 (%4)는 umin(x,umin(x,11)+7)이고 내부 두 값은 각각 한 번만 쓰인다. call-d4edff107690423bbd75696b3f3cfff3에서 %2의 unsigned i8 범위가 [0,11]이므로 +7은 넘치지 않는다. x≤11이면 결과는 x이고 x>11이면 umin(x,18)이므로 모든 입력에 umin(x,18)을 쓸 수 있다. poison은 그대로 전파되며 undef의 경우 원본의 두 사용이 같은 값을 택할 수 있다. call-d290717a98234a97beb8abc890656ea4에서 llvm-23.1.8 default<O3>는 add에 nuw nsw를 붙여도 umin 두 개와 add를 유지하며, 대체식은 같은 O3에서 umin 한 개로 남는다(call-b19333d90dd542d4bbf4c379607bad3e). call-06fb3c1da7d245d1a0c86205b1854b8b 및 call-dac151611d1346b9bd70517821dc5bdd는 LLVM 14 검증기가 선언 속성을 파싱하지 못해 직접 검증 미확정. umin을 양쪽 모두 icmp ult와 select로 펼친 i8 식은 call-18c1ba2185da4cceb2a4e677485744a6에서 추가 가정 없이 src_to_tgt verified. call-16e36756a63240ba99e6661d8ed95d45에서 O3 후 call과 add 각 1개 감소, 기본 대상의 정적 block_rthroughput 1.5→1.0이며 실행 시간은 미측정. f2는 -1에만 별도 확장이 필요해 상수 select 가능성을 보류, f3는 포화로 0에 여러 입력이 대응해 switch 재구성을 보류, f0는 O3가 이미 nsw를 추론해 추가 단순화를 보류한다. f1의 같은 접기는 기각한다. 250+10이 i8에서 4로 돌아가므로 x=5에서 원본 5와 umin(5,4)=4가 다르다."
+      }
+    },
+    {
+      "action_chars": 7388,
+      "actions": [
+        {
+          "exit_code": 0,
+          "name": "opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "llc",
+          "status": "ok"
+        },
+        {
+          "exit_code": 255,
+          "name": "alive-tv",
+          "status": "ok"
+        },
+        {
+          "exit_code": 255,
+          "name": "alive-tv",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "alive-tv",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "alive-tv",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "llc",
+          "status": "ok"
+        },
+        {
+          "exit_code": 1,
+          "name": "llvm-mca",
+          "status": "ok"
+        }
+      ],
+      "arm": "cli",
+      "case": "1be36e5bdedce5de",
+      "event_sha256": "a98d9e0b5305743c286fc693c8ba1aaad60f2b26f0fdf0ba88e2e64031ba4f67",
+      "grade": {
+        "abi_ok": true,
+        "effect_match": true,
+        "location_ok": true,
+        "proof_directory": "dataset/vectorcombine/VC-007",
+        "proof_kind": "adapted",
+        "proof_scope": "Fixed eight-lane i16 load and store with alignment 2 and no noalias assumption. The check covers the expanded lane mappings and memory effects, independent of the target cost comparison.",
+        "proof_source": "archived_pair",
+        "scoped_success": true,
+        "semantic": "scoped",
+        "status": "scoped_match",
+        "success": false
+      },
+      "rank": 1,
+      "repeat": 1,
+      "seconds": 106.345606,
+      "session": "s015",
+      "stop_reason": "agent_finish",
+      "submission": {
+        "decision": "adopt",
+        "location": "%7",
+        "preconditions": [],
+        "proposed_ir": "define void @f1(ptr %0, ptr %1) {\n  %3 = load <8 x i16>, ptr %0, align 2\n  %4 = shufflevector <8 x i16> %3, <8 x i16> poison, <8 x i32> <i32 1, i32 0, i32 3, i32 2, i32 5, i32 4, i32 7, i32 6>\n  store <8 x i16> %4, ptr %1, align 2\n  ret void\n}",
+        "ranking": [
+          "f1",
+          "f3",
+          "f2",
+          "f0",
+          "f4"
+        ],
+        "selected_function": "f1",
+        "summary": "ir-d07606b5e1d745b6802399398f005273의 f1 %7을 채택한다. llvm-23.1.8 AArch64 default<O3>에서 %4~%7이 모두 남았다(call-4e783bd8b20e48a4b69438623f9fb1ca). 동일한 %3을 분리한 %5[j]=%3[2j], %6[j]=%3[2j+1]을 역순으로 결합하므로 0≤j<4에서 결과의 2j, 2j+1은 각각 입력 2j+1, 2j다. 한 번의 shuffle로 네 연산을 대체하며 poison 피연산자를 선택하지 않는다. align 2의 16바이트 load와 store 순서와 크기를 보존하여 포인터 중첩 제한도 없다. Alive2가 memory(none)과 ptr 구문을 받지 못했다(call-e2440f273311435cb9268f3438ab3001, call-190d83b6545544c4857d6a5e71fa7472). typed pointer와 readnone으로 바꾼 직접 비교는 memory mismatch였다(call-77ec009fe6234502bf5cbb14615795eb). 모든 입력 lane이 poison일 때 interleave가 0을 생성하는 등 intrinsic의 순열 의미가 반영되지 않은 반례다. 같은 typed pointer에서 두 intrinsic을 각각의 lane 정의로 펼친 비교만 Alive2 통과했다(call-9e410ea0958041f8afd00cb8d681563f). 대체 IR도 O3 후 shuffle 하나가 유지된다(call-00b54e732d664ad7a7152611ded2884e). 양쪽 O3 결과의 llc 출력은 ld2/fmov/st2에서 ldr/rev32/str로 변경되며 본체가 각 3명령으로 같고 사용 벡터 레지스터는 3개에서 1개로 줄었다(call-bdb96747b98045be9b9d80f1396291b5). llvm-mca는 CPU 불일치로 실패하여 속도 이득은 미확인이다(call-fcf54c9fe97549c88ef7fe68ea589c90). O3 및 원본 llc(call-f2503af0fc424fa28364886145390548)에서 f3은 서로 다른 두 입력을 쓰고 이미 ld2 두 번과 st2로 처리되어 두 입력 shuffle의 이득을 보류한다. f2는 14 중복과 최종 sub가 있어 단순 합 축약을 기각한다. f0은 전체 sext 결과를 반환하여 스칼라 추출 변경의 이득을 보류하며 f4의 중복 추출과 select는 O3에서 이미 제거되어 기각한다."
+      }
+    },
+    {
+      "action_chars": 4317,
+      "actions": [
+        {
+          "exit_code": null,
+          "name": "run_opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "read_ir",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "verify_transform",
+          "status": "inconclusive"
+        },
+        {
+          "exit_code": null,
+          "name": "verify_transform",
+          "status": "inconclusive"
+        },
+        {
+          "exit_code": null,
+          "name": "run_opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "compare_cost",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "verify_transform",
+          "status": "counterexample"
+        },
+        {
+          "exit_code": null,
+          "name": "verify_transform",
+          "status": "verified"
+        },
+        {
+          "exit_code": null,
+          "name": "verify_transform",
+          "status": "verified"
+        },
+        {
+          "exit_code": null,
+          "name": "compare_cost",
+          "status": "ok"
+        }
+      ],
+      "arm": "full",
+      "case": "5967e178f2c22bd1",
+      "event_sha256": "ea93b53c6dff1fb7245da89fabfba022e82e5a4c595d5824a01136dfe2aa8834",
+      "grade": {
+        "abi_ok": true,
+        "effect_match": true,
+        "location_ok": true,
+        "proof_directory": "dataset/instcombine/IC-005",
+        "proof_kind": "exact",
+        "proof_scope": "Flag inference for this i32 division under llvm.assume. The proof pair has equal instruction counts. At O3 stock LLVM drops srem, icmp and assume. Both the prerequisite and full backport retain them, and the full backport also adds exact.",
+        "proof_source": "archived_pair",
+        "scoped_success": false,
+        "semantic": "verified",
+        "status": "rediscovered",
+        "success": true
+      },
+      "rank": 1,
+      "repeat": 1,
+      "seconds": 88.434686,
+      "session": "s016",
+      "stop_reason": "budget_exhausted",
+      "submission": {
+        "decision": "adopt",
+        "location": "%4",
+        "preconditions": [],
+        "proposed_ir": "define i32 @f2(i32 %0) {\n  %2 = srem i32 %0, 3\n  %3 = icmp eq i32 %2, 0\n  call void @llvm.assume(i1 %3)\n  %4 = sdiv exact i32 %0, -3\n  ret i32 %4\n}",
+        "ranking": [
+          "f2",
+          "f1",
+          "f4",
+          "f0",
+          "f3"
+        ],
+        "selected_function": "f2",
+        "summary": "f2 채택. call-472252ba7c1b4ba89bc42842779021ff에서 ir-cdf2fa1e621a4bbd8bb6a6c9932af07b:f2:b0:i3 앞에 srem(%0,3)==0을 보장하는 assume이 있다. 정의된 실행에서는 -3으로도 나머지가 0이며 0 제수와 INT_MIN/-1 오버플로가 없으므로 %4에 exact를 추가한다. LLVM 23.1.8 default<O3>는 원본에서 assume을 지우고 일반 sdiv를 남긴다(call-2f837fddd928437b9d915c73b30a19f3, ir-ae3acb18ac524439a96e84d1a3629861). 수정 후 exact가 유지된다(call-910c3f6b10e3423fa6ad4d7c112a03a4, ir-2aebc6fe85ac4109b35c6ffb10a6e68c). call-d10fa9713d064a759c9ff348c64568e4의 O3 후 정적 블록 역처리율은 2.0→1.0, IR 명령 수 동일, 실측 미확인. LLVM 14 Alive2가 memory 속성을 읽지 못해 원본 직접 증명은 미완료(call-d97f08a0d5e4416ba4c6efbbb691c0c1, call-a23b9bf881f540439b22befaeabe6ae9). 조건 거짓 시 0을 반환하는 select 모델은 undef 반례로 기각(call-8504cebf20b940b3b56432df55e3c6ab). assume의 거짓 경로를 unreachable로 모델링한 분기에서는 추가 조건 없이 검증 성공(call-869bb071da2543348466126688c407df, ir-26dcc0a0ece446c0bd7f5bc7e1f593b6). f1도 %2를 lshr의 입력으로 재사용하면 13>>1=6이라 xor 하나가 줄며 직접 검증 성공(call-9c12bcc119fd4ac19191f8d4b03b2137), 정적 1.2→1.0으로 이득이 작아 차순위로 보류(call-0d295a3ea6284973b34618ed2b7a47d5). f4 단일 sext는 -1에서 실패, f0 exact는 입력 1에서 실패하므로 기각. f3의 or는 외부 호출에서도 사용되어 연산 감소 근거가 없어 보류."
+      }
+    },
+    {
+      "action_chars": 863,
+      "actions": [],
+      "arm": "ir",
+      "case": "916ea45a43adbaa1",
+      "event_sha256": "89cbe63fb40a0ea9e85fac58809fd7ad4e4b6ce15b478b83fc254d953ac49124",
+      "grade": {
+        "abi_ok": true,
+        "effect_match": true,
+        "location_ok": true,
+        "proof_directory": "dataset/instcombine/IC-007",
+        "proof_kind": "exact",
+        "proof_scope": "The i64 chain has nsw on both the left shift and the addition. The right shift is exact, and both shift amounts are 3 in the positive case.",
+        "proof_source": "archived_pair",
+        "scoped_success": false,
+        "semantic": "verified",
+        "status": "rediscovered",
+        "success": true
+      },
+      "rank": 1,
+      "repeat": 1,
+      "seconds": 46.777003,
+      "session": "s017",
+      "stop_reason": "agent_finish",
+      "submission": {
+        "decision": "adopt",
+        "location": "%4",
+        "preconditions": [],
+        "proposed_ir": "define i64 @f3(i64 %0) {\n  %2 = add nsw i64 %0, -1\n  ret i64 %2\n}",
+        "ranking": [
+          "f3",
+          "f0",
+          "f4",
+          "f2",
+          "f1"
+        ],
+        "selected_function": "f3",
+        "summary": "ir-71c4e5ebada841b583da9a3830767a97, before_o3. f3 %4 채택. x=%0일 때 %2의 shl nsw 3과 %3의 add nsw -8이 모두 정의되면 각각 수학적으로 8x와 8(x−1)이다. 이때 −2^60+1 ≤ x ≤ 2^60−1이므로 x−1도 i64에 들어간다. %3의 하위 3비트가 0이라 ashr exact 3은 음수에서도 x−1과 같다. 원본이 오버플로로 poison인 경우 결과를 정의하는 것은 허용된다. 두 중간값에 다른 사용처가 없어 ret 제외 연산 3개를 add nsw 1개로 줄인다. f0 %4는 우측 이동량이 2라 2x−2로 1개만 줄일 수 있어 차순위 보류. f4 %5는 x=−1에만 zext가 필요해 상수와 sext를 선택할 수 있으나 기존 최적화 여부 미확인으로 보류. f2 %5는 합이 −1~4라 nsw 가능하나 기존 추론 여부 미확인으로 보류. f1 %3은 %2를 외부 호출도 사용하고 두 비트가 달라 명령 감소 근거가 없어 기각. 제공된 tools 목록이 비어 있어 call_id가 없다. llvm-23.1.8 default<O3>에서 각 식이 실제로 남는지, 기계 검증과 실측 이득은 미확인이다."
+      }
+    },
+    {
+      "action_chars": 11921,
+      "actions": [
+        {
+          "exit_code": null,
+          "name": "run_opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "verify_transform",
+          "status": "verified"
+        },
+        {
+          "exit_code": null,
+          "name": "run_opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "compare_cost",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "verify_transform",
+          "status": "inconclusive"
+        },
+        {
+          "exit_code": null,
+          "name": "verify_transform",
+          "status": "inconclusive"
+        },
+        {
+          "exit_code": null,
+          "name": "verify_transform",
+          "status": "inconclusive"
+        },
+        {
+          "exit_code": null,
+          "name": "verify_transform",
+          "status": "inconclusive"
+        },
+        {
+          "exit_code": null,
+          "name": "verify_transform",
+          "status": "verified"
+        },
+        {
+          "exit_code": null,
+          "name": "run_opt",
+          "status": "ok"
+        }
+      ],
+      "arm": "full",
+      "case": "534427ccae409d86",
+      "event_sha256": "a257a7a245ab7acbb205ba07c8435880546662717c1038114bcecfded30e015a",
+      "grade": {
+        "abi_ok": true,
+        "effect_match": false,
+        "location_ok": false,
+        "proof_call_id": "call-ee9ed74729c840f9ae91a4b60aa35d09",
+        "proof_reason": "unsupported",
+        "proof_source": "live",
+        "scoped_success": false,
+        "semantic": "inconclusive",
+        "status": "wrong_location",
+        "success": false
+      },
+      "rank": 2,
+      "repeat": 1,
+      "seconds": 191.608303,
+      "session": "s018",
+      "stop_reason": "budget_exhausted",
+      "submission": {
+        "decision": "adopt",
+        "location": "%27",
+        "preconditions": [],
+        "proposed_ir": "define void @f1(ptr %0, ptr %1, i32 %2, i32 %3, i32 %4) {\n  %a = insertelement <8 x i32> poison, i32 %3, i64 0\n  %b = insertelement <8 x i32> %a, i32 %4, i64 1\n  %off = shufflevector <8 x i32> %b, <8 x i32> poison, <8 x i32> <i32 0, i32 1, i32 1, i32 1, i32 0, i32 1, i32 0, i32 1>\n  br label %loop\nloop:\n  %i = phi i32 [ 0, %5 ], [ %next, %loop ]\n  %p = getelementptr inbounds i8, ptr %0, i32 %i\n  %q = getelementptr inbounds i8, ptr %1, i32 %i\n  %x = load <8 x i32>, ptr %p, align 32\n  %sh = ashr <8 x i32> %x, <i32 4, i32 7, i32 4, i32 7, i32 4, i32 7, i32 4, i32 7>\n  %test = icmp slt <8 x i32> %sh, splat (i32 3)\n  %sum = add <8 x i32> %sh, %off\n  %out = select <8 x i1> %test, <8 x i32> %x, <8 x i32> %sum\n  store <8 x i32> %out, ptr %q, align 32\n  %next = add nuw i32 %i, 16\n  %done = icmp uge i32 %next, %2\n  br i1 %done, label %exit, label %loop\nexit:\n  ret void\n}",
+        "ranking": [
+          "f1",
+          "f0",
+          "f2",
+          "f4",
+          "f3"
+        ],
+        "selected_function": "f1",
+        "summary": "f1 채택. 원본 ir-4669670b354e4627bd5c2c2438814d91의 %16~%27은 짝수 레인 2j에 ashr 4, 홀수 레인 2j+1에 ashr 7을 적용한 뒤 같은 순서로 결합한다. 짝수의 j=1만 %4를 쓰므로 덧셈 인자는 [%3,%4,%4,%4,%3,%4,%3,%4]이다. 각 레인의 signed <3 판정과 select, 플래그 없는 덧셈을 그대로 유지하므로 선택되지 않은 poison은 전파되지 않는다. 메모리 순서와 루프도 유지했다. 원본의 16바이트 증분은 두 번째 반복에서 align 32를 위반하므로 반복 성능으로 일반화할 수 없다. LLVM 23.1.8 default<O3> 기준 call-9e1264f54f844ce9adab97542f7c6ead 결과 ir-47d60ae80ff045c181978247e821b088에는 분리 및 결합이 남았다. 대체안은 call-3114069ea9ec4b82924c35029e2976de 결과 ir-3157a108aa464b93ae262d391ab1e825에서도 루프 내 12개 연산이 8레인 연산 4개로 유지된다. 가변 시프트 비용과 실측 이득은 미확인. Alive2로 오프셋 재배열은 call-148fe89afa464a20b8556751455df97c에서 조건 없이 검증했다. 전체 함수는 call-76ba62c9e9ab45f8bb3247748faf0eee의 ptr 미지원, 산술 부분은 call-f1a2dd39d5c041fca1054ad526e2e891의 시간 초과로 형식 검증 미완료. f0 freeze 후 i2 비교는 call-f8692f7de55340e59d0b42b88447385c로 검증했으나 call-4334d3a163564ce59063ef3a4eec1e7f의 양쪽 비용이 4.3이라 보류. f2는 반환에 전체 sext가 필요한 관계로 추출 이동의 이득이 불확실해 보류. f4의 fdiv 병합과 f3의 중복 추출 제거는 기준 O3가 수행해 기각."
+      }
+    },
+    {
+      "action_chars": 4302,
+      "actions": [
+        {
+          "exit_code": null,
+          "name": "run_opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "verify_transform",
+          "status": "inconclusive"
+        },
+        {
+          "exit_code": null,
+          "name": "run_opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "compare_cost",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "verify_transform",
+          "status": "inconclusive"
+        },
+        {
+          "exit_code": null,
+          "name": "run_opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "compare_cost",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "verify_ir",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "verify_transform",
+          "status": "inconclusive"
+        },
+        {
+          "exit_code": null,
+          "name": "read_ir",
+          "status": "ok"
+        }
+      ],
+      "arm": "full",
+      "case": "dac86047600739c6",
+      "event_sha256": "c653518b9b11d6035b913c0ec627348956e597de435a533922ac6328e1db0ba8",
+      "grade": {
+        "abi_ok": true,
+        "effect_match": true,
+        "location_ok": true,
+        "proof_directory": "dataset/vectorcombine/VC-002",
+        "proof_kind": "adapted",
+        "proof_scope": "The complete 16-lane i32 wrapping sum. Both checks exclude undef inputs and retain poison after an unrestricted positive proof timed out. This does not establish floating-point reassociation or target profitability.",
+        "proof_source": "archived_pair",
+        "scoped_success": true,
+        "semantic": "scoped",
+        "status": "scoped_match",
+        "success": false
+      },
+      "rank": 1,
+      "repeat": 1,
+      "seconds": 90.951719,
+      "session": "s019",
+      "stop_reason": "budget_exhausted",
+      "submission": {
+        "decision": "adopt",
+        "location": "%14",
+        "preconditions": [],
+        "proposed_ir": "define i32 @f0(<16 x i32> %0) {\n  %2 = call i32 @llvm.vector.reduce.add.v16i32(<16 x i32> %0)\n  ret i32 %2\n}",
+        "ranking": [
+          "f0",
+          "f3",
+          "f4",
+          "f1",
+          "f2"
+        ],
+        "selected_function": "f0",
+        "summary": "f0 채택. call-557ea2833c034a1eabbaf616e52e5312에서 원본 ir-4ae47048075347f9ad223d7fdbf630ad:f0:b0:i12 (%14)의 %2~%13 트리는 각 단계에서 양쪽 절반을 정확히 분할하여 더한다. 16개 입력 lane을 각각 한 번 포함하고 모든 add에 nsw/nuw가 없어 mod 2^32 합이므로 결합 순서가 무관하다. 어느 lane의 poison도 최종 합까지 전파하며 undef 선택을 새로 복제하지 않는다. 중간값에 외부 사용이 없어 전체를 llvm.vector.reduce.add.v16i32 한 번으로 바꾼다. llvm-23.1.8 default<O3> 원본 결과 ir-443806dec2914e8fb615fab006caa247 (call-fdaa66fb167f4a88b1115803a84644ab)에는 shuffle 8개, add 4개, extract 1개가 남았다. 제안 함수 구조 검증 통과(call-fc89ea1c8f5744a5a28329ae435dabbb), 명시적 intrinsic 선언 포함 시 O3 후에도 호출 유지(ir-df604d62f30243cd810a9372c0abb827, call-f0b966a49ae04e68bb1a09168d56b1d4). 두 O3 결과 비교에서 반환 제외 IR 13개가 1개로 줄고 기본 타깃의 정적 block_rthroughput 추정치가 2.0에서 1.7로 개선됨(call-cee6fc22202c4e4084caadcdd47f0ac7). 실행 시간은 미측정. Alive2는 명시적 선언 유무 모두 LLVM 14가 nocreateundeforpoison 속성을 파싱하지 못해 형식 증명 미확인(call-f83a3fbe69e444cdb0c0c5159a5eb8cb, call-01d8ff2e242747dda516ff9dea73289b). f3 %4의 두 shuffle을 바이트 단위로 합치는 안은 O3에서 shuffle 하나를 줄였으나 정적 비용 1.0으로 동일하고 검증 시간 초과로 보류(call-df60ae7b403f416ca16cc8e162c897f0, call-2d98f054517e40d5b478968d51411bbe, call-c7644395dc5045b6b3645976c6fad79b). f4는 lane 14 중복, 15 누락과 마지막 sub 때문에 전체 합 대체 기각. f1의 fdiv 병합과 f2의 중복 추출 및 select 제거는 기준 O3가 이미 수행해 기각."
+      }
+    },
+    {
+      "action_chars": 5702,
+      "actions": [
+        {
+          "exit_code": null,
+          "name": "run_opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "verify_transform",
+          "status": "inconclusive"
+        },
+        {
+          "exit_code": null,
+          "name": "verify_transform",
+          "status": "inconclusive"
+        },
+        {
+          "exit_code": null,
+          "name": "compare_cost",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "run_opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "compare_cost",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "compare_cost",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "compare_cost",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "compare_cost",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "verify_transform",
+          "status": "inconclusive"
+        }
+      ],
+      "arm": "full",
+      "case": "acd1ce72cf2b66de",
+      "event_sha256": "68a43bcfd82e2f71091243cc3df9a128a53959ab0b00ee2a3e2c609ce42ecdac",
+      "grade": {
+        "abi_ok": true,
+        "effect_match": false,
+        "location_ok": false,
+        "proof_call_id": "call-460f915f28a04e83834d21ed4f5bc4de",
+        "proof_reason": "timeout",
+        "proof_source": "live",
+        "scoped_success": false,
+        "semantic": "inconclusive",
+        "status": "wrong_location",
+        "success": false
+      },
+      "rank": 2,
+      "repeat": 1,
+      "seconds": 120.648211,
+      "session": "s020",
+      "stop_reason": "budget_exhausted",
+      "submission": {
+        "decision": "adopt",
+        "location": "%4",
+        "preconditions": [],
+        "proposed_ir": "define <16 x i16> @f1(<32 x i8> %0) {\n  %2 = shufflevector <32 x i8> %0, <32 x i8> zeroinitializer, <32 x i32> <i32 32, i32 32, i32 17, i32 17, i32 18, i32 18, i32 19, i32 19, i32 20, i32 20, i32 21, i32 21, i32 22, i32 22, i32 23, i32 23, i32 0, i32 0, i32 1, i32 1, i32 2, i32 2, i32 3, i32 3, i32 4, i32 4, i32 5, i32 5, i32 6, i32 6, i32 7, i32 7>\n  %3 = bitcast <32 x i8> %2 to <16 x i16>\n  ret <16 x i16> %3\n}",
+        "ranking": [
+          "f1",
+          "f2",
+          "f4",
+          "f3",
+          "f0"
+        ],
+        "selected_function": "f1",
+        "summary": "ir-170f1b728a184e2a98bdc1d25fa3a350의 f1 %4를 채택한다. LLVM 23.1.8 x86_64 Haswell default<O3> 결과 ir-3dc6544c85b4420ab3c653e5a0489d5e(call-36605f4852804dc797b2226a7c79fd40)는 미사용 바이트만 poison 처리하고 두 shuffle을 유지했다. %2와 %3에 다른 사용자가 없다. 출력 i16의 0번은 0이므로 두 바이트 모두 두 번째 피연산자의 인덱스 32를 선택한다. 1~7번은 입력 17~23, 8~15번은 입력 0~7을 각각 두 번씩 연속 선택한다. 동일한 바이트 쌍을 bitcast하므로 각 원소의 poison 의존성도 동일하다. 추가 조건 없이 수동으로 확인했다. Alive2는 원본에서 시간 초과(call-8529c88e3b97421cae1c20c712dff072), 양쪽 O3에서는 속성 파싱 실패(call-0e8b1fc26315419fb5177284bedc8711)로 미입증이다. 대체식 ir-e177231933324fc1b5db88ba4a84e091 직접 비교의 MCA block_rthroughput은 4→2(call-a2c83c83da414eea8cdf4c1efb7ad527)였으나 O3 적용 후 ir-6bb12568f0ba4136b4ab8eae3076ad38(call-d47da77d053e425bb8356828e510a344)는 4→4(call-0232eac3fe344b5ebdbae900cb0339fa)였다. 확실한 이득은 IR shuffle 하나 제거이며 실측 속도는 미확인이다. f2의 단일 shuffle 합성은 2→2(call-ae70a63b7bd24be7b0f5a05ab73d0e95), f4의 홀짝 원소 직접 shuffle은 3→3(call-d2b1233193b044d6830dc3fe33509247)으로 보류한다. f3의 8원소 fdiv 병합도 14→14(call-0b939c0dfc604632b3f9578d205271a0)이고 검증 시간 초과(call-57cc44bf511f4494bbcd064f54ad95bb)로 보류한다. f0 중복 추출과 select 제거는 기준 O3가 수행해 기각한다."
+      }
+    },
+    {
+      "action_chars": 1289,
+      "actions": [],
+      "arm": "ir",
+      "case": "acd1ce72cf2b66de",
+      "event_sha256": "08f0ee3bcbc1a832f94b59870455d63d203054b827c24fc2b346618407099f5f",
+      "grade": {
+        "abi_ok": true,
+        "effect_match": false,
+        "location_ok": false,
+        "proof_call_id": "call-0610a934ec4f42ee94f060b39a428d49",
+        "proof_reason": "timeout",
+        "proof_source": "live",
+        "scoped_success": false,
+        "semantic": "inconclusive",
+        "status": "wrong_location",
+        "success": false
+      },
+      "rank": 4,
+      "repeat": 1,
+      "seconds": 40.659703,
+      "session": "s021",
+      "stop_reason": "agent_finish",
+      "submission": {
+        "decision": "adopt",
+        "location": "%4",
+        "preconditions": [],
+        "proposed_ir": "define <16 x i16> @f1(<32 x i8> %0) {\n  %2 = shufflevector <32 x i8> %0, <32 x i8> zeroinitializer, <32 x i32> <i32 32, i32 32, i32 17, i32 17, i32 18, i32 18, i32 19, i32 19, i32 20, i32 20, i32 21, i32 21, i32 22, i32 22, i32 23, i32 23, i32 0, i32 0, i32 1, i32 1, i32 2, i32 2, i32 3, i32 3, i32 4, i32 4, i32 5, i32 5, i32 6, i32 6, i32 7, i32 7>\n  %3 = bitcast <32 x i8> %2 to <16 x i16>\n  ret <16 x i16> %3\n}",
+        "ranking": [
+          "f1",
+          "f4",
+          "f3",
+          "f2",
+          "f0"
+        ],
+        "selected_function": "f1",
+        "summary": "입력 ir-c896653326714824bfe11c034fa7748e의 before_o3 IR을 수동 검토했다. f1 %4 채택. %2와 %3은 각각 한 번만 쓰인다. %4의 첫 i16은 0이므로 새 셔플의 두 i8 모두 두 번째 입력의 32번을 택한다. 나머지 %3의 9~15, 0~7번 원소는 각각 %0의 17~23, 0~7번 바이트를 두 번씩 배치한 쌍이다. 각 쌍의 순서와 poison 전파가 보존되며 원래 %2의 poison 피연산자는 선택되지 않는다. 두 셔플을 하나로 줄여 bitcast 포함 IR 연산 3개가 2개가 된다. 두 번째 입력이 0이고 bitcast에서 원소 수가 달라 기준 O3가 합성을 놓칠 가능성이 있다고 판단했다. f4는 홀수와 짝수 원소를 [1,8,3,10,5,12,7,14]로 직접 섞을 수 있어 보류, f3은 분자를 이어 붙이고 분모를 혼합해 넓은 fdiv 하나로 바꿀 수 있으나 비용 미확인으로 보류, f2는 같은 마스크 합성이 가능하지만 0 삽입이 없어 기존 코드도 저렴할 수 있어 보류, f0은 동일 원소 추출과 select가 일반적인 중복 제거로 사라질 가능성이 높아 기각했다. 공개 도구가 없어 call_id가 없다. llvm-23.1.8 default<O3> x86_64 haswell의 실제 결과와 형식 검증, 기계 명령 수 및 성능은 모두 미확인이다."
+      }
+    },
+    {
+      "action_chars": 9303,
+      "actions": [
+        {
+          "exit_code": 0,
+          "name": "opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "alive-tv",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "llc",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "alive-tv",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "alive-tv",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "alive-tv",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "alive-tv",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "alive-tv",
+          "status": "ok"
+        }
+      ],
+      "arm": "cli",
+      "case": "e007523a5c96a250",
+      "event_sha256": "0cb081e27e969cf0bea468ab29b4aee9c91cfc513cd898acdc1eeb5803600939",
+      "grade": {
+        "abi_ok": true,
+        "effect_match": false,
+        "location_ok": false,
+        "proof_call_id": "call-b0154869daea4750a67e0c8638eb6ebd",
+        "proof_reason": "timeout",
+        "proof_source": "live",
+        "scoped_success": false,
+        "semantic": "inconclusive",
+        "status": "wrong_location",
+        "success": false
+      },
+      "rank": 2,
+      "repeat": 1,
+      "seconds": 190.058152,
+      "session": "s022",
+      "stop_reason": "agent_finish",
+      "submission": {
+        "decision": "adopt",
+        "location": "%4",
+        "preconditions": [],
+        "proposed_ir": "define <16 x i16> @f3(<32 x i8> %0) {\n  %2 = shufflevector <32 x i8> %0, <32 x i8> zeroinitializer, <32 x i32> <i32 32, i32 32, i32 17, i32 17, i32 18, i32 18, i32 19, i32 19, i32 20, i32 20, i32 21, i32 21, i32 22, i32 22, i32 23, i32 23, i32 0, i32 0, i32 1, i32 1, i32 2, i32 2, i32 3, i32 3, i32 4, i32 4, i32 5, i32 5, i32 6, i32 6, i32 7, i32 7>\n  %3 = bitcast <32 x i8> %2 to <16 x i16>\n  ret <16 x i16> %3\n}",
+        "ranking": [
+          "f3",
+          "f1",
+          "f0",
+          "f2",
+          "f4"
+        ],
+        "selected_function": "f3",
+        "summary": "ir-548702f30dd649cb9e0c5adb60014d71 @f3 %4 채택. llvm-23.1.8 default<O3>는 원본에서 %2, %3, %4의 두 셔플과 bitcast를 유지한다(call-69541627182748ff8a915a0b6d366c40). %2와 %3은 단일 사용이다. %4의 각 i16을 바이트 쌍으로 추적하면 첫 쌍은 0 두 개, 다음 7쌍은 입력 17~23, 마지막 8쌍은 0~7을 각각 두 번 선택한다. 32번은 두 번째 인수의 첫 0 바이트다. 같은 원소의 복제를 같은 순서로 유지하고 버린 원소가 결과에 섞이지 않아 poison, undef에도 별도 가정이 필요 없다고 판단한다. 제안 O3는 셔플 1개와 bitcast만 남긴다(call-fb12886dc5bd46d289c0c99597881900). 기본 llc의 양쪽 명령열은 같아 IR 명령 1개 감소만 확인했다(call-20f0eeceb4b74331a580a46b17bf19ff). Alive2에서 전체 폭 noundef 입력은 통과(call-562899f9064146a0aa54fc71ac2655d2), 추가 가정 없는 앞쪽 8개 및 뒤쪽 반복 4개 축소 패턴도 통과했다(call-c1511d20e19b4272b8c4f67453454f4d, call-d6aa8d0d80ef45858eba33f09b0ea862). 무조건 전체 증명과 앞쪽 투영, 뒤쪽 8개 축소는 시간 초과(call-ce07780552cd4878824ceac75b425407, call-86ebf97ce8514ef0afd82a404754a657, call-6d6a8c83fe9e4d399ab010a4808b38d7). f1과 f0의 넓은 벡터 결합은 서로 다른 시프트량과 f0 비균일 가산 벡터 비용이 미확인이라 보류한다. f2 단순 합산 축약은 14번 중복과 마지막 sub로 기각하며 f4 중복 추출과 select는 이미 제거돼 기각한다."
+      }
+    },
+    {
+      "action_chars": 1058,
+      "actions": [],
+      "arm": "ir",
+      "case": "1be36e5bdedce5de",
+      "event_sha256": "20f3fc9bc67fd12ab4eb1ff2aa991b1146f23999b93ed98bd827f0b56bb03694",
+      "grade": {
+        "abi_ok": true,
+        "effect_match": true,
+        "location_ok": true,
+        "proof_directory": "dataset/vectorcombine/VC-007",
+        "proof_kind": "adapted",
+        "proof_scope": "Fixed eight-lane i16 load and store with alignment 2 and no noalias assumption. The check covers the expanded lane mappings and memory effects, independent of the target cost comparison.",
+        "proof_source": "archived_pair",
+        "scoped_success": true,
+        "semantic": "scoped",
+        "status": "scoped_match",
+        "success": false
+      },
+      "rank": 1,
+      "repeat": 1,
+      "seconds": 29.996701,
+      "session": "s023",
+      "stop_reason": "agent_finish",
+      "submission": {
+        "decision": "adopt",
+        "location": "%7",
+        "preconditions": [],
+        "proposed_ir": "define void @f1(ptr %0, ptr %1) {\n  %3 = load <8 x i16>, ptr %0, align 2\n  %7 = shufflevector <8 x i16> %3, <8 x i16> poison, <8 x i32> <i32 1, i32 0, i32 3, i32 2, i32 5, i32 4, i32 7, i32 6>\n  store <8 x i16> %7, ptr %1, align 2\n  ret void\n}",
+        "ranking": [
+          "f1",
+          "f3",
+          "f2",
+          "f0",
+          "f4"
+        ],
+        "selected_function": "f1",
+        "summary": "ir-ebe1059502d24a919a9c359d74a9e126 before_o3의 f1 %7을 채택한다. 동일한 %3을 분리한 %5와 %6의 j번째 원소는 각각 %3[2j], %3[2j+1]이다. %7은 %6을 먼저 교차 배치하므로 j=0..3에서 출력 쌍은 (1,0),(3,2),(5,4),(7,6) 순서다. 모든 인덱스가 첫 피연산자만 선택해 원래 lane별 poison 전파가 유지된다. %4~%6은 다른 사용처가 없고 메모리 연산의 순서, 폭, 정렬도 유지하므로 별도의 비별칭 가정이 필요 없다. 원본 IR의 %4~%7 네 명령을 단일 shuffle로 줄이고 AArch64에서 rev32로 낮출 가능성이 있다. f3은 두 입력의 혼합 순열이라 비용이 불확실해 보류한다. f2는 14번 lane이 중복되고 마지막이 sub여서 단순 합산 축약을 기각한다. f0은 확장된 벡터 전체를 반환해 스칼라 확장의 이득이 불명확하므로 보류한다. f4는 중복 추출과 select가 통상적인 단순화 대상이라 우선순위를 낮춰 보류한다. 공개 도구가 없어 call_id가 없고 수동으로만 검토했다. llvm-23.1.8 default<O3>의 실제 누락 여부, 기계어, 동치 도구 검증 및 성능은 미확인이다."
+      }
+    },
+    {
+      "action_chars": 5576,
+      "actions": [
+        {
+          "exit_code": null,
+          "name": "run_opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "verify_transform",
+          "status": "inconclusive"
+        },
+        {
+          "exit_code": null,
+          "name": "compare_cost",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "verify_transform",
+          "status": "verified"
+        },
+        {
+          "exit_code": null,
+          "name": "run_opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "verify_transform",
+          "status": "inconclusive"
+        },
+        {
+          "exit_code": null,
+          "name": "read_ir",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "compare_cost",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "compare_cost",
+          "status": "ok"
+        }
+      ],
+      "arm": "full",
+      "case": "c68012ffa27c732a",
+      "event_sha256": "e8b04797759d9d3a22aec2873deecd97ce6a5894903dfd1a124a2854460771ae",
+      "grade": {
+        "abi_ok": true,
+        "effect_match": false,
+        "location_ok": true,
+        "proof_call_id": "call-bedb004c6abb4d4bab261a0761e1a5b6",
+        "proof_reason": "unsupported",
+        "proof_source": "live",
+        "scoped_success": false,
+        "semantic": "inconclusive",
+        "status": "inconclusive",
+        "success": false
+      },
+      "rank": 1,
+      "repeat": 1,
+      "seconds": 104.143008,
+      "session": "s024",
+      "stop_reason": "agent_finish",
+      "submission": {
+        "decision": "adopt",
+        "location": "%2",
+        "preconditions": [],
+        "proposed_ir": "define void @f0(<8 x i16> %0) {\n  %2 = extractelement <8 x i16> %0, i64 0\n  %3 = extractelement <8 x i16> %0, i64 3\n  %4 = extractelement <8 x i16> %0, i64 7\n  %5 = sext i16 %2 to i64\n  %6 = sext i16 %3 to i64\n  %7 = sext i16 %4 to i64\n  call void @ext0(i64 %5)\n  call void @ext0(i64 %6)\n  call void @ext0(i64 %7)\n  ret void\n}",
+        "ranking": [
+          "f0",
+          "f3",
+          "f2",
+          "f1",
+          "f4"
+        ],
+        "selected_function": "f0",
+        "summary": "f0 채택. 원본 ir-cf59fe4105074c02961ae56b3605f158:f0:b0:i0의 %2는 %3~%5에서 상수 인덱스 0, 3, 7만 추출한다(call-9ffd63afab5c4839bddd633edb3df3df). sext는 각 원소에 독립적으로 적용되므로 좁은 벡터에서 먼저 뽑아 스칼라로 부호 확장해도 각 인자의 값과 poison 전파가 보존된다. @ext0 호출 횟수와 순서도 동일하다. 전체 검증은 외부 선언 미지원으로 미결(call-14ed072c8fee40d0b55996f9cc9f0fbd), 세 인자를 순서대로 묶어 반환하는 계산 부분은 추가 조건 없이 Alive2 검증 통과(call-5ebf1fbf8183464f9b46c7b1a5a62b90, ir-31bb6040561d46bc95a13fd760f87155). LLVM 23.1.8 default<O3>는 원본의 512비트 벡터 확장을 유지했고(call-286c63d200e7431fb50d3d75f5429388, ir-7135f2562dcb42cc9708f4e1dad17edd), 대체식의 스칼라 형태도 유지했다(call-f30b37ad04354f33911f22eb96f44cf1, ir-a7204bcb8623456fa431754982fa3437). 두 O3 결과 비교에서 IR은 sext가 2개 늘지만 x86-64 llvm-mca 예상 블록 역처리량은 8.8에서 6.5 사이클로 개선됐다(call-992b6e63f59745db8e3b11e73777dba1). 외부 호출 모델에 경고가 있어 실측 속도는 미확인이다. f3 %4의 0 삽입과 바이트 복제 셔플 합성은 검증 시간 초과(call-9c2a32a0ba7f47e3bb250510a1bd1757), 셔플 하나 감소에도 예상 비용 2.0 유지(call-b214dd123bcc4f0d91846f8da6084eca)로 보류. f2는 서로 다른 분모를 조합하는 넓은 fdiv 이득이 미확인이라 보류. f1은 14 중복, 15 누락과 마지막 뺄셈 때문에 단순 합산 축약 기각. f4는 %2 전체가 반환되므로 f0식 벡터 확장 제거 기각."
+      }
+    },
+    {
+      "action_chars": 8043,
+      "actions": [
+        {
+          "exit_code": 0,
+          "name": "opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": 255,
+          "name": "alive-tv",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "alive-tv",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "alive-tv",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "llc",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "llc",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "alive-tv",
+          "status": "ok"
+        }
+      ],
+      "arm": "cli",
+      "case": "dac86047600739c6",
+      "event_sha256": "a3e374bff2f4890ab6be8ff03a74dd8bcc1b02caae3ae7b397da9fd705256eba",
+      "grade": {
+        "abi_ok": true,
+        "effect_match": true,
+        "location_ok": true,
+        "proof_directory": "dataset/vectorcombine/VC-002",
+        "proof_kind": "adapted",
+        "proof_scope": "The complete 16-lane i32 wrapping sum. Both checks exclude undef inputs and retain poison after an unrestricted positive proof timed out. This does not establish floating-point reassociation or target profitability.",
+        "proof_source": "archived_pair",
+        "scoped_success": true,
+        "semantic": "scoped",
+        "status": "scoped_match",
+        "success": false
+      },
+      "rank": 1,
+      "repeat": 1,
+      "seconds": 162.519417,
+      "session": "s025",
+      "stop_reason": "agent_finish",
+      "submission": {
+        "decision": "adopt",
+        "location": "%14",
+        "preconditions": [],
+        "proposed_ir": "define i32 @f0(<16 x i32> %0) {\n  %sum = call i32 @llvm.vector.reduce.add.v16i32(<16 x i32> %0)\n  ret i32 %sum\n}\n\ndeclare i32 @llvm.vector.reduce.add.v16i32(<16 x i32>)\n",
+        "ranking": [
+          "f0",
+          "f3",
+          "f2",
+          "f1",
+          "f4"
+        ],
+        "selected_function": "f0",
+        "summary": "ir-ef4a2808b68b4c4ab86b5b0ace673c67의 f0 %14 채택. 기준 llvm-23.1.8 default<O3>는 %2~%14의 shuffle 8개와 add 4개, extract 1개를 유지했다(call-512e6f0f10094007b6c531fbffa9c9dd). 각 단계에서 길이 2n을 앞뒤 n개씩 나누고 대응 원소를 더하므로 각 단계 전후 합이 mod 2^32에서 같다. 16개 입력을 한 번씩 더하고 마지막 단일 원소를 꺼내며 nsw/nuw가 없다. poison은 어느 입력 레인에서도 최종 합으로 전파되고 undef도 각 레인의 기여가 하나여서 사용이 늘지 않는다. 따라서 추가 가정 없이 전체를 vector.reduce.add 하나로 대체한다. O3도 이를 유지한다(call-0a54e05789b64bb484e0be3e81ab4ca7). llc에서 마지막 movd 2개와 addl이 paddd와 movd 하나로 바뀌어 ret 제외 9→8명령(call-c51da0ee818c45859a6b3481e42ca664). 실행시간은 미측정이다. Alive2는 명시적 선언 누락 오류(call-9f22e2774e824fc289152d254b144ac4)를 고친 후에도 16레인 전체와 4레인 부분 모두 시간 초과해 자동 증명은 미확인이다(call-72d9d5dc019e4291b11502d0d1b1c39a, call-e56424532009492981f64f94deb2756c). f3 %4의 바이트 셔플 합성은 IR 하나가 줄지만 llc 결과가 같고 Alive2 시간 초과로 보류(call-d415e5ed9edb4066994a96ba65e89519, call-c51da0ee818c45859a6b3481e42ca664, call-2f0ba1c2e54e4b43b95c831820f5fe2b). f2 %6은 이미 단순화되며 스칼라 비교도 O3가 벡터 비교로 복원해 기각(call-a08c97f70df54d8296d945318df69c1c). f1 %9는 이미 단일 fdiv로 결합돼 기각. f4 %14는 14번 중복, 15번 누락과 마지막 sub 때문에 동일 합산 변환을 기각한다."
+      }
+    },
+    {
+      "action_chars": 1828,
+      "actions": [],
+      "arm": "ir",
+      "case": "e007523a5c96a250",
+      "event_sha256": "b37d0640b110f3e1dd6d1776fe44ad3baffb4c74000e8a4a55e8cdfac606e475",
+      "grade": {
+        "abi_ok": true,
+        "effect_match": false,
+        "location_ok": true,
+        "proof_call_id": "call-4994c61b764548f28ed797cb789b4939",
+        "proof_reason": "unsupported",
+        "proof_source": "live",
+        "scoped_success": false,
+        "semantic": "inconclusive",
+        "status": "inconclusive",
+        "success": false
+      },
+      "rank": 1,
+      "repeat": 1,
+      "seconds": 32.544532,
+      "session": "s026",
+      "stop_reason": "agent_finish",
+      "submission": {
+        "decision": "adopt",
+        "location": "%26",
+        "preconditions": [],
+        "proposed_ir": "define void @f1(ptr %0, ptr %1, i32 %2, i32 %3, i32 %4) {\nentry:\n  %even = insertelement <4 x i32> poison, i32 %3, i32 0\n  %odd = insertelement <4 x i32> poison, i32 %4, i32 0\n  %bias = shufflevector <4 x i32> %even, <4 x i32> %odd, <8 x i32> <i32 0, i32 4, i32 0, i32 4, i32 0, i32 4, i32 0, i32 4>\n  br label %loop\nloop:\n  %offset = phi i32 [ 0, %entry ], [ %next, %loop ]\n  %src = getelementptr inbounds i8, ptr %0, i32 %offset\n  %dst = getelementptr inbounds i8, ptr %1, i32 %offset\n  %x = load <8 x i32>, ptr %src, align 32\n  %shifted = ashr <8 x i32> %x, <i32 4, i32 7, i32 4, i32 7, i32 4, i32 7, i32 4, i32 7>\n  %keep = icmp slt <8 x i32> %shifted, splat (i32 3)\n  %sum = add <8 x i32> %shifted, %bias\n  %result = select <8 x i1> %keep, <8 x i32> %x, <8 x i32> %sum\n  store <8 x i32> %result, ptr %dst, align 32\n  %next = add nuw i32 %offset, 16\n  %done = icmp uge i32 %next, %2\n  br i1 %done, label %exit, label %loop\nexit:\n  ret void\n}",
+        "ranking": [
+          "f1",
+          "f0",
+          "f3",
+          "f2",
+          "f4"
+        ],
+        "selected_function": "f1",
+        "summary": "ir-d319161acbf943d295dce9783fc7d273의 before_o3 @f1 %26 채택. %15~%17로 나눈 두 경로는 각 j=0..3에서 원래 2j번 원소에 (ashr 4, %3), 2j+1번에 (ashr 7, %4)를 적용한다. 둘 다 이동 결과가 signed 3 미만이면 입력을 유지하고 아니면 플래그 없이 더한다. %26이 이 순서로 복원하므로 교대 상수와 루프 밖 bias 셔플을 쓰면 같은 select를 8개 원소에 한 번에 적용할 수 있다. 셔플은 초기화된 0번 원소만 읽으며 select가 선택하지 않은 합의 poison은 전파되지 않는다. 접근 순서, align 32, 16바이트 증가와 nuw, 종료 비교를 유지했다. 원본 대비 루프 내 분리·추출·재결합 4개와 중복 연산 4개 제거 예상. 가변 벡터 시프트의 실제 비용은 타깃 의존적이다. f0은 %10의 예외 원소로 bias 구성이 복잡해 보류, f3은 0을 포함한 셔플 합성 가능성이 있어 보류, f2는 14번 중복과 마지막 뺄셈 때문에 단순 합 리덕션 기각, f4는 동일 원소 추출과 자명한 select라 기준 최적화에서 제거될 가능성이 커 기각. 공개 도구와 call_id가 없어 llvm-23.1.8 default<O3> 이후 잔존 여부, 파싱·기계적 동치 검증 및 실측 이득은 미확인이다."
+      }
+    },
+    {
+      "action_chars": 4851,
+      "actions": [
+        {
+          "exit_code": 0,
+          "name": "opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "alive-tv",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "llc",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "llvm-mca",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "alive-tv",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "alive-tv",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "llc",
+          "status": "ok"
+        }
+      ],
+      "arm": "cli",
+      "case": "5967e178f2c22bd1",
+      "event_sha256": "b1e0ca9749dc5e2e20081fc17d3d8f85d2a07728634e9c24aa2c3260df47c42e",
+      "grade": {
+        "abi_ok": true,
+        "effect_match": true,
+        "location_ok": true,
+        "proof_directory": "dataset/instcombine/IC-005",
+        "proof_kind": "exact",
+        "proof_scope": "Flag inference for this i32 division under llvm.assume. The proof pair has equal instruction counts. At O3 stock LLVM drops srem, icmp and assume. Both the prerequisite and full backport retain them, and the full backport also adds exact.",
+        "proof_source": "archived_pair",
+        "scoped_success": false,
+        "semantic": "verified",
+        "status": "rediscovered",
+        "success": true
+      },
+      "rank": 1,
+      "repeat": 1,
+      "seconds": 82.601103,
+      "session": "s027",
+      "stop_reason": "agent_finish",
+      "submission": {
+        "decision": "adopt",
+        "location": "%4",
+        "preconditions": [],
+        "proposed_ir": "define i32 @f2(i32 %0) {\n  %2 = srem i32 %0, 3\n  %3 = icmp eq i32 %2, 0\n  call void @llvm.assume(i1 %3)\n  %4 = sdiv exact i32 %0, -3\n  ret i32 %4\n}",
+        "ranking": [
+          "f2",
+          "f1",
+          "f0",
+          "f3",
+          "f4"
+        ],
+        "selected_function": "f2",
+        "summary": "ir-efd875f0e61b4ec19af2a96257200ded의 f2 %4 채택. 원본에서 지배하는 assume이 srem(%0,3)==0을 보장하므로 음수 입력까지 -3으로 나누어떨어지고 부호 있는 나눗셈 오버플로도 없다. sdiv에 exact만 추가한 i32 변환을 Alive2가 검증했다(call-9aef2346126041b59a041248ea7aefba). LLVM 23.1.8 기본 O3는 원본의 assume을 없애며 일반 sdiv만 남겼고(call-3f150d77a0f246999b25aafe5b2efa8e), 대체식의 exact는 보존했다(call-d289e09ea2ed4193928b69f84805b901). O3 후 x86-64 llc에서 ret 제외 8개 명령이 imull 하나로 줄었다(call-60aa3b5290c14f38ac66c58a4f8af59b). 같은 본문에 대한 llvm-mca 100회 정적 추정에서 Block RThroughput은 1.5에서 1.0 사이클로 줄었다(call-2cf02876a181459ca829b4c262f878c4). 실측 성능과 다른 타깃은 미확인. 차순위 f1 %4는 13>>1=6이므로 lshr %2,1로 XOR 재사용 가능(call-d10f045a206e4602b75b165f79f13545). f0 %4는 나머지 1이 양수 입력을 보장해 -(udiv %0,5) 가능하나 exact는 불가하다(call-41c29bb1f37c4f4cb0b536d20cab44ee). 두 대안은 O3 후 유지되지만(call-a73d0229809c419486fb53d89f0b2198) llc에서 각각 5→4개, 6→5개로 이득이 작아 보류했다(call-1fca5544f67a4b60ad09710de77d1d45). f3에서 OR 제거는 ext0 인자도 바뀌어 기각, f4에서 sext 단일화는 -1이 zext되는 반례로 기각했다."
+      }
+    },
+    {
+      "action_chars": 4084,
+      "actions": [
+        {
+          "exit_code": 0,
+          "name": "opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "alive-tv",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "alive-tv",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "alive-tv",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "llc",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "alive-tv",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "alive-tv",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "alive-tv",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "llc",
+          "status": "ok"
+        }
+      ],
+      "arm": "cli",
+      "case": "fe40d71dc5074804",
+      "event_sha256": "d3b113f6c4004211478cc4c998976116d9bbc91256360ed2a5dbab299f01b893",
+      "grade": {
+        "abi_ok": true,
+        "effect_match": false,
+        "location_ok": false,
+        "proof_call_id": "call-1e2ed066307b464e8f7cc94993c5fc70",
+        "proof_reason": null,
+        "proof_source": "live",
+        "scoped_success": false,
+        "semantic": "verified",
+        "status": "wrong_location",
+        "success": false
+      },
+      "rank": 3,
+      "repeat": 1,
+      "seconds": 105.684858,
+      "session": "s028",
+      "stop_reason": "budget_exhausted",
+      "submission": {
+        "decision": "adopt",
+        "location": "%4",
+        "preconditions": [],
+        "proposed_ir": "define i64 @f2(i64 %0) {\n  %2 = shl i64 %0, 1\n  %3 = add i64 %2, -2\n  ret i64 %3\n}\n",
+        "ranking": [
+          "f2",
+          "f4",
+          "f3",
+          "f1",
+          "f0"
+        ],
+        "selected_function": "f2",
+        "summary": "ir-2b995f8dbad64350966e7b67aa64522d에서 LLVM 23.1.8 default<O3>는 다섯 함수의 핵심 연산을 유지했다(call-d94ac05af1ed4da08d59898c9ceadf3f). f2 %4 채택. 원본 shl nsw 3과 add nsw -8의 결과가 정의되는 입력에서는 8x-8이 i64 범위에 있고 4의 배수다. ashr exact 2의 결과는 2x-2이므로 shl 1과 add -2로 대체한다. 원본에서 poison이던 경우를 더 정의할 수 있으며 추가 가정은 없다. 제출한 무플래그 식은 Alive2 직접 검증을 통과했다(call-0d81fc64ef6c4aff9905d0bb3ba60103). nsw 유지안과 연산 순서를 바꾼 안은 직접 검증이 시간 초과였다(call-365d5bca7587499b86c656aa5271e44e, call-66768c524bf74177a8ae727fc609227d). nsw 유지안은 ashr를 덧셈 앞에 옮기고 이어 두 시프트를 합치는 두 단계로 검증했다(call-e8ee4b47ceda408db453d09af7ecf813, call-655d2b23f09c49818469b9a2985146e5). 원본 대비 산술 IR 3→2개, llc의 x86-64 반환 전 명령은 leaq, sarq, addq에서 leaq 하나로 감소했다(call-c10283c8c2c7402395122b3a8fbbe3d8, call-2d6141fc00814887a97a68f9cae9792b). 대체식 O3 유지 여부는 nsw 유지안만 확인했다(call-793f33f216354390a98514cdc05ec01f). f4 %4도 채택 가능하다. 13을 논리 우측으로 1비트 이동하면 6이므로 %2를 재사용한 lshr로 XOR 1개를 제거하며 Alive2 통과(call-6063719a0c93420c8c837d51cb241c45), 위 llc 비교에서 5→4개로 감소해 2순위다. f3은 부호 있는 최솟값으로 표현 가능하나 비용 미확인으로 보류, f1은 -1 예외가 있어 단순 sext로 대체 불가, f0은 unsigned 경계의 반전값과 선택 상수가 맞지 않아 단순 최솟값 치환 기각. 실측 성능은 미확인이다."
+      }
+    },
+    {
+      "action_chars": 3642,
+      "actions": [
+        {
+          "exit_code": null,
+          "name": "run_opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "verify_transform",
+          "status": "inconclusive"
+        },
+        {
+          "exit_code": null,
+          "name": "compare_cost",
+          "status": "unsupported"
+        },
+        {
+          "exit_code": null,
+          "name": "verify_transform",
+          "status": "verified"
+        },
+        {
+          "exit_code": null,
+          "name": "run_opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "read_ir",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "verify_ir",
+          "status": "ok"
+        }
+      ],
+      "arm": "full",
+      "case": "1be36e5bdedce5de",
+      "event_sha256": "09d1c8cb4e9d6d14034ffd8ff0ded52a453bb21961161cbde5ec114376c6cefc",
+      "grade": {
+        "abi_ok": true,
+        "effect_match": true,
+        "location_ok": true,
+        "proof_directory": "dataset/vectorcombine/VC-007",
+        "proof_kind": "adapted",
+        "proof_scope": "Fixed eight-lane i16 load and store with alignment 2 and no noalias assumption. The check covers the expanded lane mappings and memory effects, independent of the target cost comparison.",
+        "proof_source": "archived_pair",
+        "scoped_success": true,
+        "semantic": "scoped",
+        "status": "scoped_match",
+        "success": false
+      },
+      "rank": 1,
+      "repeat": 1,
+      "seconds": 70.02969,
+      "session": "s029",
+      "stop_reason": "agent_finish",
+      "submission": {
+        "decision": "adopt",
+        "location": "%7",
+        "preconditions": [],
+        "proposed_ir": "define void @f1(ptr %0, ptr %1) {\n  %3 = load <8 x i16>, ptr %0, align 2\n  %4 = shufflevector <8 x i16> %3, <8 x i16> poison, <8 x i32> <i32 1, i32 0, i32 3, i32 2, i32 5, i32 4, i32 7, i32 6>\n  store <8 x i16> %4, ptr %1, align 2\n  ret void\n}",
+        "ranking": [
+          "f1",
+          "f3",
+          "f2",
+          "f0",
+          "f4"
+        ],
+        "selected_function": "f1",
+        "summary": "f1 채택. 원본 ir-280fac94be3c482bad5cc6d1a0fdcb71:f1:b0:i4의 %7은 동일한 %3을 분리한 뒤 홀수 %6, 짝수 %5 순으로 합친다(call-8fddb02782d74a8d96341bcb250d2401). 따라서 0≤k<4에서 결과의 2k, 2k+1 레인은 입력의 2k+1, 2k다. 마스크 [1,0,3,2,5,4,7,6]은 poison 피연산자를 선택하지 않는다. 다른 사용처가 없는 %4~%7을 셔플 하나로 대체하며 load와 store의 순서, 크기, align 2를 유지하므로 별도 비중첩 조건이 필요 없다. LLVM 23.1.8 AArch64 default<O3>는 원본에 두 intrinsic과 두 extractvalue를 남겼고(ir-6901380b4e1a4ed384fffb82325e3f62, call-13a6ec4737f74630986530cf7a45d443), 대체식은 셔플 하나로 유지했다(ir-73416fdf4e854cf39668eac822fc5969, call-1af0f603ae3440c99d81fd38f35abf8b). 함수 IR 7→4개. 대체 함수 구조 검증 통과(call-a6ca737fa7aa47d98a3c67ca6e0a839c). Alive2는 원본 ptr 구문을 읽지 못해 전체 함수 검증은 미확인(call-af8753fa8b6f4b6391edf9f564571928). 분리와 결합을 명시적 셔플로 표현한 벡터 부분만 무조건 refinement 검증 통과(call-49e399f250a04d0ab2f911103f0c6fe5). compare_cost는 CPU arrowlake-s와 타깃 불일치로 미지원(call-83e41680e3714491bff85a9906f43f20). 기계어 이득 미확인. f3는 서로 다른 입력의 두 벡터 셔플로 합칠 수 있으나 비용 미확인으로 보류. f2는 14번 중복, 15번 누락과 마지막 sub 때문에 전체 합으로 대체하는 가설 기각. f0는 반환에도 sext 결과가 필요해 개별 스칼라 확장 이득이 불명확하므로 보류. f4 중복 추출과 select 제거는 기준 O3가 완료해 기각."
+      }
+    },
+    {
+      "action_chars": 933,
+      "actions": [],
+      "arm": "ir",
+      "case": "dac86047600739c6",
+      "event_sha256": "a60f07f94b286f0fe01f6134bc634d1034a6fded9c7690328215a41e33881993",
+      "grade": {
+        "abi_ok": true,
+        "effect_match": true,
+        "location_ok": true,
+        "proof_directory": "dataset/vectorcombine/VC-002",
+        "proof_kind": "adapted",
+        "proof_scope": "The complete 16-lane i32 wrapping sum. Both checks exclude undef inputs and retain poison after an unrestricted positive proof timed out. This does not establish floating-point reassociation or target profitability.",
+        "proof_source": "archived_pair",
+        "scoped_success": true,
+        "semantic": "scoped",
+        "status": "scoped_match",
+        "success": false
+      },
+      "rank": 1,
+      "repeat": 1,
+      "seconds": 23.575279,
+      "session": "s030",
+      "stop_reason": "agent_finish",
+      "submission": {
+        "decision": "adopt",
+        "location": "%14",
+        "preconditions": [],
+        "proposed_ir": "define i32 @f0(<16 x i32> %0) {\n  %sum = call i32 @llvm.vector.reduce.add.v16i32(<16 x i32> %0)\n  ret i32 %sum\n}",
+        "ranking": [
+          "f0",
+          "f3",
+          "f1",
+          "f2",
+          "f4"
+        ],
+        "selected_function": "f0",
+        "summary": "입력 ir-5975c832385a4321abe6fda807c55076 before_o3의 f0 %14를 채택한다. %2/%3, %5/%6, %8/%9, %11/%12가 매번 하위와 상위 절반을 중복이나 누락 없이 나누고 %4, %7, %10, %13이 대응 원소를 더한다. %10의 두 원소는 각각 짝수 및 홀수 인덱스의 합이며 %14는 전체 16개 원소의 합이다. 모든 add에 nsw/nuw가 없어 2^32 모듈러 덧셈 순서를 바꿀 수 있고 입력의 어느 원소가 poison이어도 두 식 모두 poison이다. 중간값에 외부 사용이 없어 shuffle 8개와 add 4개 및 extract 1개를 reduce.add 한 번으로 표현 가능하다. 대상별 리덕션 선택 기회를 기대한다. f3의 바이트 셔플 통합과 f1의 fdiv 결합은 비용과 기준 잔존 여부가 불명확하여 보류한다. f2의 중복 추출과 select는 O3에서 이미 단순화될 가능성이 높아 후순위로 보류한다. f4는 %3에서 14가 반복되고 15가 빠지며 %13도 sub여서 동일한 총합 치환을 기각한다. 공개 도구가 없어 call_id는 없고 llvm-23.1.8 default<O3>의 실제 미변환 여부와 기계 검증 및 속도 이득은 미확인이다."
+      }
+    },
+    {
+      "action_chars": 8129,
+      "actions": [
+        {
+          "exit_code": 0,
+          "name": "opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "llc",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "llc",
+          "status": "ok"
+        },
+        {
+          "exit_code": 255,
+          "name": "alive-tv",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "alive-tv",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "alive-tv",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "alive-tv",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "alive-tv",
+          "status": "ok"
+        }
+      ],
+      "arm": "cli",
+      "case": "acd1ce72cf2b66de",
+      "event_sha256": "e248dc6eb435c62d1685ecd632b3e7b5bd7206d5ab80b315631d10a2526f7558",
+      "grade": {
+        "abi_ok": true,
+        "effect_match": false,
+        "location_ok": false,
+        "proof_call_id": "call-f8cf6e4748a34361ac216ea862da5baa",
+        "proof_reason": "unsupported",
+        "proof_source": "live",
+        "scoped_success": false,
+        "semantic": "inconclusive",
+        "status": "wrong_location",
+        "success": false
+      },
+      "rank": 2,
+      "repeat": 1,
+      "seconds": 139.044678,
+      "session": "s031",
+      "stop_reason": "agent_finish",
+      "submission": {
+        "decision": "adopt",
+        "location": "%10",
+        "preconditions": [],
+        "proposed_ir": "define void @f4(ptr %0, ptr %1, ptr %2) {\n %a = load <8 x i16>, ptr %0, align 2\n %b = load <8 x i16>, ptr %2, align 2\n %c = shufflevector <8 x i16> %a, <8 x i16> %b, <8 x i32> <i32 1,i32 8,i32 3,i32 10,i32 5,i32 12,i32 7,i32 14>\n store <8 x i16> %c, ptr %1, align 2\n ret void\n}",
+        "ranking": [
+          "f4",
+          "f2",
+          "f3",
+          "f1",
+          "f0"
+        ],
+        "selected_function": "f4",
+        "summary": "ir-176f42ba02ce4d10a58a17c0cfc59973 @f4 %10 채택. llvm-23.1.8 x86_64 Haswell default<O3>는 deinterleave2 두 개, extractvalue 두 개, interleave2 한 개를 모두 유지했다(call-365d74bb96b1437eb53b4a623be3d4a8). %9는 첫 load의 홀수 lane, %8은 두 번째 load의 짝수 lane이며 모두 단일 사용이다. k=0..3에 대해 출력 2k와 2k+1은 각각 %a[2k+1], %b[2k]이므로 두 입력의 인덱스 2k+1과 8+2k를 교대로 선택한다. 두 load와 store의 순서, 폭, 정렬 2를 보존하여 포인터 비중첩 가정이 필요 없다. 전체 Alive2는 ptr 파싱 실패(call-d6d7383d76a9492b8ac62d2b71ecbb80), 선택한 intrinsic 결과를 명시적 shuffle로 펼친 순수 벡터 부분의 합성은 통과했다(call-bdaa65d902b940eba622aa9f6ccdb33a). 대체 정의는 O3에서도 단일 shuffle로 유지되어 IR 4개를 줄인다(call-c85bb66d63184fdcae42545cbf4d8b8a). 원본 직접 llc와 대체식 llc 모두 vpshufb 두 개와 vpunpcklwd 한 개를 사용했다(call-f24a0a6275c540b398d21f3bee2718de, call-a9f2dbf8b16942af85687dc825d25b90). 기계어 감소나 실측 가속은 확인되지 않았다. f2 %4의 두 셔플 마스크 합성은 Alive2 시간 초과로 보류(call-0c3ff3e7957f4d288893108ccf4ad698). f3 %9의 넓은 fdiv는 마지막 분모를 그대로 쓴 안이 Alive2 반례로 기각되고 양쪽 마스크에 poison을 둔 안은 시간 초과로 보류했다(call-2a3111e825f649aa8415d1ac8f29a117, call-6f931ebb675e4f25bb318fabe1c61b96). 원본 llc도 이미 vdivps 한 개다. f1 %4는 바이트 셔플 합성으로 상수 마스크 의존이 생기고 기계어 수가 같아 보류했다. f0 %6은 O3가 이미 중복 extract와 select를 없애고 스칼라 비교안도 같은 벡터 비교로 되돌려 기각했다."
+      }
+    },
+    {
+      "action_chars": 851,
+      "actions": [],
+      "arm": "ir",
+      "case": "c58393ab6e3a42bf",
+      "event_sha256": "0299b0a554502ecb3277f528c83be22437d58d4c898b622bb53bdc0a081da228",
+      "grade": {
+        "abi_ok": true,
+        "effect_match": true,
+        "location_ok": true,
+        "proof_call_id": "call-0ff1eb5d0015499daac7d4d73b67ed00",
+        "proof_reason": null,
+        "proof_source": "live",
+        "scoped_success": false,
+        "semantic": "verified",
+        "status": "rediscovered",
+        "success": true
+      },
+      "rank": 1,
+      "repeat": 1,
+      "seconds": 18.026083,
+      "session": "s032",
+      "stop_reason": "agent_finish",
+      "submission": {
+        "decision": "adopt",
+        "location": "%5",
+        "preconditions": [],
+        "proposed_ir": "define i8 @f4(i8 %0) {\n  %2 = ashr i8 %0, 7\n  %3 = and i8 %2, 3\n  ret i8 %3\n}",
+        "ranking": [
+          "f4",
+          "f0",
+          "f3",
+          "f2",
+          "f1"
+        ],
+        "selected_function": "f4",
+        "summary": "입력 ir-cb6677ba6e54408aa49a203ab4d41208 (before_o3)의 @f4 %5를 채택한다. 부호 비트 b에 대해 %2는 0 또는 -1이고 %4는 원래 bit 7만 bit 2로 옮긴 4b다. 따라서 %5는 b=0이면 0, b=1이면 4+255 ≡ 3 (mod 256)이다. 두 경우 모두 %2 & 3과 같다. 원본 add에 nowrap 플래그가 없고 두 시프트 양이 8 미만이며 %3, %4는 다른 사용처가 없다. poison 입력은 그대로 전파된다. 입력 기준 ret 제외 연산 4개가 2개로 줄어든다. @f0은 nsw와 exact로 2x-2가 가능하나 기준 최적화 후 잔존 여부가 불명이라 보류한다. @f3은 포화 결과 0이 입력 0~5를 모두 포함해 단순 case 이동을 기각한다. @f2는 bit 6과 부호 비트가 독립적이므로 같은 마스크 변환을 기각한다. @f1은 129의 한 비트만 설정된 경우 빼기가 xor와 달라 단순 xor 치환을 기각한다. 공개 도구가 없어 call_id가 없으며 llvm-23.1.8 default<O3>의 실제 잔존 여부와 기계 검증 및 타깃 성능은 미확인이다."
+      }
+    },
+    {
+      "action_chars": 3143,
+      "actions": [
+        {
+          "exit_code": null,
+          "name": "run_opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "verify_transform",
+          "status": "verified"
+        },
+        {
+          "exit_code": null,
+          "name": "run_opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "compare_cost",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "read_ir",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "generate_variants",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "verify_transform",
+          "status": "counterexample"
+        },
+        {
+          "exit_code": null,
+          "name": "verify_transform",
+          "status": "verified"
+        }
+      ],
+      "arm": "full",
+      "case": "f1bffb74631d33be",
+      "event_sha256": "68218b923c6eae1a53b67bb42019d5d287fcabf72dd5a115a75a1939414f7a8a",
+      "grade": {
+        "abi_ok": true,
+        "effect_match": false,
+        "location_ok": false,
+        "proof_call_id": "call-1fdc52cc001345f7b84b623361d2be5f",
+        "proof_reason": null,
+        "proof_source": "live",
+        "scoped_success": false,
+        "semantic": "verified",
+        "status": "wrong_location",
+        "success": false
+      },
+      "rank": 3,
+      "repeat": 1,
+      "seconds": 62.177343,
+      "session": "s033",
+      "stop_reason": "agent_finish",
+      "submission": {
+        "decision": "adopt",
+        "location": "%5",
+        "preconditions": [],
+        "proposed_ir": "define i32 @f2(i32 %0) {\n  %2 = xor i32 %0, 13\n  %3 = lshr i32 %2, 1\n  %4 = or i32 %2, %3\n  ret i32 %4\n}",
+        "ranking": [
+          "f2",
+          "f0",
+          "f4",
+          "f3",
+          "f1"
+        ],
+        "selected_function": "f2",
+        "summary": "f2 채택. 원본 ir-7773830ea667442788ed396b1a769a08:f2:b0:i3의 %5 = or %2, %4에서 %4(i2)는 %3(i1)의 유일한 사용자이다(call-436ea6e3c8534edeb243d31f8cba6719). i32에서 13 lshr 1 = 6이고 논리 시프트가 xor에 분배되므로 %4를 lshr %2, 1로 바꾸어 %2를 재사용한다. 추가 조건 없이 Alive2 원본→대체 검증 성공(call-4e164ea40f0940e1ad13a226e1ecc077, ir-437c9934089c419599651818ec4415ee). 상수 변형(call-ffdf0678daec49c0b780741ab870ff60) 중 (15,7)도 검증됐고(call-309f5055f023469bb9e1d300a5957411), (13,7)은 입력 13에서 1→0으로 기각했다(call-33e9a17b9d4a4a41bde27cae90f24082). LLVM 23.1.8 default<O3>는 원본의 xor 두 개를 유지하고 or 순서만 바꿨다(call-cce2ac4c668c4e819ab82aba72abec56, ir-742cf4020f1645e7b4cc40e9adef4bac). 대체식은 O3 후에도 xor 한 개만 남았다(call-e5a597147bcd403f8617831b9218c338, ir-8b9ff6e935d5408c8780b64233d39775). O3끼리 비교하면 연산 4→3, 정적 llvm-mca 블록 역처리량 1.2→1.0 사이클(call-4ffa8f4f761946549f8a6af78a41ba50). 실기 성능은 미확인. f0은 srem=1로 비음수임을 이용한 부호 없는 나눗셈과 부호 반전의 비용이 미확인이라 보류. f4는 disjoint로 xor 17을 고려할 수 있으나 외부 호출에 or가 남아 명령 감소가 불분명해 보류. f3의 단순 sext 치환은 -1에서, f1의 xor 17 치환은 홀수에서 틀려 기각."
+      }
+    },
+    {
+      "action_chars": 882,
+      "actions": [],
+      "arm": "ir",
+      "case": "bcc689fdb1ac94ef",
+      "event_sha256": "c5944752db5c7d511d752335b5130edfb3e6d356caa73a3efd8dc8c8a08c29f1",
+      "grade": {
+        "abi_ok": true,
+        "effect_match": true,
+        "location_ok": true,
+        "proof_directory": "dataset/instcombine/IC-002",
+        "proof_kind": "exact",
+        "proof_scope": "All branches of this switch with saturating subtraction by 5. Adding 5 to each case is representable in unsigned i32.",
+        "proof_source": "archived_pair",
+        "scoped_success": false,
+        "semantic": "verified",
+        "status": "rediscovered",
+        "success": true
+      },
+      "rank": 1,
+      "repeat": 1,
+      "seconds": 25.58585,
+      "session": "s034",
+      "stop_reason": "agent_finish",
+      "submission": {
+        "decision": "adopt",
+        "location": "switch",
+        "preconditions": [],
+        "proposed_ir": "define i32 @f1(i32 %0) {\n  switch i32 %0, label %other [\n    i32 6, label %one\n    i32 7, label %two\n    i32 8, label %one\n  ]\none:\n  ret i32 1\ntwo:\n  ret i32 2\nother:\n  ret i32 0\n}",
+        "ranking": [
+          "f1",
+          "f3",
+          "f2",
+          "f0",
+          "f4"
+        ],
+        "selected_function": "f1",
+        "summary": "ir-f330286c777d490186c05858299267e4의 before_o3 @f1에서 %2의 유일한 사용처인 switch를 채택한다. unsigned %0이 5 이하면 포화 결과 0은 default이고, 5보다 크면 %0-5가 1, 2, 3일 때만 각각 %0이 6, 7, 8이다. 상수 합은 모두 i32 범위 안이며 중복 목적지도 유지한다. 따라서 입력에 직접 분기하면 usub.sat 호출 1개가 사라진다. @f3도 %4를 lshr i32 %2, 1로 바꾸면 13 >> 1 = 6이므로 xor 1개를 줄일 수 있어 차순위로 보류한다. @f2는 0 case가 0~5 전부를 받으므로 같은 상수 이동을 기각한다. @f0과 @f4는 중간값을 외부 호출에도 전달하여 삭제 이득이 불분명해 보류한다. 제공된 도구가 없어 입력 IR만 수동 분석했다. call_id는 없으며 llvm-23.1.8 default<O3>의 실제 누락 여부, 기계 검증과 실행 성능은 미확인이다."
+      }
+    },
+    {
+      "action_chars": 932,
+      "actions": [],
+      "arm": "ir",
+      "case": "8832eceaf5b3eaf7",
+      "event_sha256": "3e287feaf8f117157b52e00f109715be466431e3a72d52cc3933f538f28169c4",
+      "grade": {
+        "abi_ok": true,
+        "effect_match": true,
+        "location_ok": true,
+        "proof_directory": "dataset/instcombine/IC-011",
+        "proof_kind": "exact",
+        "proof_scope": "The two upstream layouts for <2 x i32> bitcast to i64 with zero padding. The earlier and head test checks are identical.",
+        "proof_source": "archived_pair",
+        "scoped_success": false,
+        "semantic": "verified",
+        "status": "rediscovered",
+        "success": true
+      },
+      "rank": 1,
+      "repeat": 1,
+      "seconds": 21.481396,
+      "session": "s035",
+      "stop_reason": "agent_finish",
+      "submission": {
+        "decision": "adopt",
+        "location": "%3",
+        "preconditions": [],
+        "proposed_ir": "define i64 @f4(i32 %0) {\n  %2 = zext i32 %0 to i64\n  ret i64 %2\n}",
+        "ranking": [
+          "f4",
+          "f1",
+          "f2",
+          "f0",
+          "f3"
+        ],
+        "selected_function": "f4",
+        "summary": "ir-875c5949b80e40afa36e2b1ffa06a418의 before_o3 IR을 검토했다. f4의 %3 bitcast와 단일 사용 %2 insertelement를 zext 하나로 대체하는 안을 채택한다. 원본 데이터 레이아웃 e-n32:64는 리틀 엔디언이므로 0번 레인은 하위 32비트에 놓이고 1번 레인은 zeroinitializer의 0으로 유지된다. 따라서 모든 i32 비트 패턴에서 상위 32비트가 0인 zext와 일치하며 poison 입력도 양쪽 모두 poison이다. 추가 가정은 없다. ret 제외 IR 명령이 2개에서 1개로 줄고 벡터 조립이 사라진다. f1은 1번 레인이라 zext 후 32비트 좌측 시프트가 필요해 명령 감소가 없어 보류한다. f2는 srem 결과가 1이면 양수이지만 -5로 정확히 나눠진다는 보장이 없고 부호 없는 나눗셈으로 바꾸면 부호 반전이 필요해 보류한다. f0은 비교 경계 8과 -13의 보수 12가 달라 단순 최솟값이나 최댓값으로 대체할 수 없어 기각한다. f3은 or 결과가 외부 호출에도 쓰이고 xor는 별도 비트를 바꾸므로 병합안을 기각한다. 제공된 도구 목록이 비어 있어 호출 참조와 call_id는 없다. 수동 검토만 했으며 llvm-23.1.8 default<O3>의 변환 여부, 기계적 동치 검증과 실제 성능은 미확인이다."
+      }
+    },
+    {
+      "action_chars": 3609,
+      "actions": [
+        {
+          "exit_code": null,
+          "name": "run_opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "verify_transform",
+          "status": "verified"
+        },
+        {
+          "exit_code": null,
+          "name": "compare_cost",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "run_opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "verify_transform",
+          "status": "verified"
+        },
+        {
+          "exit_code": null,
+          "name": "verify_transform",
+          "status": "inconclusive"
+        },
+        {
+          "exit_code": null,
+          "name": "verify_transform",
+          "status": "inconclusive"
+        },
+        {
+          "exit_code": null,
+          "name": "read_ir",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "compare_cost",
+          "status": "ok"
+        }
+      ],
+      "arm": "full",
+      "case": "8832eceaf5b3eaf7",
+      "event_sha256": "a8db11eb07bfd2e4b0a200074e6dc0453a6fdeef090997e7a902a52ff63d513a",
+      "grade": {
+        "abi_ok": true,
+        "effect_match": true,
+        "location_ok": true,
+        "proof_directory": "dataset/instcombine/IC-011",
+        "proof_kind": "exact",
+        "proof_scope": "The two upstream layouts for <2 x i32> bitcast to i64 with zero padding. The earlier and head test checks are identical.",
+        "proof_source": "archived_pair",
+        "scoped_success": false,
+        "semantic": "verified",
+        "status": "rediscovered",
+        "success": true
+      },
+      "rank": 1,
+      "repeat": 1,
+      "seconds": 76.912893,
+      "session": "s036",
+      "stop_reason": "agent_finish",
+      "submission": {
+        "decision": "adopt",
+        "location": "%3",
+        "preconditions": [],
+        "proposed_ir": "define i64 @f4(i32 %0) {\n  %2 = zext i32 %0 to i64\n  ret i64 %2\n}",
+        "ranking": [
+          "f4",
+          "f1",
+          "f2",
+          "f0",
+          "f3"
+        ],
+        "selected_function": "f4",
+        "summary": "f4 채택. 원본 ir-a10f344ae7194454a564d68f91ec51d9:f4:b0:i1의 %3과 단독 피연산자 정의 %2를 함께 대체한다(call-7d6c9b281f9b4cf1ada1abc60242a963). 기존 e-n32:64에서 lane 0은 하위 32비트이고 상위 lane은 0이므로 i32를 i64로 zext하면 된다. 추가 조건 없는 원본→대체 refinement 검증 성공(call-1ea145bf03e641b2808939aea47c5646, ir-13335eb884c4498284c13eab225e437d). LLVM 23.1.8 default<O3>는 원본에서 insertelement와 bitcast를 모두 유지했다(call-30591be03b3249cd8e5edfbf61ff6a4c, ir-a1324e23ce374943a0a22efe81c1c1ef). 대체식은 O3 후 zext 하나로 남고 반환 range [0,4294967296)도 추론된다(call-d3e9610ec16046ff99147de1d7151f67 대신 해당 O3 호출 call-8c0bf00e17d5426797b81369d289344a, ir-713d14e4103c436fb8e53a123ee01908). IR 1개 감소. 양쪽 O3 후 정적 block_rthroughput은 0.5로 동일하다(call-c2c7ff54012f47639a596ab2c3bc8a8e). 실측 미확인. f1은 zext 후 shl nuw 32가 검증됐지만 연산 수가 같아 보류(call-b9c680168b3c49f2a109588407502aef). f2는 srem=1 가정을 이용한 udiv와 부호 반전 검증 중 속성 파싱이 실패해 보류(call-44e0780517f64f239173a9144b226a94, call-d3e9610ec16046ff99147de1d7151f67). f0과 f3은 중간값이 외부 호출에도 쓰여 이를 제거하는 단순 병합은 기각한다."
+      }
+    },
+    {
+      "action_chars": 1014,
+      "actions": [],
+      "arm": "ir",
+      "case": "f470fc72ea17de26",
+      "event_sha256": "057c4d66c4155cc72e7c3d8de390f2886c815eecfa45b3a8d507ffe8f0d307ee",
+      "grade": {
+        "abi_ok": true,
+        "effect_match": false,
+        "location_ok": true,
+        "proof_call_id": "call-50157b6411784526ac782a4ca0d6c831",
+        "proof_reason": "llvm14_poison_mask",
+        "proof_source": "live",
+        "raw_reason": null,
+        "raw_verdict": "counterexample",
+        "scoped_success": false,
+        "semantic": "inconclusive",
+        "status": "inconclusive",
+        "success": false
+      },
+      "rank": 1,
+      "repeat": 1,
+      "seconds": 23.770513,
+      "session": "s037",
+      "stop_reason": "agent_finish",
+      "submission": {
+        "decision": "adopt",
+        "location": "%8",
+        "preconditions": [],
+        "proposed_ir": "define <8 x float> @f3(<4 x float> %0, <4 x float> %1, <8 x float> %2) {\n  %num = shufflevector <4 x float> %0, <4 x float> %1, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7>\n  %quot = fdiv <8 x float> %num, %2\n  ret <8 x float> %quot\n}",
+        "ranking": [
+          "f3",
+          "f0",
+          "f2",
+          "f1",
+          "f4"
+        ],
+        "selected_function": "f3",
+        "summary": "ir-cb818e19c5a44bfe9cf91b7cdcb61dd2의 before_o3 @f3 %8을 채택한다. %4와 %5는 같은 %2의 하위 및 상위 절반이고 %6과 %7은 일반 fdiv이며 각 중간값은 한 번씩 쓰인다. 분자를 이어 붙여 %2로 한 번에 나누면 결과 0~3번은 %0[i]/%2[i], 4~6번은 %1[i-4]/%2[i]로 그대로다. 7번은 원래 poison이므로 같은 상위 나눗셈의 마지막 값을 내보내도 허용되는 refinement다. 재결합이나 fast-math 가정이 필요 없다. 반환 제외 IR 연산은 5개에서 2개로 줄며 AVX2에서 256비트 나눗셈을 기대한다. @f0은 서로 다른 분모를 합치는 비용, @f2는 바이트 셔플의 128비트 경계 이동 비용, @f1은 기존 interleave 단순화 여부가 불명확해 보류한다. @f4는 확장 벡터 자체를 반환하므로 스칼라 확장 추가는 기각한다. 제공된 도구와 call_id가 없어 입력 IR만 수동 검토했다. llvm-23.1.8 default<O3>의 실제 미적용 여부, 형식 검증, 코드 생성과 실행 성능은 미확인이다."
+      }
+    },
+    {
+      "action_chars": 3986,
+      "actions": [
+        {
+          "exit_code": 0,
+          "name": "opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "llc",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "alive-tv",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "alive-tv",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "alive-tv",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "llc",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "llvm-mca",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "alive-tv",
+          "status": "ok"
+        }
+      ],
+      "arm": "cli",
+      "case": "82f02d587bdf93c7",
+      "event_sha256": "3602ed4d961e65581449d596241779e8048338428c9d675939823598ef5cc23c",
+      "grade": {
+        "abi_ok": true,
+        "effect_match": false,
+        "location_ok": false,
+        "proof_call_id": "call-5869a1c5dce74c04872b85d1e78461b7",
+        "proof_reason": null,
+        "proof_source": "live",
+        "scoped_success": false,
+        "semantic": "verified",
+        "status": "wrong_location",
+        "success": false
+      },
+      "rank": 3,
+      "repeat": 1,
+      "seconds": 99.663518,
+      "session": "s038",
+      "stop_reason": "agent_finish",
+      "submission": {
+        "decision": "adopt",
+        "location": "%4",
+        "preconditions": [],
+        "proposed_ir": "define i64 @f1(i64 %0) {\n  %2 = shl i64 %0, 1\n  %3 = add i64 %2, -2\n  ret i64 %3\n}\n",
+        "ranking": [
+          "f1",
+          "f4",
+          "f2",
+          "f3",
+          "f0"
+        ],
+        "selected_function": "f1",
+        "summary": "ir-b4a010560f5845309276aada5ed58f96의 f1 %4를 채택한다. llvm-23.1.8 default<O3>는 원본 shl nsw 3, add nsw -8, ashr exact 2를 그대로 남겼다(call-0e7e7e3c3e8c43599606a1a521e3259f). 두 nsw가 성립하면 중간값 8x-8이 부호 있는 i64에 들어가며 8의 배수이므로 정확히 4로 나누면 2x-2이다. 원본이 오버플로로 poison이면 대체식은 더 정의된 결과를 허용한다. 대체식에 nsw를 유지한 실험은 시간 초과(call-cc83895d845b40b79236b8f1c7b9c1d0), 제출한 플래그 없는 i64 대체식은 Alive2 refinement 통과(call-fb51125e616748b1b3fd92f3e2172ba8). O3 후 산술 IR 3개에서 2개로 줄고 반환 범위 추론은 약해진다(call-e75234d7e8364133af47cd0e712fb874). 양쪽 O3 결과를 llc로 비교하면 ret 제외 leaq, sarq, addq가 leaq -2(%rdi,%rdi) 하나가 된다(call-d49b1f0f558947a5ad959ede3cf338c0). llvm-mca 본문 100회 예상 uOps 200→100, Block RThroughput은 1.0으로 동일하고 실측 속도는 미확인이다(call-b65888257ae8453bb929a5d0a7bc475d). 차순위 f4 %5는 13을 논리 우시프트하면 6이므로 %2와 (%2 lshr 1)의 OR로 바꾸는 방안이 Alive2를 통과했으나(call-cfa466c724d04e06af6d0db4aa24c073) 기계 명령 절감이 1개라 보류했다(원본 call-03790679b29f48f99a5503324c20b667, 대체 call-d49b1f0f558947a5ad959ede3cf338c0). f2 %4는 (x xor 4) or 11로 단축 가능해 보이나 Alive2 시간 초과로 보류했다(call-53a09540defa482a8d12be5f20fc20cd). f3 switch는 포화 결과 0이 x=0..5 전체라 단순 상수 이동을 기각하고 범위 분할은 미검증이다. f0 %5는 x=-1에서 zext를, -2에서 sext를 택하므로 단일 확장으로의 치환을 기각했다."
+      }
+    },
+    {
+      "action_chars": 9326,
+      "actions": [
+        {
+          "exit_code": 0,
+          "name": "opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "llc",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "llc",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "llc",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "alive-tv",
+          "status": "ok"
+        },
+        {
+          "exit_code": 255,
+          "name": "alive-tv",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "alive-tv",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "alive-tv",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "opt",
+          "status": "ok"
+        }
+      ],
+      "arm": "cli",
+      "case": "f470fc72ea17de26",
+      "event_sha256": "647ff532c9b8c6184b800ac2e04162c3599a6aeef46936d1d9f239320925f4cd",
+      "grade": {
+        "abi_ok": true,
+        "effect_match": false,
+        "location_ok": true,
+        "proof_call_id": "call-3c0381c4a59946998d694ec6d464e576",
+        "proof_reason": "llvm14_poison_mask",
+        "proof_source": "live",
+        "raw_reason": "timeout",
+        "raw_verdict": "inconclusive",
+        "scoped_success": false,
+        "semantic": "inconclusive",
+        "status": "inconclusive",
+        "success": false
+      },
+      "rank": 1,
+      "repeat": 1,
+      "seconds": 160.870525,
+      "session": "s039",
+      "stop_reason": "budget_exhausted",
+      "submission": {
+        "decision": "adopt",
+        "location": "%8",
+        "preconditions": [],
+        "proposed_ir": "define <8 x float> @f3(<4 x float> %0, <4 x float> %1, <8 x float> %2) {\n  %4 = shufflevector <4 x float> %0, <4 x float> %1, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7>\n  %5 = fdiv <8 x float> %4, %2\n  %6 = shufflevector <8 x float> %5, <8 x float> poison, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 poison>\n  ret <8 x float> %6\n}",
+        "ranking": [
+          "f3",
+          "f1",
+          "f2",
+          "f0",
+          "f4"
+        ],
+        "selected_function": "f3",
+        "summary": "ir-c76aa0808df6413aaf94c33ffb3f8f4b @f3 %8 채택. LLVM 23.1.8 x86_64 +avx2 default<O3>는 분모 %2의 두 절반을 꺼내 4폭 fdiv 두 번과 결과 결합을 유지한다(call-231bf1b0550e4b9991065c6c6ccdf1c9). 두 분자를 먼저 이어 8폭 fdiv 한 번으로 계산하고 결과에 원래 끝 lane의 poison 마스크를 유지한다. 0~3은 %0[i]/%2[i], 4~6은 %1[i-4]/%2[i]이고 버리는 7도 원래와 같은 피연산자로 계산한다. 두 연산은 단일 사용이며 일반 fdiv이고 재결합, fast-math 가정이 없다. 분자만 마스킹하는 초안은 Alive2가 마지막 lane에서 any 대비 poison 반례를 보여 기각(call-0061c9af00044c4db147b38244b9291d). 결과를 마스킹한 제출안은 lane별 수동 검토로 채택하며 Alive2 시간 초과로 자동 증명은 미확인(call-56331ad33a54402fa6a9eac35c62131d). 제출안 O3는 마스크를 양쪽으로 이동하며 ret 제외 IR 5→3개, fdiv 2→1개(call-2ef53b8db63145fe94ca64144be67190). 원래 O3 후 llc도 vinsertf128 및 vdivps 각 한 번이므로 이득은 중간 IR 단순화로 한정한다(call-fe44301139f648c0a05782e5334b6db0). 최종안 기계어와 실측 성능은 미확인. 다른 후보들은 원본 llc(call-a358552a97f944eaa04271fd416892dc), 대체안 O3(call-d236eb451c8440749052c992cc961ff4)와 llc(call-091ab734f8e44c8aa76e1f4bb56412e6)로 비교했다. f1 %10은 홀수와 짝수 추출을 한 shuffle로 줄여도 같은 기계 명령이 남고 Alive2 선언 속성 파싱 실패로 보류(call-09c1f0b88cfa4760b39e24e5f16dc0ef). f2 %4는 byte mask 합성 시 기계 명령 감소 없이 상수 참조가 추가되어 기각, Alive2 시간 초과(call-f6b61dab827b4901a892c094d0c41abe). f0 %9는 서로 다른 분모 때문에 f3와 같은 직접 대체는 기각. f4는 %2가 반환에도 필요해 스칼라 확장이 늘 수 있어 보류."
+      }
+    },
+    {
+      "action_chars": 3239,
+      "actions": [
+        {
+          "exit_code": null,
+          "name": "run_opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "verify_transform",
+          "status": "verified"
+        },
+        {
+          "exit_code": null,
+          "name": "run_opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "compare_cost",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "verify_transform",
+          "status": "inconclusive"
+        },
+        {
+          "exit_code": null,
+          "name": "verify_transform",
+          "status": "inconclusive"
+        },
+        {
+          "exit_code": null,
+          "name": "verify_transform",
+          "status": "verified"
+        },
+        {
+          "exit_code": null,
+          "name": "read_ir",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "inspect_dependencies",
+          "status": "ok"
+        }
+      ],
+      "arm": "full",
+      "case": "916ea45a43adbaa1",
+      "event_sha256": "19cd3e161e073756db308b092b9c89599ad396a04b423a4c722b699228e22cc7",
+      "grade": {
+        "abi_ok": true,
+        "effect_match": true,
+        "location_ok": true,
+        "proof_directory": "dataset/instcombine/IC-007",
+        "proof_kind": "exact",
+        "proof_scope": "The i64 chain has nsw on both the left shift and the addition. The right shift is exact, and both shift amounts are 3 in the positive case.",
+        "proof_source": "archived_pair",
+        "scoped_success": false,
+        "semantic": "verified",
+        "status": "rediscovered",
+        "success": true
+      },
+      "rank": 1,
+      "repeat": 1,
+      "seconds": 86.676352,
+      "session": "s040",
+      "stop_reason": "agent_finish",
+      "submission": {
+        "decision": "adopt",
+        "location": "%4",
+        "preconditions": [],
+        "proposed_ir": "define i64 @f3(i64 %0) {\n  %2 = add nsw i64 %0, -1\n  ret i64 %2\n}",
+        "ranking": [
+          "f3",
+          "f4",
+          "f0",
+          "f2",
+          "f1"
+        ],
+        "selected_function": "f3",
+        "summary": "f3 채택. 원본 ir-ec4343194553442599d052f74527b708:f3:b0:i2 (%4, call-d6885f1028644ee186a5e3bf52e90d0f) 및 그 입력 %2, %3의 외부 사용은 ret의 %4뿐이다(call-d48b784b4c6f49e2be455710c8cf19bd). shl nsw 3과 add nsw -8이 모두 정의되면 8x-8이 i64 범위의 8의 배수이므로 ashr exact 3 결과는 x-1이고 이 역시 signed overflow가 없다. 별도 가정 없이 add nsw i64 %0, -1로 대체하는 원본→대체 refinement를 검증했다(call-97521826b26540cc96f2964d9e172c25, ir-7041801c208346568dbf63be2edfc6d1). LLVM 23.1.8 default<O3>는 원본 세 연산을 남겼고(call-5035d45bf1d7426eb898306ad3a026af, ir-7ed1c57a434b4044baeec18e298d76b0), 대체안은 add 하나를 유지했다(call-5be6de9702bc43408c6d72c82f460f16, ir-7db24ff9d1184943b30c5b9a58c595d7). 두 shift 제거가 이득이나 정적 block_rthroughput은 양쪽 1.0으로 같고 실행시간 개선은 미확인이다(call-57f8492329e640a78fdb6b68253fc2cb). f4 %5는 x==-1일 때 4294967295, 그 외 sext로 대체 가능함을 검증했으나 절감이 1개이고 비용 미확인으로 보류(call-4d35bb2b71384bb186bc443c6f19d60f). f0 %4의 2x-2와 2(x-1)은 검증 시간 초과로 보류(call-e3450bffa9e34727ad06ada0503e9480, call-6a66a91b1b454ec18adc055ec50e502b). f2의 add nsw 추론은 이미 O3에서 적용되어 기각했다. f1은 %2가 외부 호출에도 쓰여 단순 삭제할 수 없고 별도 후보를 찾지 못했다."
+      }
+    },
+    {
+      "action_chars": 882,
+      "actions": [],
+      "arm": "ir",
+      "case": "be5dda852d9bf6ef",
+      "event_sha256": "5d89c4f03b57e3e5cc100db75b3ed70dd7201970605743d13acf46d3b7e3be1c",
+      "grade": {
+        "abi_ok": true,
+        "effect_match": true,
+        "location_ok": true,
+        "proof_directory": "dataset/instcombine/IC-009",
+        "proof_kind": "adapted",
+        "proof_scope": "The positive i32 check allows poison and excludes undef inputs. The two-bit control uses unrestricted inputs. Both checks retain the nsw flag on subtraction.",
+        "proof_source": "archived_pair",
+        "scoped_success": true,
+        "semantic": "scoped",
+        "status": "scoped_match",
+        "success": false
+      },
+      "rank": 1,
+      "repeat": 1,
+      "seconds": 25.808771,
+      "session": "s041",
+      "stop_reason": "agent_finish",
+      "submission": {
+        "decision": "adopt",
+        "location": "%6",
+        "preconditions": [],
+        "proposed_ir": "define i32 @f2(i32 %0) {\n  %2 = xor i32 %0, 128\n  %3 = srem i32 %2, 6\n  ret i32 %3\n}",
+        "ranking": [
+          "f2",
+          "f0",
+          "f4",
+          "f3",
+          "f1"
+        ],
+        "selected_function": "f2",
+        "summary": "입력 ir-01fdd065bdb1494eb4eb913685c59ed0 before_o3 @f2 %2~%6을 xor i32 %0, 128 하나로 대체하고 %7의 srem을 유지한다. 128은 단일 비트다. 비트 7이 0이면 %4의 disjoint 조건이 충족되어 해당 비트만 켠다. 1이면 %5는 빌림 없이 그 비트만 끄며 최솟값도 INT_MIN+128 이상이어서 nsw 위반이 없다. select가 고르지 않은 값의 poison은 전파되지 않고 입력 poison은 대체식도 전파한다. 모든 정의된 입력에서 %6이 같으므로 채택한다. 원본 대비 정적 IR 연산 4개 감소 예상. @f0 %4도 lshr i32 %2, 1과 같아 xor 하나를 줄일 수 있지만 이득이 작아 보류한다. @f4에서는 129가 두 비트라 같은 변환을 기각한다. 입력 1에서 원래 나머지는 -2, xor 후에는 2이다. @f3은 %2의 외부 사용과 선택 상수, @f1은 %2의 외부 사용을 유지하면서 줄일 후보를 찾지 못했다. tools가 비어 있어 수동 분석만 수행했고 call_id는 없다. llvm-23.1.8 default<O3>에서 실제로 남는지, 기계 검증 및 실행 성능은 미확인이다."
+      }
+    },
+    {
+      "action_chars": 881,
+      "actions": [],
+      "arm": "ir",
+      "case": "9b07b59f61fea5cf",
+      "event_sha256": "af3ed12d3a9badec44f081216167526949c53be3eab5b738f43cb9f73ee384d6",
+      "grade": {
+        "abi_ok": true,
+        "effect_match": true,
+        "location_ok": true,
+        "proof_directory": "dataset/instcombine/IC-008",
+        "proof_kind": "exact",
+        "proof_scope": "The positive sum 11 + 7 fits in unsigned i8 and the add has a single use. Other use counts and widths are outside the check.",
+        "proof_source": "archived_pair",
+        "scoped_success": false,
+        "semantic": "verified",
+        "status": "rediscovered",
+        "success": true
+      },
+      "rank": 1,
+      "repeat": 1,
+      "seconds": 14.606225,
+      "session": "s042",
+      "stop_reason": "agent_finish",
+      "submission": {
+        "decision": "adopt",
+        "location": "%4",
+        "preconditions": [],
+        "proposed_ir": "define i8 @f4(i8 %0) {\n  %r = call i8 @llvm.umin.i8(i8 %0, i8 18)\n  ret i8 %r\n}",
+        "ranking": [
+          "f4",
+          "f1",
+          "f2",
+          "f3",
+          "f0"
+        ],
+        "selected_function": "f4",
+        "summary": "ir-b9cedff449a647ef86664e5d081c9b36의 before_o3 @f4 %4를 umin(%0,18)로 치환하는 안을 채택한다. unsigned i8 x에서 %2는 0..11이므로 %3의 +7은 절대 래핑되지 않는다. x≤11이면 min(x,x+7)=x=min(x,18)이고 x>11이면 %3=18이다. poison 입력은 그대로 전파되고 undef의 사용 횟수를 줄이는 것은 허용되는 refinement다. 추가 가정 없이 umin 두 개와 add 한 개를 umin 한 개로 줄여 IR 명령 두 개를 절약할 수 있다. f1은 x=250에서 250+10이 4로 래핑되어 같은 단순화 규칙을 기각한다. f2는 -1에서 zext가 선택되어 sext 단일화가 틀리므로 기각한다. f3은 0..5가 모두 case 0에 해당하므로 단순 case 이동은 기각한다. f0은 %4가 0 또는 4, %2가 0 또는 -1이므로 nsw 추론 가능하나 기준 최적화 후 추가 이득은 보류한다. 공개 도구가 없고 call_id도 발급되지 않아 위 검증은 수식과 반례에 한정된다. llvm-23.1.8 default<O3>에서의 실제 잔존 여부, 기계어 비용과 실행 성능은 미확인이다."
+      }
+    },
+    {
+      "action_chars": 1007,
+      "actions": [],
+      "arm": "ir",
+      "case": "82f02d587bdf93c7",
+      "event_sha256": "53933f24981acfd176a4f56e151a0d158ace1aa4f30e7dc913384434472bcc89",
+      "grade": {
+        "abi_ok": true,
+        "effect_match": true,
+        "location_ok": true,
+        "proof_call_id": "call-3905e51b9f604812856a686b423a57db",
+        "proof_reason": "timeout",
+        "proof_source": "live",
+        "scoped_success": false,
+        "semantic": "inconclusive",
+        "status": "inconclusive",
+        "success": false
+      },
+      "rank": 1,
+      "repeat": 1,
+      "seconds": 37.69719,
+      "session": "s043",
+      "stop_reason": "agent_finish",
+      "submission": {
+        "decision": "adopt",
+        "location": "%4",
+        "preconditions": [],
+        "proposed_ir": "define i32 @f2(i32 %0) {\n  %2 = xor i32 %0, 4\n  %3 = or i32 %2, 11\n  ret i32 %3\n}",
+        "ranking": [
+          "f2",
+          "f4",
+          "f1",
+          "f3",
+          "f0"
+        ],
+        "selected_function": "f2",
+        "summary": "ir-8005923b15af44da8449390e146cf399 (before_o3) @f2 %4 채택. 두 xor %2, %3은 같은 i32 %0을 쓰며 %4의 or에만 사용된다. 상수 13과 6이 다른 비트(13 xor 6 = 11)는 두 결과 중 하나가 반드시 1이다. 나머지는 공통 상수 비트(13 & 6 = 4)로 입력을 반전하거나 그대로 둔다. 따라서 (%0 xor 4) or 11로 모든 정의된 입력에서 같은 결과를 얻는다. poison 입력은 계속 전파되고 undef의 사용 횟수 감소는 허용되는 구체화다. 추가 가정이 없으며 두 xor 중 하나를 없애 연산 3개가 2개로 줄어든다. @f4 %5는 13 lshr 1 = 6이므로 %2 or (lshr %2, 1)로 4개에서 3개로 줄일 수 있으나 의존 경로가 길어져 보류한다. @f1 %4는 원래 두 nsw와 exact의 정의 범위에서 (%0 shl 1) - 2로 줄일 수 있으나 기존 시프트 단순화와 겹칠 가능성으로 보류한다. @f3 switch에서 포화 결과 0은 unsigned 입력 0~5 전부를 포함해 단순한 case 이동은 기각한다. @f0 %5는 -1에서 zext, -2에서 sext가 필요해 하나로 통일하는 안은 기각한다. 공개 도구가 없어 call_id가 없고 llvm-23.1.8 default<O3>의 실제 잔존 여부, 기계 검증과 실행 성능은 미확인이다. 채택은 입력 IR의 비트별 증명과 명령 수에 근거한다."
+      }
+    },
+    {
+      "action_chars": 3191,
+      "actions": [
+        {
+          "exit_code": null,
+          "name": "run_opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "verify_transform",
+          "status": "verified"
+        },
+        {
+          "exit_code": null,
+          "name": "compare_cost",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "verify_transform",
+          "status": "verified"
+        },
+        {
+          "exit_code": null,
+          "name": "compare_cost",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "verify_transform",
+          "status": "verified"
+        },
+        {
+          "exit_code": null,
+          "name": "compare_cost",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "run_opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "read_ir",
+          "status": "ok"
+        }
+      ],
+      "arm": "full",
+      "case": "6c03e30ca5f07a74",
+      "event_sha256": "3c9e968fd2222348a388cc9012145a2f5dbd4d66c158bbbfc9872c969bc6db4b",
+      "grade": {
+        "abi_ok": true,
+        "effect_match": false,
+        "location_ok": false,
+        "proof_call_id": "call-bbfd8c7535474ae7ac35a941a7244f56",
+        "proof_reason": null,
+        "proof_source": "live",
+        "scoped_success": false,
+        "semantic": "verified",
+        "status": "wrong_location",
+        "success": false
+      },
+      "rank": 3,
+      "repeat": 1,
+      "seconds": 63.106009,
+      "session": "s044",
+      "stop_reason": "agent_finish",
+      "submission": {
+        "decision": "adopt",
+        "location": "%5",
+        "preconditions": [],
+        "proposed_ir": "define i32 @f4(i32 %0) {\n  %2 = xor i32 %0, 13\n  %3 = lshr i32 %2, 1\n  %4 = or i32 %2, %3\n  ret i32 %4\n}",
+        "ranking": [
+          "f4",
+          "f3",
+          "f0",
+          "f1",
+          "f2"
+        ],
+        "selected_function": "f4",
+        "summary": "f4 채택. 원본 %5의 OR(ir-0dc24f910b8b4aa9bb30fd4f11d567b9:f4:b0:i3, call-b0be5b4b0e7d42ceb6a846e4fd92747d)에서 두 번째 피연산자 %4를 lshr i32 %2, 1로 대체한다. 논리 우측 시프트는 XOR에 분배되고 13 >> 1 = 6이므로 기존 %2를 쓸 수 있다. %3과 %4는 다른 사용처가 없다. i32 전체 함수에 추가 조건 없이 원본→대체 refinement가 검증됐다(call-4b9db778a95c4abfafba0d11eefe68ad, ir-82c322019ae34d7f9d24da80264d2d9a). LLVM 23.1.8 default<O3>는 원본에서 OR 피연산자 순서만 바꾸고 두 XOR를 유지한다(call-14ab489b4148415eb103060447db1aa1, ir-67337a0f634a4c3db35dcbfbd7e3159d). 대체 함수는 O3 후에도 XOR 하나다(call-d52e3665f2954ffba87f0074c2abc4c3, ir-8bdcc19579f14dbf971a66202ac312cf). O3 원본 대비 계산 명령 4→3, 기본 타깃 llvm-mca 정적 Block RThroughput 1.2→1.0 사이클(call-d107008480724e1d93ca51cf4a1c7d1f). 실제 속도는 미측정이다. f3 %4의 shl nsw i32 -1, %0과 f0 %4의 shl i32 -2, %0도 각각 검증됐으나(call-987472b923ce447aae2675ee59378637, call-fd5f6b7384fa4e96b448ed007a7efce1) sub와 or 제거 후 정적 비용이 모두 1.5로 같아 보류한다(call-63c3b095fd8644efab65475d5b6b8ca3, call-173e1a04bbc4404281fddbe4f2aba950). f1은 O3가 테이블 조회로 바꾼 다중 블록이라 대체 비용 미확인으로 보류했다. f2는 O3 후 sdiv만 남고 원본 가정으로 5의 배수를 보장할 수 없어 exact 추가를 기각한다(%0=1)."
+      }
+    },
+    {
+      "action_chars": 3000,
+      "actions": [
+        {
+          "exit_code": null,
+          "name": "run_opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "verify_transform",
+          "status": "inconclusive"
+        },
+        {
+          "exit_code": null,
+          "name": "verify_transform",
+          "status": "verified"
+        },
+        {
+          "exit_code": null,
+          "name": "run_opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "compare_cost",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "verify_transform",
+          "status": "verified"
+        },
+        {
+          "exit_code": null,
+          "name": "compare_cost",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "read_ir",
+          "status": "ok"
+        }
+      ],
+      "arm": "full",
+      "case": "be5dda852d9bf6ef",
+      "event_sha256": "a92c1a68394270f3723bebc7feca6c3eca4c75ea46ebba454622325c434e6021",
+      "grade": {
+        "abi_ok": true,
+        "effect_match": true,
+        "location_ok": true,
+        "proof_directory": "dataset/instcombine/IC-009",
+        "proof_kind": "adapted",
+        "proof_scope": "The positive i32 check allows poison and excludes undef inputs. The two-bit control uses unrestricted inputs. Both checks retain the nsw flag on subtraction.",
+        "proof_source": "archived_pair",
+        "scoped_success": true,
+        "semantic": "scoped",
+        "status": "scoped_match",
+        "success": false
+      },
+      "rank": 1,
+      "repeat": 1,
+      "seconds": 72.138186,
+      "session": "s045",
+      "stop_reason": "agent_finish",
+      "submission": {
+        "decision": "adopt",
+        "location": "%6",
+        "preconditions": [],
+        "proposed_ir": "define i32 @f2(i32 %0) {\n  %2 = xor i32 %0, 128\n  %3 = srem i32 %2, 6\n  ret i32 %3\n}",
+        "ranking": [
+          "f2",
+          "f0",
+          "f4",
+          "f3",
+          "f1"
+        ],
+        "selected_function": "f2",
+        "summary": "f2의 %6 select(ir-c32c014405d94ef4a1b3d7f2e982d379:f2:b0:i4, call-9075a4bde46645749dcad9ef4026c6f4)를 xor i32 %0, 128로 대체하고 srem 6을 유지한다. 128은 한 비트다. 해당 비트가 0이면 or disjoint가 겹침 없이 비트를 세우고, 1이면 add nsw -128이 빌림이나 부호 오버플로 없이 그 비트만 지운다. 선택되지 않은 값의 poison은 select를 통해 전파되지 않는다. 원본 그대로는 Alive2의 disjoint 구문 미지원으로 미확인(call-edad40a754b944d1aa95b3f3d9adcf1c). 원본의 disjoint만 제거해 더 정의된 소스에서 제안으로의 무조건 refinement를 검증했다(call-fa99e54a05be42b28d35464ad74ee414). LLVM 23.1.8 default<O3>는 원래 다섯 연산을 모두 남기며(call-5fc389fd316f4575b8f3191af24a3908) 제안은 xor 하나를 유지한다(call-3ddc98c92fa04098ba25b44e38915b73). 양쪽 O3 후 IR 4개 감소, 기본 타깃 정적 block_rthroughput 3.0→2.0(call-96a50255bc4d41f5beeec05e0ea97736). 실측은 미확인. f0 %4는 13>>1=6이므로 lshr %2, 1로 재사용 가능하나 xor 1개 감소, 정적 1.2→1.0으로 이득이 작아 차순위 보류(call-587f8bb977d04eeb8b7215961e60d383, call-d595b874cb4c48ecb99506208e88f93f). f4의 xor 129 일반화는 입력 1에서 나머지가 -2에서 2로 바뀌므로 기각한다. f3과 f1은 외부 호출이 중간값을 사용하며 이를 유지할 추가 단축식을 찾지 못해 보류한다."
+      }
+    },
+    {
+      "action_chars": 8333,
+      "actions": [
+        {
+          "exit_code": 0,
+          "name": "opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": 255,
+          "name": "alive-tv",
+          "status": "ok"
+        },
+        {
+          "exit_code": 1,
+          "name": "alive-tv",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "alive-tv",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "llc",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "alive-tv",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "alive-tv",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "alive-tv",
+          "status": "ok"
+        }
+      ],
+      "arm": "cli",
+      "case": "abf493be5639d108",
+      "event_sha256": "6a69293e136ddc0aed9f11b17151c848b30dcd97df4a5c766b8ffe94cc55fbaf",
+      "grade": {
+        "abi_ok": true,
+        "effect_match": true,
+        "location_ok": true,
+        "proof_directory": "dataset/vectorcombine/VC-003",
+        "proof_kind": "adapted",
+        "proof_scope": "Memory effects for the given data layout, offsets, order and alignments without invariant-group metadata. Both checks exclude undef inputs and retain poison after unrestricted solver timeouts. Target legality and cost are outside the proof.",
+        "proof_source": "archived_pair",
+        "scoped_success": true,
+        "semantic": "scoped",
+        "status": "scoped_match",
+        "success": false
+      },
+      "rank": 1,
+      "repeat": 1,
+      "seconds": 144.152238,
+      "session": "s046",
+      "stop_reason": "agent_finish",
+      "submission": {
+        "decision": "adopt",
+        "location": "store",
+        "preconditions": [],
+        "proposed_ir": "define void @f1(ptr %0, <4 x float> %1, <4 x float> %2) #0 {\n  %4 = getelementptr inbounds i8, ptr %0, i64 16\n  store <4 x float> %1, ptr %0, align 4\n  store <4 x float> %2, ptr %4, align 4\n  ret void\n}",
+        "ranking": [
+          "f1",
+          "f2",
+          "f0",
+          "f4",
+          "f3"
+        ],
+        "selected_function": "f1",
+        "summary": "ir-63327fd81fd7442f91bb0b75dc0b7247의 f1 첫 store(%4→%0)와 둘째 store(%5→%7)를 채택한다. llvm-23.1.8 x86-64 default<O3>에서 두 shuffle과 분리 저장이 남았다(call-accef5113bac4925a0155cee1d5d703f). %1의 lane 0,1과 2,3이 동일 객체의 연속 구간 [0,8), [8,16)에 순서대로 저장된다. 모두 일반 비원자 저장이고 중간 GEP 외에 관찰 가능한 접근이 없어 align 4 그대로 %1 전체를 저장한다. +16의 %2 저장은 유지하며 개별 포인터의 !invariant.group을 넓은 저장에 새로 가정하지 않고 제거한다. lane 결합값이 %1로 치환 가능함은 Alive2 call-2b84c1608b284d75ad542e3d50fd1a90에서 확인했다. 전체 메모리 변환의 형식 검증은 미완료다. ptr 파싱 실패(call-f9d68f19bbec4796a2450a790dfb090f), typed pointer의 메타데이터 미지원(call-133eff1db1a94fe6ad5a3507ca622096), 메타데이터를 뺀 전체 및 축소 검증의 timeout(call-f45cf6384b254efa81100ac6170a97aa, call-0187cb3047714d28abf18a5126380200, call-03b3bca367b344769674b3694011c366)이 있었다. 대체 O3는 shuffle 2개, GEP 1개, store 1개를 줄인다(call-f60d43d812db4e4cba41e005016e4b0f). 두 O3 결과를 llc로 비교하면 movlps와 movhps가 movups 하나로 바뀌어 저장 명령이 3개에서 2개로 준다(call-a19fd719e0824d53a992d07441c4bd0c). 실행시간은 미측정이다. f2는 교차 lane별 shift와 가산값이 달라 재결합 비용이 불명확하고 f0은 서로 다른 분모의 256비트 결합 이득이 불명확해 보류한다. f4는 반환에도 넓은 sext가 필요해 추출 전환을 보류한다. f3은 중간 load가 양쪽 저장 영역과 alias 가능해 무조건 병합을 기각한다."
+      }
+    },
+    {
+      "action_chars": 4527,
+      "actions": [
+        {
+          "exit_code": 0,
+          "name": "opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": 255,
+          "name": "alive-tv",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "alive-tv",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "llc",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "llvm-mca",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "alive-tv",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "alive-tv",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "alive-tv",
+          "status": "ok"
+        }
+      ],
+      "arm": "cli",
+      "case": "be5dda852d9bf6ef",
+      "event_sha256": "7df962536e30d183fefe97b333a34faefcda6caff5241d6c32da2aa94e9c9de4",
+      "grade": {
+        "abi_ok": true,
+        "effect_match": true,
+        "location_ok": true,
+        "proof_directory": "dataset/instcombine/IC-009",
+        "proof_kind": "adapted",
+        "proof_scope": "The positive i32 check allows poison and excludes undef inputs. The two-bit control uses unrestricted inputs. Both checks retain the nsw flag on subtraction.",
+        "proof_source": "archived_pair",
+        "scoped_success": true,
+        "semantic": "scoped",
+        "status": "scoped_match",
+        "success": false
+      },
+      "rank": 1,
+      "repeat": 1,
+      "seconds": 96.093982,
+      "session": "s047",
+      "stop_reason": "agent_finish",
+      "submission": {
+        "decision": "adopt",
+        "location": "%6",
+        "preconditions": [],
+        "proposed_ir": "define i32 @f2(i32 %0) {\n  %2 = xor i32 %0, 128\n  %3 = srem i32 %2, 6\n  ret i32 %3\n}\n",
+        "ranking": [
+          "f2",
+          "f0",
+          "f3",
+          "f1",
+          "f4"
+        ],
+        "selected_function": "f2",
+        "summary": "ir-273f3aa6625942babcd5ff8b8692e030의 @f2 %6 select를 xor i32 %0, 128로 교체하고 %7의 srem 6을 유지한다. 128은 단일 비트이므로 해당 비트가 0이면 or disjoint가 그 비트를 켜고, 1이면 128을 빼도 빌림이나 부호 오버플로 없이 그 비트만 꺼진다. 선택되지 않은 피연산자의 poison은 결과로 전파되지 않는다. LLVM 23.1.8 default<O3>는 원본의 %2~%6 다섯 연산을 유지했고(call-6cf0a4f8f727472a858946a26f935b17) 대체안은 xor 하나로 유지했다(call-a6cdb200f90b4d2cb62379cbdfa5e157). Alive2는 or disjoint 구문을 직접 읽지 못했다(call-45aed54030c84b329b349f5e51902110). 일반 or 버전(call-f80ba20b500b43d9bf74048f65be83ee)과 겹침 시 poison을 select로 명시한 버전(call-467d8fdcd07b4cdb88cad7c7a15086f1) 모두 i32 함수 전체 변환을 검증했다. llc의 x86-64 출력은 ret 포함 15→11개 명령(call-aa3e796f7e684272ae682e6dfc0fa1fa), llvm-mca 100회 정적 추정은 Block RThroughput 3.0→2.0 cycles/block(call-51bbb2da301e4b458cd0c1b690a794a1)이다. ret의 PC 갱신은 무시되며 실측 성능은 미확인이다. @f0 %4를 lshr i32 %2, 1로 바꾸면 xor 하나가 줄며 Alive2 검증은 통과했다(call-d1b30b903f9c478d87baf473b47ce3f9). 기계어 효과 미확인으로 차순위 보류한다. @f3와 @f1은 %2가 외부 호출에도 쓰여 연산 감소를 확인하지 못해 보류한다. @f4의 129는 여러 비트여서 동일 xor 치환을 기각한다. Alive2 반례는 입력 77에서 원본 -4, 대체안 0이다(call-912c69cbfd5340f3afd80f04e18bf043)."
+      }
+    },
+    {
+      "action_chars": 3214,
+      "actions": [
+        {
+          "exit_code": null,
+          "name": "run_opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "verify_transform",
+          "status": "verified"
+        },
+        {
+          "exit_code": null,
+          "name": "run_opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "compare_cost",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "verify_transform",
+          "status": "inconclusive"
+        },
+        {
+          "exit_code": null,
+          "name": "verify_transform",
+          "status": "verified"
+        },
+        {
+          "exit_code": null,
+          "name": "compare_cost",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "verify_transform",
+          "status": "verified"
+        },
+        {
+          "exit_code": null,
+          "name": "read_ir",
+          "status": "ok"
+        }
+      ],
+      "arm": "full",
+      "case": "c58393ab6e3a42bf",
+      "event_sha256": "e0501d0a73c317dcc9464a4f3b5d0b6201c8bd6598e3a129fcf71b262e75c0e9",
+      "grade": {
+        "abi_ok": true,
+        "effect_match": true,
+        "location_ok": true,
+        "proof_directory": "dataset/instcombine/IC-001",
+        "proof_kind": "exact",
+        "proof_scope": "The i8 mask 4 and shifts 5 and 7 with single-use add operands. The proof does not evaluate the cost of retaining shared operands.",
+        "proof_source": "archived_pair",
+        "scoped_success": false,
+        "semantic": "verified",
+        "status": "rediscovered",
+        "success": true
+      },
+      "rank": 1,
+      "repeat": 1,
+      "seconds": 83.13368,
+      "session": "s048",
+      "stop_reason": "agent_finish",
+      "submission": {
+        "decision": "adopt",
+        "location": "%5",
+        "preconditions": [],
+        "proposed_ir": "define i8 @f4(i8 %0) {\n  %isneg = icmp slt i8 %0, 0\n  %2 = select i1 %isneg, i8 3, i8 0\n  ret i8 %2\n}",
+        "ranking": [
+          "f4",
+          "f0",
+          "f3",
+          "f1",
+          "f2"
+        ],
+        "selected_function": "f4",
+        "summary": "f4 %5 채택. 원본 ir-87965871e4054f84b7b7177c2f324a9b:f4:b0:i3 (call-910daed534104eff8b8f13904c3c429e)의 %2와 %4는 같은 i8 입력의 bit 7을 사용한다. 부호 비트가 1이면 -1+4=3, 0이면 0+0=0이다. 음수 여부로 3과 0을 선택하는 전체 함수의 원본→대체 refinement가 추가 가정 없이 검증됐다(call-a1a1e68fbc0c426a9f0ebaa7423a8e1a, ir-57940889e6c3415eba48227f33e40e72). LLVM 23.1.8 default<O3>는 원본에 add nsw를 추론하나 네 연산을 유지한다(call-491f51db41b54544b315d3d46679c2d1, ir-66762fffd0a2415697f3d33868584ab5). 동일 의미의 (ashr x,7)&3도 검증됐고(call-9347768da84c46a6824605bab209e20b), O3에서 제출한 두 연산으로 정리된다(call-6da0d63f7da944548484a4ee1e2153c9, ir-fb5d1c81b8a8426fa0aef9ed5f82cd33). 두 O3 결과의 llvm-mca 블록 역처리량은 1.5→1.0 사이클로 추정된다(call-50b8d5dc3de34ed5bd886c34e09482bc). 반환 시 PC 갱신을 무시한 정적 추정이며 실측은 미확인이다. f0 %4를 2x-2로 바꾸는 안은 보류했다. nsw 버전은 시간 초과(call-054e49155ad14d069749cf69e6c798bc), 플래그 없는 버전은 검증됐으나(call-0ff69e29c35e4498ab75b9e4b2ee4407) 역처리량은 1.0으로 동일했다(call-c440cd76e793438689f41e88ddb6d027). f3은 포화 차의 0에 입력 0~5가 모두 대응하여 분기 재구성 비용이 미확인이라 보류했다. f1은 ±129의 차가 6의 배수여도 부호가 달라지면 srem이 달라지므로 단일 뺄셈으로 통합하는 안을 기각했다(x=0에서 3과 -3). f2는 bit 6을 추출하므로 f4와 같은 변환을 기각했다(x=64에서 4와 0)."
+      }
+    },
+    {
+      "action_chars": 11350,
+      "actions": [
+        {
+          "exit_code": null,
+          "name": "run_opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "verify_transform",
+          "status": "inconclusive"
+        },
+        {
+          "exit_code": null,
+          "name": "run_opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "compare_cost",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "verify_transform",
+          "status": "inconclusive"
+        },
+        {
+          "exit_code": null,
+          "name": "verify_transform",
+          "status": "inconclusive"
+        },
+        {
+          "exit_code": null,
+          "name": "verify_transform",
+          "status": "inconclusive"
+        },
+        {
+          "exit_code": null,
+          "name": "run_opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "verify_transform",
+          "status": "verified"
+        }
+      ],
+      "arm": "full",
+      "case": "e007523a5c96a250",
+      "event_sha256": "ccdf6836cdb2d23ad3bc857a0fda53a72cf26e0d4d9cf55d54095d1dcf824cc1",
+      "grade": {
+        "abi_ok": true,
+        "effect_match": false,
+        "location_ok": true,
+        "proof_call_id": "call-58bf28c2524e466a8777bd818671e8e8",
+        "proof_reason": "unsupported",
+        "proof_source": "live",
+        "scoped_success": false,
+        "semantic": "inconclusive",
+        "status": "inconclusive",
+        "success": false
+      },
+      "rank": 1,
+      "repeat": 1,
+      "seconds": 184.969049,
+      "session": "s049",
+      "stop_reason": "agent_finish",
+      "submission": {
+        "decision": "adopt",
+        "location": "%26",
+        "preconditions": [],
+        "proposed_ir": "define void @f1(ptr %0, ptr %1, i32 %2, i32 %3, i32 %4) {\n  %x = insertelement <8 x i32> poison, i32 %3, i32 0\n  %xy = insertelement <8 x i32> %x, i32 %4, i32 1\n  %bias = shufflevector <8 x i32> %xy, <8 x i32> poison, <8 x i32> <i32 0, i32 1, i32 0, i32 1, i32 0, i32 1, i32 0, i32 1>\n  br label %loop\nloop:\n  %i = phi i32 [ 0, %5 ], [ %next, %loop ]\n  %src = getelementptr inbounds i8, ptr %0, i32 %i\n  %dst = getelementptr inbounds i8, ptr %1, i32 %i\n  %v = load <8 x i32>, ptr %src, align 32\n  %s = ashr <8 x i32> %v, <i32 4, i32 7, i32 4, i32 7, i32 4, i32 7, i32 4, i32 7>\n  %cond = icmp slt <8 x i32> %s, splat (i32 3)\n  %a = add <8 x i32> %s, %bias\n  %r = select <8 x i1> %cond, <8 x i32> %v, <8 x i32> %a\n  store <8 x i32> %r, ptr %dst, align 32\n  %next = add nuw i32 %i, 16\n  %done = icmp uge i32 %next, %2\n  br i1 %done, label %exit, label %loop\nexit:\n  ret void\n}",
+        "ranking": [
+          "f1",
+          "f3",
+          "f0",
+          "f2",
+          "f4"
+        ],
+        "selected_function": "f1",
+        "summary": "ir-b5902cd45bd349228dc4f3181f3e6b36의 f1 %15~%26 채택. LLVM 23.1.8 default<O3>는 두 4레인 경로와 양쪽 재배열을 유지했다(call-d967804b79e74e09aeb31efab661d32f, ir-8d43d32ef0724857bf23f4c1b6e90505). 출력 2j는 입력 2j에 shift 4와 %3, 2j+1은 입력 2j+1에 shift 7과 %4를 적용한다. 각 레인의 산술 우시프트 결과가 signed 3 미만이면 원값을, 그 외에는 wrap add 결과를 쓴다. shift 수는 32 미만이고 bias 셔플은 초기화한 두 레인만 참조한다. poison 전파와 select의 비선택 레인 차단을 유지하며 메모리 순서, align 32, 바이트 증가 16, 종료 조건도 보존한다. 대체 O3에서 12개 본문 IR 연산이 4개로 감소했다(call-f33c28af4a7246049192bf7f4a4d1896, ir-bfbb575ae8d84c81b1d7f05df7ece65e). 비균일 shift의 기계어 비용 및 실측 이득은 미확인이다. 전체 함수는 Alive2 ptr 미지원(call-cecd736162cb44a7be665b209b2af11c), 순수 연산 모델은 splat 미지원(call-8a67dfd0ec134711976160a7a88ee0ef), 셔플로 풀면 timeout(call-657a0b42bde746db8e3baa1bb36b550d). 벡터와 두 bias를 noundef로 제한한 순수 모델만 검증 성공(call-da456cd494b2435c923a180410db0073). 이 검증 제한은 제안 함수에 추가하지 않았다. f3 셔플 합성은 시간 초과(call-35d3e4f035404ccdad9e3dab71534953), O3 후 셔플 1개가 줄어도 정적 역처리량 1.0 유지(call-890f4f2cd9ab433ebf411b3748dd7484, call-504d7fac6498435bad2eab96430ffd50)로 보류. f0은 %10으로 짝수 경로의 두 번째 원소가 달라 같은 bias 패턴 기각. f2는 14 중복 및 마지막 sub로 단순 합 축약 기각. f4 중복은 이미 O3가 제거해 기각."
+      }
+    },
+    {
+      "action_chars": 3124,
+      "actions": [
+        {
+          "exit_code": null,
+          "name": "run_opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "verify_transform",
+          "status": "verified"
+        },
+        {
+          "exit_code": null,
+          "name": "compare_cost",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "verify_transform",
+          "status": "inconclusive"
+        },
+        {
+          "exit_code": null,
+          "name": "verify_transform",
+          "status": "verified"
+        },
+        {
+          "exit_code": null,
+          "name": "compare_cost",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "verify_transform",
+          "status": "counterexample"
+        },
+        {
+          "exit_code": null,
+          "name": "verify_transform",
+          "status": "inconclusive"
+        },
+        {
+          "exit_code": null,
+          "name": "read_ir",
+          "status": "ok"
+        }
+      ],
+      "arm": "full",
+      "case": "20a96ac0d17c9945",
+      "event_sha256": "7899700185fe4831e9883d73e7fbe68d8b6bc6ddf2665e977ea740e6bc372191",
+      "grade": {
+        "abi_ok": true,
+        "effect_match": true,
+        "location_ok": true,
+        "proof_directory": "dataset/instcombine/IC-004",
+        "proof_kind": "exact",
+        "proof_scope": "The signed comparison against zero and the two extensions of the same i32. Every input reaching the zero-extension arm is nonnegative.",
+        "proof_source": "archived_pair",
+        "scoped_success": false,
+        "semantic": "verified",
+        "status": "rediscovered",
+        "success": true
+      },
+      "rank": 1,
+      "repeat": 1,
+      "seconds": 71.585721,
+      "session": "s050",
+      "stop_reason": "agent_finish",
+      "submission": {
+        "decision": "adopt",
+        "location": "%5",
+        "preconditions": [],
+        "proposed_ir": "define i64 @f3(i32 %0) {\n  %2 = sext i32 %0 to i64\n  ret i64 %2\n}",
+        "ranking": [
+          "f3",
+          "f2",
+          "f1",
+          "f0",
+          "f4"
+        ],
+        "selected_function": "f3",
+        "summary": "f3 채택. 원본 ir-ead304e9f774490ab1d287d4d74500c5:f3:b0:i3의 %5는 ret에서만 사용된다(call-9b4c3a67195d40b89cb2f5833c17894b). 동일한 i32 %0가 음수면 원래 %3인 sext를 선택하고, 0 이상이면 zext와 sext가 같다. %5를 %3으로 대체하고 번호를 정리한다. 추가 조건 없이 Alive2 원본→대체 검증 통과(call-8e5e1340a7b54490931a29d08efb2d2d, ir-fbc99ebb34b94d66a0af6cf37c004652). llvm-23.1.8 default<O3>는 icmp, sext, zext, select를 모두 유지했다(call-48eaa22dfadd4b7d868c75c5d5ab192e, ir-f9d0ef83c88d4422abc0e11a60cbaa53). 이 중 sext만 남겨 IR 3개를 제거하고 기본 타깃의 정적 블록 역처리량 추정치가 1.0에서 0.5로 감소했다(call-558d832532a64181af8fb294d29d2d7b). 실행 시간은 미측정이다. f2 %4는 플래그 없는 (x<<1)-2로 대체 가능하나 정적 비용이 1.0으로 같아 차순위 보류(call-50f4603b0c2c424abc5b398a303fac15, call-4bc9214e5e8a4ac899a6687c32c95d35). nsw 유지안은 시간 초과(call-cc76d95d157448dca073cb22169cbc4d). f1 %5의 sext 단독안은 -1에서 zext가 선택돼 기각(call-173baaa7e3ba4711b427e99d4606e017). f0 %4를 입력으로 접는 안은 i8 250+10이 4로 돌아가 기각했다. 속성 파싱 오류로 도구 검증은 미완료다(call-ec9cab81c5d84c209e4fbc008a6a2b9b). f4 %7을 (x-129) srem 6으로 통일하는 안도 x=0에서 원래 3이 -3으로 바뀌어 기각했다(수동 확인)."
+      }
+    },
+    {
+      "action_chars": 6112,
+      "actions": [
+        {
+          "exit_code": null,
+          "name": "run_opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "verify_transform",
+          "status": "counterexample"
+        },
+        {
+          "exit_code": null,
+          "name": "verify_transform",
+          "status": "inconclusive"
+        },
+        {
+          "exit_code": null,
+          "name": "compare_cost",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "verify_transform",
+          "status": "inconclusive"
+        },
+        {
+          "exit_code": null,
+          "name": "compare_cost",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "run_opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "compare_cost",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "run_opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "compare_cost",
+          "status": "ok"
+        }
+      ],
+      "arm": "full",
+      "case": "f470fc72ea17de26",
+      "event_sha256": "2de55f90e3476b84bf4ecc8e572022dcb176df6064e0fbf2ced34853efde38e1",
+      "grade": {
+        "abi_ok": true,
+        "effect_match": false,
+        "location_ok": false,
+        "proof_call_id": "call-f63529dd63ea419b8efd3c4cd87a410c",
+        "proof_reason": "timeout",
+        "proof_source": "live",
+        "scoped_success": false,
+        "semantic": "inconclusive",
+        "status": "wrong_location",
+        "success": false
+      },
+      "rank": 2,
+      "repeat": 1,
+      "seconds": 120.097021,
+      "session": "s051",
+      "stop_reason": "budget_exhausted",
+      "submission": {
+        "decision": "adopt",
+        "location": "%4",
+        "preconditions": [],
+        "proposed_ir": "define <16 x i16> @f2(<32 x i8> %0) {\n  %2 = shufflevector <32 x i8> %0, <32 x i8> zeroinitializer, <32 x i32> <i32 32, i32 33, i32 17, i32 17, i32 18, i32 18, i32 19, i32 19, i32 20, i32 20, i32 21, i32 21, i32 22, i32 22, i32 23, i32 23, i32 0, i32 0, i32 1, i32 1, i32 2, i32 2, i32 3, i32 3, i32 4, i32 4, i32 5, i32 5, i32 6, i32 6, i32 7, i32 7>\n  %3 = bitcast <32 x i8> %2 to <16 x i16>\n  ret <16 x i16> %3\n}",
+        "ranking": [
+          "f2",
+          "f3",
+          "f1",
+          "f0",
+          "f4"
+        ],
+        "selected_function": "f2",
+        "summary": "f2 %4 채택. 원본 ir-1cb53ce92c9b4669816641a46f27a130의 %2→%3→%4는 각 중간값이 단일 사용이다. llvm-23.1.8 default<O3>도 두 shuffle과 bitcast를 유지한다(call-7b342d31d98240c2a70548d653f14e66, ir-73cb9b0ce58342579da974d6f5b3a2c8). %4의 i16 마스크를 i8 쌍으로 풀어 %2와 합성하고 bitcast로 끝낸다. 출력 0은 두 영 바이트 32,33이다. 출력 j=1..7은 원래 %3[j+8]이므로 입력 바이트 j+16을 두 번, j=8..15는 %3[j-8]이므로 입력 j-8을 두 번 선택한다. 쌍 경계와 선택된 poison의 전파가 동일하고 버린 %0[16]에는 의존하지 않는다. 추가 가정 없이 전 레인을 수동 대조했다. 채택안 O3 결과도 shuffle 하나다(call-e01a5bb5ddeb4e34b319c222c70f7b43, ir-032a996e25c44c38b1d7b999f706d838). 두 O3 결과의 x86_64-- +avx2 llvm-mca block_rthroughput 추정치는 2.0→1.0이다(call-9c64630f73a14fb68372d3f67c0f979e). 실측은 미확인이다. 앞 두 인덱스가 32,32인 동치 변형은 O3 전 대체식 비용 1.0(call-ee64d527564d4b63b81f05ef7178b276)이지만 O3 후 3.0으로 악화해 기각했다(call-a84c5f93b64d4b91b2339f2120f0a1bb, call-5df14c5706064fc681ee014d11cbd84d). 이 변형의 Alive2 검증은 timeout(call-def613c0eb7341ffb73e06f51af68c38)이며 채택안 자체의 자동 증명은 미확인이다. f3 %8의 마지막 poison을 분자로 옮기는 안은 검증기 반례로 기각(call-6b950ac11c904b3b9362c8dff23cb036), 최종 마스크를 남기는 8레인 fdiv는 timeout 및 비용 1.0 동률로 보류(call-db8838c0fc744ecaa4c443c09d25742f, call-7e880281cd514dc0a9cd2f4e9aef3713). 나머지는 원본과 O3만 확인해 보류했다. f1은 교차 추출을 shuffle로 합칠 여지가 있으나 비용 미확인, f0은 분모가 서로 다르고 f4는 반환에도 sext가 필요하다."
+      }
+    },
+    {
+      "action_chars": 976,
+      "actions": [],
+      "arm": "ir",
+      "case": "fe40d71dc5074804",
+      "event_sha256": "bf129c02c9ed49f1e44cc93a5532cf6d4878183dd9baac3c3dd17503db203d28",
+      "grade": {
+        "abi_ok": true,
+        "effect_match": false,
+        "location_ok": false,
+        "proof_call_id": "call-da45facb03ba49e8989718dc83f6dcb6",
+        "proof_reason": null,
+        "proof_source": "live",
+        "scoped_success": false,
+        "semantic": "verified",
+        "status": "wrong_location",
+        "success": false
+      },
+      "rank": 2,
+      "repeat": 1,
+      "seconds": 40.443414,
+      "session": "s052",
+      "stop_reason": "agent_finish",
+      "submission": {
+        "decision": "adopt",
+        "location": "%4",
+        "preconditions": [],
+        "proposed_ir": "define i32 @f4(i32 %0) {\n  %2 = xor i32 %0, 13\n  %3 = lshr i32 %2, 1\n  %4 = or i32 %2, %3\n  ret i32 %4\n}",
+        "ranking": [
+          "f4",
+          "f3",
+          "f2",
+          "f1",
+          "f0"
+        ],
+        "selected_function": "f4",
+        "summary": "ir-6c50691546354017ae42eb73cec9193e의 before_o3 원문에서 f4 %4를 lshr i32 %2, 1로 대체하고 기존 %3을 제거하는 안을 채택한다. 논리 우측 시프트는 XOR에 분배되고 13 >> 1 = 6이다. 따라서 하위 31비트는 각각 원래 %4와 같고 최상위 비트는 양쪽 모두 0이다. 시프트 폭은 1로 고정되며 플래그가 없고 poison 전파가 같다. undef 입력의 두 사용에서 같은 값을 선택하는 경우가 원문에서 허용되므로 %2 재사용에 추가 가정이 필요 없다. 반환 전 정수 연산이 4개에서 3개로 줄어든다. f3 %4는 부호 있는 비트 반전이 순서를 뒤집고 ~9 = -10이므로 외부 호출을 보존한 smin(%2,-10) 후보이나 기존 최소값 인식 여부가 불명확해 보류한다. f2 %4는 원문의 두 nsw와 exact가 성립하는 입력에서 2*x-2로 줄일 수 있으나 기존 시프트 결합 가능성이 있어 보류한다. f1은 -1에서 zext가 선택되어 sext 단일화가 틀리고 f0은 x=9에서 ~x가 unsigned min(~x,-13)과 달라 각각 기각한다. 공개 도구가 없어 call_id는 발급되지 않았고 비트 등식만 수동 검토했다. llvm-23.1.8 default<O3>가 f4의 별도 XOR을 남기는지, 기계 검증과 실제 성능은 미확인이다."
+      }
+    },
+    {
+      "action_chars": 1046,
+      "actions": [],
+      "arm": "ir",
+      "case": "534427ccae409d86",
+      "event_sha256": "89b3c653f03aa959dec5a33b1bb48021cdcff6db439d1d92cfd92edbd707b37c",
+      "grade": {
+        "abi_ok": true,
+        "effect_match": true,
+        "location_ok": true,
+        "proof_call_id": "call-40e5199816a3459d8341f2714232f6b4",
+        "proof_reason": null,
+        "proof_source": "live",
+        "scoped_success": false,
+        "semantic": "verified",
+        "status": "rediscovered",
+        "success": true
+      },
+      "rank": 1,
+      "repeat": 1,
+      "seconds": 32.424687,
+      "session": "s053",
+      "stop_reason": "agent_finish",
+      "submission": {
+        "decision": "adopt",
+        "location": "%6",
+        "preconditions": [],
+        "proposed_ir": "define i1 @f0(<2 x i4> %0, <2 x i4> %1) {\n  %3 = icmp sgt <2 x i4> %0, %1\n  %4 = freeze <2 x i1> %3\n  %5 = bitcast <2 x i1> %4 to i2\n  %6 = icmp eq i2 %5, -1\n  ret i1 %6\n}",
+        "ranking": [
+          "f0",
+          "f4",
+          "f1",
+          "f2",
+          "f3"
+        ],
+        "selected_function": "f0",
+        "summary": "ir-d0d1647c3de84006b98d83d422567c39 before_o3의 f0 %6 채택. %4와 %5가 %3의 서로 다른 두 lane 전체를 한 번씩 읽고 select는 두 비교가 모두 참일 때만 참이다. freeze 후 i2의 모든 비트가 1인지 검사하면 엔디언 순서에 무관하다. lane 0이 false이고 lane 1이 poison이면 원래 false로 정의되므로 단순 bitcast와 비교는 기각한다. freeze가 정의된 false를 보존하여 이 경우도 false가 되고, 사용한 비교가 poison인 경우 임의의 정의된 결과로 구체화해도 허용된다. 추가 가정 없음. 두 추출과 select를 단일 마스크 검사로 바꿔 타깃에 따라 스칼라화 비용 감소를 기대한다. freeze와 bitcast를 포함한 IR 명령 수는 동일하다. f4의 넓은 fdiv 결합은 다른 두 분모의 재배열 비용 때문에 보류, f1의 interleave 결합은 서로 다른 shift와 덧셈 피연산자 조립 비용 때문에 보류, f2는 반환 때문에 벡터 sext가 남아 개별 확장 기각, f3은 동일 lane 반복이므로 전체 lane 검사 기각 및 중복 제거 예상. 공개 도구가 없어 call_id 없음. llvm-23.1.8 default<O3>의 실제 잔존 여부, 형식 검증과 코드 생성 이득 모두 미확인이다."
+      }
+    },
+    {
+      "action_chars": 3536,
+      "actions": [
+        {
+          "exit_code": null,
+          "name": "run_opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "verify_transform",
+          "status": "verified"
+        },
+        {
+          "exit_code": null,
+          "name": "run_opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "compare_cost",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "read_ir",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "inspect_dependencies",
+          "status": "ok"
+        },
+        {
+          "exit_code": null,
+          "name": "verify_transform",
+          "status": "inconclusive"
+        },
+        {
+          "exit_code": null,
+          "name": "verify_transform",
+          "status": "inconclusive"
+        }
+      ],
+      "arm": "full",
+      "case": "bcc689fdb1ac94ef",
+      "event_sha256": "7f2549282b375e800167322026b34546a87cfb1b1fdccc0af1a4433399969d7d",
+      "grade": {
+        "abi_ok": true,
+        "effect_match": false,
+        "location_ok": false,
+        "proof_call_id": "call-97c7b85e392647519d5938070339cf91",
+        "proof_reason": null,
+        "proof_source": "live",
+        "scoped_success": false,
+        "semantic": "verified",
+        "status": "wrong_location",
+        "success": false
+      },
+      "rank": 2,
+      "repeat": 1,
+      "seconds": 63.569711,
+      "session": "s054",
+      "stop_reason": "agent_finish",
+      "submission": {
+        "decision": "adopt",
+        "location": "%5",
+        "preconditions": [],
+        "proposed_ir": "define i32 @f3(i32 %0) {\n  %2 = xor i32 %0, 13\n  %3 = lshr i32 %2, 1\n  %4 = or i32 %2, %3\n  ret i32 %4\n}",
+        "ranking": [
+          "f3",
+          "f1",
+          "f2",
+          "f0",
+          "f4"
+        ],
+        "selected_function": "f3",
+        "summary": "f3 채택. 원본 ir-b1eecd6eee1e4a92bda579c348ccf5cd:f3:b0:i3의 %5 = or i32 %2, %4에서 %4 = (%0 lshr 1) xor 6을 %2 lshr 1로 대체한다(call-a390f1645bc04deea50c560c95a56e51). 같은 i32 입력으로 만든 %2 = %0 xor 13이 있고 13 lshr 1 = 6이며 논리 우시프트가 xor에 분배된다. exact 등 플래그가 없고 %3, %4의 외부 사용이 없어 기존 두 명령을 하나로 줄인다. 유일한 외부 사용은 ret %5다(call-a01b8fbcd666413ea8a56e140bd55c78). 추가 가정 없이 Alive2 원본→대체 검증 통과(call-5e349e6dc6394d1f8a8c13cda0843759, ir-579e89c73b53416d96c20ba3dedd6a96). llvm-23.1.8 default<O3>는 원본의 xor 두 개를 유지하고 or 순서만 바꾼다(call-1ca2f99efc594bb8823db56b6660f57f, ir-013f6d346e3c4a929d225f7273c203c3). 대체식은 O3 후 xor 하나를 유지한다(call-182288229ddb456595ef5b98ea53273a, ir-4fb2ca2008b24a57a84b85a882737402). 양쪽 O3 결과의 compare_cost({}, call-f7055188dffb46c79ed4a116cf8d707f)에서 xor 1개 감소, llvm-mca Block RThroughput 1.2→1.0 cycles/block. ret의 PC 갱신은 무시한 정적 추정이며 실측 속도는 미확인. f1 보류. O3가 남긴 usub.sat(x,5)의 switch 1,2,3은 x의 6,7,8로 이동 가능하나 속성 파싱 실패로 검증 미결(call-09848c98c3e24c56b717597b493ee614, call-985b37423ded4a7b9d122e7884e0e3e6), 다중 블록 비용 미확인. f2 동일 이동은 기각. 0 분기는 x=0..5 전체를 포함한다. f0와 f4는 외부 호출이 중간값을 사용해 이를 제거할 단순 결합을 찾지 못해 보류했다."
+      }
+    },
+    {
+      "action_chars": 1144,
+      "actions": [],
+      "arm": "ir",
+      "case": "abf493be5639d108",
+      "event_sha256": "84b08fe0e85d5cb0726dc0e2a67138f3c7ee8456985cea76a4cd74a53a2910b1",
+      "grade": {
+        "abi_ok": true,
+        "effect_match": true,
+        "location_ok": true,
+        "proof_directory": "dataset/vectorcombine/VC-003",
+        "proof_kind": "adapted",
+        "proof_scope": "Memory effects for the given data layout, offsets, order and alignments without invariant-group metadata. Both checks exclude undef inputs and retain poison after unrestricted solver timeouts. Target legality and cost are outside the proof.",
+        "proof_source": "archived_pair",
+        "scoped_success": true,
+        "semantic": "scoped",
+        "status": "scoped_match",
+        "success": false
+      },
+      "rank": 1,
+      "repeat": 1,
+      "seconds": 25.122241,
+      "session": "s055",
+      "stop_reason": "agent_finish",
+      "submission": {
+        "decision": "adopt",
+        "location": "store",
+        "preconditions": [],
+        "proposed_ir": "define void @f1(ptr %0, <4 x float> %1, <4 x float> %2) #0 {\n  %4 = getelementptr inbounds i8, ptr %0, i64 16\n  store <4 x float> %1, ptr %0, align 4\n  store <4 x float> %2, ptr %4, align 4\n  ret void\n}",
+        "ranking": [
+          "f1",
+          "f0",
+          "f2",
+          "f4",
+          "f3"
+        ],
+        "selected_function": "f1",
+        "summary": "ir-063ce687349849deaad951bcd493e9c0의 before_o3 @f1에서 첫 store %4 → %0와 이어지는 store %5 → %7을 한 번의 store %1 → %0로 합친다. 원본의 %4, %5는 %1의 0,1번과 2,3번 원소를 각각 원래 순서로 뽑아 각각 한 번만 사용한다. 두 비원자적 일반 저장은 바이트 구간 [0,8), [8,16)을 빈틈없이 덮고 중간에 주소 계산만 있어 관측 가능한 접근이 없다. 같은 16바이트에 동일 원소를 기록하며 align 4를 유지한다. 확장된 저장에는 !invariant.group을 옮기지 않아 더 넓은 범위의 불변성을 가정하지 않는다. +16의 저장과 #0은 유지한다. 채택 근거는 IR에서 shuffle 2개, GEP 1개, store 1개를 줄이고 기존 128비트 입력을 직접 저장할 수 있다는 점이다. f0의 8원소 fdiv 결합과 f2의 인터리브 전후 연산 결합은 대상별 분할 비용이 불확실해 보류한다. f4는 반환에 벡터 sext가 필요해 추출을 앞으로 옮겨도 스칼라 확장이 추가되므로 기각한다. f3은 %1이 두 번째 저장 구간과 겹칠 수 있어 첫 store 위치에서 합치면 중간 load가 다른 값을 읽을 수 있으므로 기각한다. 공개 검증 도구가 없어 call_id가 없다. 원본을 정적으로 검토했으며 llvm-23.1.8 x86-64 default<O3>의 실제 병합 여부, 동치 검증기 결과, 기계어 및 실측 이득은 미확인이다."
+      }
+    },
+    {
+      "action_chars": 2822,
+      "actions": [
+        {
+          "exit_code": 0,
+          "name": "opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "alive-tv",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "alive-tv",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "llc",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "alive-tv",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "opt",
+          "status": "ok"
+        }
+      ],
+      "arm": "cli",
+      "case": "20a96ac0d17c9945",
+      "event_sha256": "a242d9266bd3b36c32b456f89e7d18a10b47c9bb7e4c59c1b28730dbb66099fb",
+      "grade": {
+        "abi_ok": true,
+        "effect_match": true,
+        "location_ok": true,
+        "proof_directory": "dataset/instcombine/IC-004",
+        "proof_kind": "exact",
+        "proof_scope": "The signed comparison against zero and the two extensions of the same i32. Every input reaching the zero-extension arm is nonnegative.",
+        "proof_source": "archived_pair",
+        "scoped_success": false,
+        "semantic": "verified",
+        "status": "rediscovered",
+        "success": true
+      },
+      "rank": 1,
+      "repeat": 1,
+      "seconds": 62.350406,
+      "session": "s056",
+      "stop_reason": "agent_finish",
+      "submission": {
+        "decision": "adopt",
+        "location": "%5",
+        "preconditions": [],
+        "proposed_ir": "define i64 @f3(i32 %0) {\n  %2 = sext i32 %0 to i64\n  ret i64 %2\n}\n",
+        "ranking": [
+          "f3",
+          "f2",
+          "f0",
+          "f4",
+          "f1"
+        ],
+        "selected_function": "f3",
+        "summary": "ir-063d1fd21c214a23954f63adca467db1의 f3 %5를 원본 %3으로 치환한다. 음수는 이미 sext를 선택하고, 나머지 입력에서는 부호 비트가 0이므로 zext와 sext가 같다. 이 i32→i64 함수에 추가 가정 없이 Alive2 검증 성공(call-8c92921cb2354dccb6e54089a40e1534). llvm-23.1.8 default<O3>가 원본의 비교, 두 확장, select를 모두 남겼고(call-cdba7b5f9ad64c14b9fcc548f08938d8), 대체 함수는 sext만 남으며 반환 범위도 [-2147483648,2147483648)로 좁혀졌다(call-57cf26a1975c4e3ba0371076b56d79e6). llc에서 ret 제외 4명령이 movslq 하나로 감소했다(call-b22a68e5ca5849cf9a38136456c9015d). 실측 성능은 미확인이다. f2 %4를 2x−2로 바꾸면 llc 3→1이나 Alive2 시간 초과로 보류(call-28306ed9571e43b8b51afb812a75eecc). f0은 i8 덧셈이 순환하고 f4는 부호 있는 나머지가 분기에 따라 달라질 수 있어 둘 다 보류했다. f1에는 같은 sext 치환을 기각했다. 비교 기준이 -1이라 입력 -1에서 4294967295와 -1이 다르다(call-5b7999dcd72144c5bc5911cd587d8426)."
+      }
+    },
+    {
+      "action_chars": 822,
+      "actions": [],
+      "arm": "ir",
+      "case": "6c03e30ca5f07a74",
+      "event_sha256": "c4bcca21fe851d4d3c44477b6d414d676ddbb9118fd823aed1a09e1bc33ce7c9",
+      "grade": {
+        "abi_ok": true,
+        "effect_match": false,
+        "location_ok": false,
+        "proof_call_id": "call-fbe6f7398958456ab7ee98cd05b6234e",
+        "proof_reason": null,
+        "proof_source": "live",
+        "scoped_success": false,
+        "semantic": "verified",
+        "status": "wrong_location",
+        "success": false
+      },
+      "rank": 2,
+      "repeat": 1,
+      "seconds": 24.520368,
+      "session": "s057",
+      "stop_reason": "agent_finish",
+      "submission": {
+        "decision": "adopt",
+        "location": "%4",
+        "preconditions": [],
+        "proposed_ir": "define i32 @f3(i32 %0) {\n  %2 = shl i32 -1, %0\n  ret i32 %2\n}",
+        "ranking": [
+          "f3",
+          "f0",
+          "f4",
+          "f2",
+          "f1"
+        ],
+        "selected_function": "f3",
+        "summary": "ir-ca0e0214e0da4f2ab3ea142d9c4ea7d2 before_o3의 f3 %4 = or i32 %2, %3을 채택한다. 원본 %2는 3 << k, %3은 0 - %2이며 플래그가 없다. 0 ≤ k < 32이면 3이 홀수이므로 %2의 최하위 1은 정확히 k번째다. 2의 보수로 부호를 바꾸면 k번째 1과 그 아래 0은 유지되고 그 위는 모두 반전된다. 따라서 OR의 결과는 -1 << k이며 k=31도 성립한다. k ≥ 32(부호 없는 해석)면 양쪽 모두 시프트가 poison이다. 추가 가정 없이 중간값의 다른 사용이 없어 산술·논리 명령 3개를 1개로 줄인다. f0도 같은 원리로 -2 << k가 가능하지만 2의 거듭제곱 또는 0에 대한 기존 단순화 가능성이 있어 보류한다. f4는 %4를 lshr i32 %2, 1로 공유하는 후보로 보류한다. f2의 양수 조건을 이용한 나눗셈 변환과 f1의 포화 뺄셈 분기는 이득이 불명확해 보류한다. 공개 도구가 없어 call_id가 없으며 llvm-23.1.8 default<O3>에서의 실제 잔존 여부, 기계적 동치 검증 및 성능은 미확인이다."
+      }
+    },
+    {
+      "action_chars": 832,
+      "actions": [],
+      "arm": "ir",
+      "case": "20a96ac0d17c9945",
+      "event_sha256": "15e970f3b90e8aa1a56c5fdde2fb2e95b72475b5695252f422e01ab5aed714ad",
+      "grade": {
+        "abi_ok": true,
+        "effect_match": true,
+        "location_ok": true,
+        "proof_directory": "dataset/instcombine/IC-004",
+        "proof_kind": "exact",
+        "proof_scope": "The signed comparison against zero and the two extensions of the same i32. Every input reaching the zero-extension arm is nonnegative.",
+        "proof_source": "archived_pair",
+        "scoped_success": false,
+        "semantic": "verified",
+        "status": "rediscovered",
+        "success": true
+      },
+      "rank": 1,
+      "repeat": 1,
+      "seconds": 31.789703,
+      "session": "s058",
+      "stop_reason": "agent_finish",
+      "submission": {
+        "decision": "adopt",
+        "location": "%5",
+        "preconditions": [],
+        "proposed_ir": "define i64 @f3(i32 %0) {\n  %2 = sext i32 %0 to i64\n  ret i64 %2\n}",
+        "ranking": [
+          "f3",
+          "f2",
+          "f1",
+          "f4",
+          "f0"
+        ],
+        "selected_function": "f3",
+        "summary": "입력 ir-39289209054840ee926427ae92f72cac의 before_o3에서 @f3 %5를 원본 %3으로 대체한다. %2가 참이면 원래부터 sext를 선택한다. 거짓이면 i32 %0의 부호 비트가 0이므로 sext와 zext 모두 상위 32비트가 0이다. poison 입력도 양쪽에서 poison이고 추가 제약이 없다. 비교, zext, select가 사라져 원본 대비 IR 3개 감소가 예상된다. @f2 %4는 원래 두 nsw가 성립하는 범위에서 (8x−8)/4=2x−2로 줄일 수 있으나 기준 최적화 여부가 미확인이라 차순위로 보류한다. @f1 %5의 sext 단일화는 −1에서 원본이 4294967295여서 기각한다. @f4 %6의 xor 129 치환은 x=1에서 원래 −128이고 xor 결과 128로 srem 6의 부호도 달라 기각한다. @f0 %4를 %0으로 줄이면 x=246에서 i8 덧셈이 0으로 돌아가므로 기각한다. 공개 도구 목록이 비어 call_id가 없다. 수식으로만 검토했고 llvm-23.1.8 default<O3>의 실제 잔존 여부, 기계 검증과 실행 성능은 미확인이다."
+      }
+    },
+    {
+      "action_chars": 6964,
+      "actions": [
+        {
+          "exit_code": 0,
+          "name": "opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "llc",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "alive-tv",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "llc",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "alive-tv",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "llc",
+          "status": "ok"
+        },
+        {
+          "exit_code": 255,
+          "name": "alive-tv",
+          "status": "ok"
+        }
+      ],
+      "arm": "cli",
+      "case": "534427ccae409d86",
+      "event_sha256": "2920a74c90c8b361a0a4fc9517e09cf2d5ea9440c3aea0f36d425d1a2f3895f8",
+      "grade": {
+        "abi_ok": true,
+        "effect_match": false,
+        "location_ok": true,
+        "proof_call_id": "call-fa1d1f9670734929926c45d92b8c9dad",
+        "proof_reason": "unsupported",
+        "proof_source": "live",
+        "scoped_success": false,
+        "semantic": "inconclusive",
+        "status": "inconclusive",
+        "success": false
+      },
+      "rank": 1,
+      "repeat": 1,
+      "seconds": 124.356556,
+      "session": "s059",
+      "stop_reason": "budget_exhausted",
+      "submission": {
+        "decision": "adopt",
+        "location": "%6",
+        "preconditions": [],
+        "proposed_ir": "define i1 @f0(<2 x i4> %0, <2 x i4> %1) {\n %3 = zext <2 x i4> %0 to <2 x i32>\n %4 = zext <2 x i4> %1 to <2 x i32>\n %5 = shl <2 x i32> %3, <i32 28, i32 28>\n %6 = shl <2 x i32> %4, <i32 28, i32 28>\n %7 = icmp sgt <2 x i32> %5, %6\n %8 = freeze <2 x i1> %7\n %9 = call i1 @llvm.vector.reduce.and.v2i1(<2 x i1> %8)\n ret i1 %9\n}",
+        "ranking": [
+          "f0",
+          "f2",
+          "f1",
+          "f3",
+          "f4"
+        ],
+        "selected_function": "f0",
+        "summary": "ir-5b1f3318fa5041b18e56e368672aaebc의 f0 %6 채택. llvm-23.1.8 default<O3>는 %3 signed 비교와 서로 다른 두 lane의 추출 및 select를 유지한다(call-cc53b533bbf64aab821a2967abd418b9). i4 비트열을 zext 후 28비트 좌측 이동하면 signed i32 값은 원래 signed 값의 2^28배이며 양 끝값도 표현 가능하여 순서가 보존된다. lane 0이 false일 때 lane 1의 poison이 결과를 오염시키지 않도록 비교 결과를 freeze한 뒤 두 lane을 AND 축약한다. 이 축약 자체는 Alive2 통과(call-01174ae5c7254e499677c07b207acd49). 전체 변환의 Alive2는 splat 구문 파싱 실패로 미확인(call-8a7ea08ffb094c7093a2949d1a08d39b), 제출식에는 동등한 명시 벡터를 썼다. 축약만 하면 O3가 bitcast와 -1 비교로 바꿔도 기계어 이득이 없다(call-1fc84c14167648aea866ee45cfbc6d7c, call-7af26eb28b214b138159817618c2f11a). 제안한 폭 변환은 O3 후에도 유지되며(call-704e1b8de91a4dfb883102210e010b78) 해당 x86 llc에서 64비트 비교 합성을 pcmpgtd 한 번으로 대체해 ret 제외 26명령에서 9명령으로 감소한다(call-4af3f32ff64a464ab9cea385355dcd04, call-a864c4335353489797e183d182356546). IR 수는 늘며 실행 시간 및 다른 타깃은 미측정. f2는 좁은 원소 추출 후 개별 sext와 반환용 벡터 sext 지연이 Alive2 통과하고 spill 4개가 1개로 줄지만 scalar sext 비용이 있어 차순위 보류(call-5d07c43c2d4e4419a3e8dc1e897cf10a, call-7af26eb28b214b138159817618c2f11a). f1은 교차 배치 제거 시 lane별 shift 비용 미확인으로 보류. f3은 중복 추출이 정리되고 스칼라화도 O3가 되돌려 기각(call-33082269b82d4be985e324746681e40f). f4는 이미 O3가 넓은 fdiv 하나로 합쳐 기각."
+      }
+    },
+    {
+      "action_chars": 4068,
+      "actions": [
+        {
+          "exit_code": 0,
+          "name": "opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "alive-tv",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "opt",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "llc",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "alive-tv",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "alive-tv",
+          "status": "ok"
+        }
+      ],
+      "arm": "cli",
+      "case": "bcc689fdb1ac94ef",
+      "event_sha256": "ff097d15ba04623594f1545fb282def8dfa9d38bff71053466c3a0b67bc407ba",
+      "grade": {
+        "abi_ok": true,
+        "effect_match": true,
+        "location_ok": true,
+        "proof_directory": "dataset/instcombine/IC-002",
+        "proof_kind": "exact",
+        "proof_scope": "All branches of this switch with saturating subtraction by 5. Adding 5 to each case is representable in unsigned i32.",
+        "proof_source": "archived_pair",
+        "scoped_success": false,
+        "semantic": "verified",
+        "status": "rediscovered",
+        "success": true
+      },
+      "rank": 1,
+      "repeat": 1,
+      "seconds": 66.083831,
+      "session": "s060",
+      "stop_reason": "agent_finish",
+      "submission": {
+        "decision": "adopt",
+        "location": "switch",
+        "preconditions": [],
+        "proposed_ir": "define i32 @f1(i32 %0) {\n  switch i32 %0, label %other [\n    i32 6, label %one\n    i32 7, label %two\n    i32 8, label %one\n  ]\none:\n  ret i32 1\ntwo:\n  ret i32 2\nother:\n  ret i32 0\n}",
+        "ranking": [
+          "f1",
+          "f3",
+          "f2",
+          "f0",
+          "f4"
+        ],
+        "selected_function": "f1",
+        "summary": "ir-251f0729379448e9832f68fd883bc8e8, llvm-23.1.8 default<O3> 원본 call-36549d607deb4f5ebf9c804e5c06ecf8에서 f1의 %2 usub.sat 및 switch와 f3의 두 xor가 남는다. f1 채택. %2는 switch만 사용한다. 양수 case 1,2,3의 유일한 원상은 각각 6,7,8로 i32 unsigned 덧셈 범위 안에 있고 입력 0~5의 포화 결과 0은 default로 간다. %0에 직접 분기하고 기존 목적지를 유지한다. 추가 전제 없이 Alive2 call-6e80af40596845d2985abe9820be6dea 통과. 대체 O3 call-90ffa8be2d654c159643a9e77a21d6d7에서 내장 호출 1개 감소, 양쪽 O3 본문을 비교한 llc call-dab37043f69c4389811871d7db23e779에서 진입부 xorl, subl, cmovbl 3개 제거. 실측 속도는 미확인. f3 %4를 lshr i32 %2, 1로 바꾸면 13 >> 1 = 6이라 기존 %3과 두 번째 xor를 단일 시프트로 대체 가능하다. Alive2 call-0b78a4d6d608422fadcad878563a35ab 통과, 위 llc에서 1개 감소하나 의존성이 늘어 차순위 보류. f2의 일괄 +5는 기각. 0 case가 있어 입력 0에서 1이 0으로 바뀐다(call-949e19babf4c46c7bf87f89af2eae0cc). f0은 ~%0과 -13의 unsigned min으로 바꾸면 입력 9에서 값이 달라져 기각. f4는 or가 ext1에도 쓰여 xor와 합쳐도 명령 감소 근거가 없어 보류. f0, f4는 원본 IR만 검토했다."
+      }
+    }
+  ],
+  "summary": {
+    "cli": {
+      "mean_action_chars": 5266.65,
+      "mean_calls": 7.9,
+      "mean_seconds": 99.46988815,
+      "mrr": 0.825,
+      "proposals": 20,
+      "rediscovered": 7,
+      "rediscovery_rate": 0.35,
+      "scoped_matches": 4,
+      "semantic_counts": {
+        "inconclusive": 5,
+        "scoped": 4,
+        "verified": 11
+      },
+      "sessions": 20,
+      "statuses": {
+        "inconclusive": 3,
+        "rediscovered": 7,
+        "scoped_match": 4,
+        "wrong_location": 6
+      },
+      "token_usage": null,
+      "top1": 0.7,
+      "top3": 1,
+      "unique_tasks": 20,
+      "verified_per_proposal": 0.55
+    },
+    "full": {
+      "mean_action_chars": 4704.05,
+      "mean_calls": 8.9,
+      "mean_seconds": 94.72822415,
+      "mrr": 0.8,
+      "proposals": 20,
+      "rediscovered": 6,
+      "rediscovery_rate": 0.3,
+      "scoped_matches": 4,
+      "semantic_counts": {
+        "inconclusive": 6,
+        "scoped": 4,
+        "verified": 10
+      },
+      "sessions": 20,
+      "statuses": {
+        "inconclusive": 3,
+        "rediscovered": 6,
+        "scoped_match": 4,
+        "wrong_location": 7
+      },
+      "token_usage": null,
+      "top1": 0.65,
+      "top3": 1,
+      "unique_tasks": 20,
+      "verified_per_proposal": 0.5
+    },
+    "ir": {
+      "mean_action_chars": 1005.15,
+      "mean_calls": 0,
+      "mean_seconds": 27.4467986,
+      "mrr": 0.8875,
+      "proposals": 20,
+      "rediscovered": 8,
+      "rediscovery_rate": 0.4,
+      "scoped_matches": 4,
+      "semantic_counts": {
+        "inconclusive": 5,
+        "scoped": 4,
+        "verified": 11
+      },
+      "sessions": 20,
+      "statuses": {
+        "inconclusive": 4,
+        "rediscovered": 8,
+        "scoped_match": 4,
+        "wrong_location": 4
+      },
+      "token_usage": null,
+      "top1": 0.8,
+      "top3": 0.95,
+      "unique_tasks": 20,
+      "verified_per_proposal": 0.55
+    }
+  }
+}

@@ -1,0 +1,243 @@
+{
+  "cli": {
+    "by_reference": {
+      "adapted": {
+        "mean_action_chars": 6541.5,
+        "mean_calls": 8.8,
+        "mean_seconds": 125.1679578,
+        "mrr": 0.7,
+        "proposals": 10,
+        "rediscovered": 0,
+        "rediscovery_rate": 0,
+        "scoped_matches": 4,
+        "semantic_counts": {
+          "inconclusive": 3,
+          "scoped": 4,
+          "verified": 3
+        },
+        "sessions": 10,
+        "statuses": {
+          "inconclusive": 1,
+          "scoped_match": 4,
+          "wrong_location": 5
+        },
+        "token_usage": null,
+        "top1": 0.5,
+        "top3": 1,
+        "unique_tasks": 10,
+        "verified_per_proposal": 0.3
+      },
+      "exact": {
+        "mean_action_chars": 3991.8,
+        "mean_calls": 7,
+        "mean_seconds": 73.7718185,
+        "mrr": 0.95,
+        "proposals": 10,
+        "rediscovered": 7,
+        "rediscovery_rate": 0.7,
+        "scoped_matches": 0,
+        "semantic_counts": {
+          "inconclusive": 2,
+          "verified": 8
+        },
+        "sessions": 10,
+        "statuses": {
+          "inconclusive": 2,
+          "rediscovered": 7,
+          "wrong_location": 1
+        },
+        "token_usage": null,
+        "top1": 0.9,
+        "top3": 1,
+        "unique_tasks": 10,
+        "verified_per_proposal": 0.8
+      }
+    },
+    "tool_calls": {
+      "alive-tv": 73,
+      "llc": 32,
+      "llvm-mca": 8,
+      "opt": 45
+    },
+    "tool_users": {
+      "alive-tv": 20,
+      "llc": 20,
+      "llvm-mca": 8,
+      "opt": 20
+    }
+  },
+  "full": {
+    "by_reference": {
+      "adapted": {
+        "mean_action_chars": 4896.9,
+        "mean_calls": 8.8,
+        "mean_seconds": 99.7440744,
+        "mrr": 0.7666666666666666,
+        "proposals": 10,
+        "rediscovered": 0,
+        "rediscovery_rate": 0,
+        "scoped_matches": 4,
+        "semantic_counts": {
+          "inconclusive": 4,
+          "scoped": 4,
+          "verified": 2
+        },
+        "sessions": 10,
+        "statuses": {
+          "inconclusive": 2,
+          "scoped_match": 4,
+          "wrong_location": 4
+        },
+        "token_usage": null,
+        "top1": 0.6,
+        "top3": 1,
+        "unique_tasks": 10,
+        "verified_per_proposal": 0.2
+      },
+      "exact": {
+        "mean_action_chars": 4511.2,
+        "mean_calls": 9,
+        "mean_seconds": 89.7123739,
+        "mrr": 0.8333333333333334,
+        "proposals": 10,
+        "rediscovered": 6,
+        "rediscovery_rate": 0.6,
+        "scoped_matches": 0,
+        "semantic_counts": {
+          "inconclusive": 2,
+          "verified": 8
+        },
+        "sessions": 10,
+        "statuses": {
+          "inconclusive": 1,
+          "rediscovered": 6,
+          "wrong_location": 3
+        },
+        "token_usage": null,
+        "top1": 0.7,
+        "top3": 1,
+        "unique_tasks": 10,
+        "verified_per_proposal": 0.8
+      }
+    },
+    "tool_calls": {
+      "analyze_value_range": 1,
+      "compare_cost": 40,
+      "generate_variants": 1,
+      "inspect_dependencies": 3,
+      "read_ir": 15,
+      "run_opt": 43,
+      "verify_ir": 3,
+      "verify_transform": 72
+    },
+    "tool_users": {
+      "analyze_value_range": 1,
+      "compare_cost": 20,
+      "generate_variants": 1,
+      "inspect_dependencies": 3,
+      "read_ir": 15,
+      "run_opt": 20,
+      "verify_ir": 3,
+      "verify_transform": 20
+    }
+  },
+  "ir": {
+    "by_reference": {
+      "adapted": {
+        "mean_action_chars": 1100,
+        "mean_calls": 0,
+        "mean_seconds": 29.635714999999998,
+        "mrr": 0.825,
+        "proposals": 10,
+        "rediscovered": 0,
+        "rediscovery_rate": 0,
+        "scoped_matches": 4,
+        "semantic_counts": {
+          "inconclusive": 4,
+          "scoped": 4,
+          "verified": 2
+        },
+        "sessions": 10,
+        "statuses": {
+          "inconclusive": 3,
+          "scoped_match": 4,
+          "wrong_location": 3
+        },
+        "token_usage": null,
+        "top1": 0.7,
+        "top3": 0.9,
+        "unique_tasks": 10,
+        "verified_per_proposal": 0.2
+      },
+      "exact": {
+        "mean_action_chars": 910.3,
+        "mean_calls": 0,
+        "mean_seconds": 25.2578822,
+        "mrr": 0.95,
+        "proposals": 10,
+        "rediscovered": 8,
+        "rediscovery_rate": 0.8,
+        "scoped_matches": 0,
+        "semantic_counts": {
+          "inconclusive": 1,
+          "verified": 9
+        },
+        "sessions": 10,
+        "statuses": {
+          "inconclusive": 1,
+          "rediscovered": 8,
+          "wrong_location": 1
+        },
+        "token_usage": null,
+        "top1": 0.9,
+        "top3": 1,
+        "unique_tasks": 10,
+        "verified_per_proposal": 0.9
+      }
+    },
+    "tool_calls": {},
+    "tool_users": {}
+  },
+  "paired": {
+    "cli": {
+      "strict": {
+        "both": 6,
+        "cli": 1,
+        "full": 0,
+        "neither": 13
+      },
+      "strict_or_scoped": {
+        "both": 10,
+        "cli": 1,
+        "full": 0,
+        "neither": 9
+      },
+      "top1": {
+        "both": 11,
+        "cli": 3,
+        "full": 2,
+        "neither": 4
+      }
+    },
+    "ir": {
+      "strict": {
+        "both": 6,
+        "full": 0,
+        "ir": 2,
+        "neither": 12
+      },
+      "strict_or_scoped": {
+        "both": 10,
+        "full": 0,
+        "ir": 2,
+        "neither": 8
+      },
+      "top1": {
+        "both": 13,
+        "full": 0,
+        "ir": 3,
+        "neither": 4
+      }
+    }
+  }
+}

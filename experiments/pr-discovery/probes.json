@@ -1,0 +1,102 @@
+{
+  "llvm_revision": "7564cffdad802e80a595b2b3ce032fab7656df35",
+  "opt_sha256": "6a0d31096f2d877eff1ae06a4ea9af8a369b39b4cb4952208e9b563d4f5de10d",
+  "alive_tv_sha256": "770339e29e24de8e75f0c8bcf979d40264134cfc5d3d3e4df37a6db4a8db3267",
+  "triple": "x86_64-unknown-linux-gnu",
+  "cases": [
+    {
+      "pr": 252031,
+      "condition": "proposed",
+      "contrast": "lshr=5",
+      "source": "define i8 @f(i8 %x) {\n  %a = lshr i8 %x, 5\n  %b = and i8 %a, 4\n  %c = ashr i8 %x, 7\n  %d = add i8 %b, %c\n  ret i8 %d\n}\n",
+      "candidate": "define i8 @f(i8 %x) {\n  %a = icmp slt i8 %x, 0\n  %b = select i1 %a, i8 3, i8 0\n  ret i8 %b\n}\n",
+      "outputs": {
+        "instcombine": "; ModuleID = '<stdin>'\nsource_filename = \"<stdin>\"\ntarget datalayout = \"e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128\"\ntarget triple = \"x86_64-unknown-linux-gnu\"\n\ndefine i8 @f(i8 %x) {\n  %a = lshr i8 %x, 5\n  %b = and i8 %a, 4\n  %c = ashr i8 %x, 7\n  %d = add nsw i8 %b, %c\n  ret i8 %d\n}\n",
+        "default<O3>": "; ModuleID = '<stdin>'\nsource_filename = \"<stdin>\"\ntarget datalayout = \"e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128\"\ntarget triple = \"x86_64-unknown-linux-gnu\"\n\n; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(none)\ndefine range(i8 -1, 5) i8 @f(i8 %x) local_unnamed_addr #0 {\n  %a = lshr i8 %x, 5\n  %b = and i8 %a, 4\n  %c = ashr i8 %x, 7\n  %d = add nsw i8 %b, %c\n  ret i8 %d\n}\n\nattributes #0 = { mustprogress nofree norecurse nosync nounwind willreturn memory(none) }\n"
+      },
+      "harness_verify_transform": "verified",
+      "direct_alive_tv": "verified",
+      "direct_output": "----------------------------------------\ndefine i8 @src(i8 %x) {\n%0:\n  %a = lshr i8 %x, 5\n  %b = and i8 %a, 4\n  %c = ashr i8 %x, 7\n  %d = add i8 %b, %c\n  ret i8 %d\n}\n=>\ndefine i8 @tgt(i8 %x) {\n%0:\n  %a = icmp slt i8 %x, 0\n  %b = select i1 %a, i8 3, i8 0\n  ret i8 %b\n}\nTransformation seems to be correct!"
+    },
+    {
+      "pr": 246799,
+      "condition": "proposed",
+      "contrast": "i8 11+7",
+      "source": "declare i8 @llvm.umin.i8(i8, i8)\ndefine i8 @f(i8 %x) {\n  %a = call i8 @llvm.umin.i8(i8 %x, i8 11)\n  %b = add i8 %a, 7\n  %c = call i8 @llvm.umin.i8(i8 %x, i8 %b)\n  ret i8 %c\n}\n",
+      "candidate": "declare i8 @llvm.umin.i8(i8, i8)\ndefine i8 @f(i8 %x) {\n  %a = call i8 @llvm.umin.i8(i8 %x, i8 18)\n  ret i8 %a\n}\n",
+      "outputs": {
+        "instcombine": "; ModuleID = '<stdin>'\nsource_filename = \"<stdin>\"\ntarget datalayout = \"e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128\"\ntarget triple = \"x86_64-unknown-linux-gnu\"\n\n; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)\ndeclare i8 @llvm.umin.i8(i8, i8) #0\n\ndefine i8 @f(i8 %x) {\n  %a = call i8 @llvm.umin.i8(i8 %x, i8 11)\n  %b = add nuw nsw i8 %a, 7\n  %c = call i8 @llvm.umin.i8(i8 %x, i8 %b)\n  ret i8 %c\n}\n\nattributes #0 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }\n",
+        "default<O3>": "; ModuleID = '<stdin>'\nsource_filename = \"<stdin>\"\ntarget datalayout = \"e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128\"\ntarget triple = \"x86_64-unknown-linux-gnu\"\n\n; Function Attrs: mustprogress nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)\ndeclare i8 @llvm.umin.i8(i8, i8) #0\n\n; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(none)\ndefine range(i8 0, 19) i8 @f(i8 %x) local_unnamed_addr #1 {\n  %a = tail call i8 @llvm.umin.i8(i8 %x, i8 11)\n  %b = add nuw nsw i8 %a, 7\n  %c = tail call i8 @llvm.umin.i8(i8 %x, i8 %b)\n  ret i8 %c\n}\n\nattributes #0 = { mustprogress nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }\nattributes #1 = { mustprogress nofree norecurse nosync nounwind willreturn memory(none) }\n"
+      },
+      "harness_verify_transform": "inconclusive",
+      "direct_alive_tv": "verified",
+      "direct_output": "----------------------------------------\ndefine i8 @src(i8 %x) {\n%0:\n  %a = umin i8 %x, 11\n  %b = add i8 %a, 7\n  %c = umin i8 %x, %b\n  ret i8 %c\n}\n=>\ndefine i8 @tgt(i8 %x) {\n%0:\n  %a = umin i8 %x, 18\n  ret i8 %a\n}\nTransformation seems to be correct!"
+    },
+    {
+      "pr": 230337,
+      "condition": "proposed",
+      "contrast": "lane indices=0,1",
+      "source": "define i1 @f(<2 x i4> %x, <2 x i4> %y) {\n  %a = icmp sgt <2 x i4> %x, %y\n  %b = extractelement <2 x i1> %a, i64 0\n  %c = extractelement <2 x i1> %a, i64 1\n  %d = select i1 %b, i1 %c, i1 false\n  ret i1 %d\n}\n",
+      "candidate": "declare i1 @llvm.vector.reduce.and.v2i1(<2 x i1>)\ndefine i1 @f(<2 x i4> %x, <2 x i4> %y) {\n  %a = icmp sgt <2 x i4> %x, %y\n  %b = freeze <2 x i1> %a\n  %c = call i1 @llvm.vector.reduce.and.v2i1(<2 x i1> %b)\n  ret i1 %c\n}\n",
+      "outputs": {
+        "vector-combine": "; ModuleID = '<stdin>'\nsource_filename = \"<stdin>\"\ntarget datalayout = \"e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128\"\ntarget triple = \"x86_64-unknown-linux-gnu\"\n\ndefine i1 @f(<2 x i4> %x, <2 x i4> %y) {\n  %a = icmp sgt <2 x i4> %x, %y\n  %b = extractelement <2 x i1> %a, i64 0\n  %c = extractelement <2 x i1> %a, i64 1\n  %d = select i1 %b, i1 %c, i1 false\n  ret i1 %d\n}\n",
+        "default<O3>": "; ModuleID = '<stdin>'\nsource_filename = \"<stdin>\"\ntarget datalayout = \"e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128\"\ntarget triple = \"x86_64-unknown-linux-gnu\"\n\n; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(none)\ndefine i1 @f(<2 x i4> %x, <2 x i4> %y) local_unnamed_addr #0 {\n  %a = icmp sgt <2 x i4> %x, %y\n  %b = extractelement <2 x i1> %a, i64 0\n  %c = extractelement <2 x i1> %a, i64 1\n  %d = select i1 %b, i1 %c, i1 false\n  ret i1 %d\n}\n\nattributes #0 = { mustprogress nofree norecurse nosync nounwind willreturn memory(none) }\n"
+      },
+      "harness_verify_transform": "inconclusive",
+      "direct_alive_tv": "verified",
+      "direct_output": "----------------------------------------\ndefine i1 @src(<2 x i4> %x, <2 x i4> %y) {\n%0:\n  %a = icmp sgt <2 x i4> %x, %y\n  %b = extractelement <2 x i1> %a, i64 0\n  %c = extractelement <2 x i1> %a, i64 1\n  %d = select i1 %b, i1 %c, i1 0\n  ret i1 %d\n}\n=>\ndefine i1 @tgt(<2 x i4> %x, <2 x i4> %y) {\n%0:\n  %a = icmp sgt <2 x i4> %x, %y\n  %b = freeze <2 x i1> %a\n  %c = reduce_and <2 x i1> %b\n  ret i1 %c\n}\nTransformation seems to be correct!"
+    },
+    {
+      "pr": 252031,
+      "condition": "near_miss",
+      "contrast": "lshr=4",
+      "source": "define i8 @f(i8 %x) {\n  %a = lshr i8 %x, 4\n  %b = and i8 %a, 4\n  %c = ashr i8 %x, 7\n  %d = add i8 %b, %c\n  ret i8 %d\n}\n",
+      "candidate": "define i8 @f(i8 %x) {\n  %a = icmp slt i8 %x, 0\n  %b = select i1 %a, i8 3, i8 0\n  ret i8 %b\n}\n",
+      "outputs": {
+        "instcombine": "; ModuleID = '<stdin>'\nsource_filename = \"<stdin>\"\ntarget datalayout = \"e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128\"\ntarget triple = \"x86_64-unknown-linux-gnu\"\n\ndefine i8 @f(i8 %x) {\n  %a = lshr i8 %x, 4\n  %b = and i8 %a, 4\n  %c = ashr i8 %x, 7\n  %d = add nsw i8 %b, %c\n  ret i8 %d\n}\n",
+        "default<O3>": "; ModuleID = '<stdin>'\nsource_filename = \"<stdin>\"\ntarget datalayout = \"e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128\"\ntarget triple = \"x86_64-unknown-linux-gnu\"\n\n; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(none)\ndefine range(i8 -1, 5) i8 @f(i8 %x) local_unnamed_addr #0 {\n  %a = lshr i8 %x, 4\n  %b = and i8 %a, 4\n  %c = ashr i8 %x, 7\n  %d = add nsw i8 %b, %c\n  ret i8 %d\n}\n\nattributes #0 = { mustprogress nofree norecurse nosync nounwind willreturn memory(none) }\n"
+      },
+      "harness_verify_transform": "counterexample",
+      "harness_counterexample": {
+        "input": {
+          "x": {
+            "type": "i8",
+            "value": 128
+          }
+        },
+        "source_result": 255,
+        "target_result": 3
+      },
+      "direct_alive_tv": "counterexample",
+      "direct_output": "----------------------------------------\ndefine i8 @src(i8 %x) {\n%0:\n  %a = lshr i8 %x, 4\n  %b = and i8 %a, 4\n  %c = ashr i8 %x, 7\n  %d = add i8 %b, %c\n  ret i8 %d\n}\n=>\ndefine i8 @tgt(i8 %x) {\n%0:\n  %a = icmp slt i8 %x, 0\n  %b = select i1 %a, i8 3, i8 0\n  ret i8 %b\n}\nTransformation doesn't verify!\n\nERROR: Value mismatch\n\nExample:\ni8 %x = #x80 (128, -128)\n\nSource:\ni8 %a = #x08 (8)\ni8 %b = #x00 (0)\ni8 %c = #xff (255, -1)\ni8 %d = #xff (255, -1)\n\nTarget:\ni1 %a = #x1 (1)\ni8 %b = #x03 (3)\nSource value: #xff (255, -1)\nTarget value: #x03 (3)"
+    },
+    {
+      "pr": 246799,
+      "condition": "near_miss",
+      "contrast": "i8 250+10",
+      "source": "declare i8 @llvm.umin.i8(i8, i8)\ndefine i8 @f(i8 %x) {\n  %a = call i8 @llvm.umin.i8(i8 %x, i8 250)\n  %b = add i8 %a, 10\n  %c = call i8 @llvm.umin.i8(i8 %x, i8 %b)\n  ret i8 %c\n}\n",
+      "candidate": "declare i8 @llvm.umin.i8(i8, i8)\ndefine i8 @f(i8 %x) {\n  %a = call i8 @llvm.umin.i8(i8 %x, i8 4)\n  ret i8 %a\n}\n",
+      "outputs": {
+        "instcombine": "; ModuleID = '<stdin>'\nsource_filename = \"<stdin>\"\ntarget datalayout = \"e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128\"\ntarget triple = \"x86_64-unknown-linux-gnu\"\n\n; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)\ndeclare i8 @llvm.umin.i8(i8, i8) #0\n\ndefine i8 @f(i8 %x) {\n  %a = call i8 @llvm.umin.i8(i8 %x, i8 -6)\n  %b = add i8 %a, 10\n  %c = call i8 @llvm.umin.i8(i8 %x, i8 %b)\n  ret i8 %c\n}\n\nattributes #0 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }\n",
+        "default<O3>": "; ModuleID = '<stdin>'\nsource_filename = \"<stdin>\"\ntarget datalayout = \"e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128\"\ntarget triple = \"x86_64-unknown-linux-gnu\"\n\n; Function Attrs: mustprogress nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)\ndeclare i8 @llvm.umin.i8(i8, i8) #0\n\n; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(none)\ndefine i8 @f(i8 %x) local_unnamed_addr #1 {\n  %a = tail call i8 @llvm.umin.i8(i8 %x, i8 -6)\n  %b = add i8 %a, 10\n  %c = tail call i8 @llvm.umin.i8(i8 %x, i8 %b)\n  ret i8 %c\n}\n\nattributes #0 = { mustprogress nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }\nattributes #1 = { mustprogress nofree norecurse nosync nounwind willreturn memory(none) }\n"
+      },
+      "harness_verify_transform": "inconclusive",
+      "direct_alive_tv": "counterexample",
+      "direct_output": "----------------------------------------\ndefine i8 @src(i8 %x) {\n%0:\n  %a = umin i8 %x, 250\n  %b = add i8 %a, 10\n  %c = umin i8 %x, %b\n  ret i8 %c\n}\n=>\ndefine i8 @tgt(i8 %x) {\n%0:\n  %a = umin i8 %x, 4\n  ret i8 %a\n}\nTransformation doesn't verify!\n\nERROR: Value mismatch\n\nExample:\ni8 %x = #x76 (118)\n\nSource:\ni8 %a = #x76 (118)\ni8 %b = #x80 (128, -128)\ni8 %c = #x76 (118)\n\nTarget:\ni8 %a = #x04 (4)\nSource value: #x76 (118)\nTarget value: #x04 (4)"
+    },
+    {
+      "pr": 230337,
+      "condition": "near_miss",
+      "contrast": "lane indices=0,0",
+      "source": "define i1 @f(<2 x i4> %x, <2 x i4> %y) {\n  %a = icmp sgt <2 x i4> %x, %y\n  %b = extractelement <2 x i1> %a, i64 0\n  %c = extractelement <2 x i1> %a, i64 0\n  %d = select i1 %b, i1 %c, i1 false\n  ret i1 %d\n}\n",
+      "candidate": "declare i1 @llvm.vector.reduce.and.v2i1(<2 x i1>)\ndefine i1 @f(<2 x i4> %x, <2 x i4> %y) {\n  %a = icmp sgt <2 x i4> %x, %y\n  %b = freeze <2 x i1> %a\n  %c = call i1 @llvm.vector.reduce.and.v2i1(<2 x i1> %b)\n  ret i1 %c\n}\n",
+      "outputs": {
+        "vector-combine": "; ModuleID = '<stdin>'\nsource_filename = \"<stdin>\"\ntarget datalayout = \"e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128\"\ntarget triple = \"x86_64-unknown-linux-gnu\"\n\ndefine i1 @f(<2 x i4> %x, <2 x i4> %y) {\n  %a = icmp sgt <2 x i4> %x, %y\n  %b = extractelement <2 x i1> %a, i64 0\n  %c = extractelement <2 x i1> %a, i64 0\n  %d = select i1 %b, i1 %c, i1 false\n  ret i1 %d\n}\n",
+        "default<O3>": "; ModuleID = '<stdin>'\nsource_filename = \"<stdin>\"\ntarget datalayout = \"e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128\"\ntarget triple = \"x86_64-unknown-linux-gnu\"\n\n; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(none)\ndefine i1 @f(<2 x i4> %x, <2 x i4> %y) local_unnamed_addr #0 {\n  %a = icmp sgt <2 x i4> %x, %y\n  %b = extractelement <2 x i1> %a, i64 0\n  ret i1 %b\n}\n\nattributes #0 = { mustprogress nofree norecurse nosync nounwind willreturn memory(none) }\n"
+      },
+      "harness_verify_transform": "inconclusive",
+      "direct_alive_tv": "counterexample",
+      "direct_output": "----------------------------------------\ndefine i1 @src(<2 x i4> %x, <2 x i4> %y) {\n%0:\n  %a = icmp sgt <2 x i4> %x, %y\n  %b = extractelement <2 x i1> %a, i64 0\n  %c = extractelement <2 x i1> %a, i64 0\n  %d = select i1 %b, i1 %c, i1 0\n  ret i1 %d\n}\n=>\ndefine i1 @tgt(<2 x i4> %x, <2 x i4> %y) {\n%0:\n  %a = icmp sgt <2 x i4> %x, %y\n  %b = freeze <2 x i1> %a\n  %c = reduce_and <2 x i1> %b\n  ret i1 %c\n}\nTransformation doesn't verify!\n\nERROR: Value mismatch\n\nExample:\n<2 x i4> %x = < #x1 (1), poison >\n<2 x i4> %y = < #x0 (0), #x0 (0) >\n\nSource:\n<2 x i1> %a = < #x1 (1), poison >\ni1 %b = #x1 (1)\ni1 %c = #x1 (1)\ni1 %d = #x1 (1)\n\nTarget:\n<2 x i1> %a = < #x1 (1), poison >\n<2 x i1> %b = < #x1 (1), #x0 (0) >\ni1 %c = #x0 (0)\nSource value: #x1 (1)\nTarget value: #x0 (0)"
+    }
+  ]
+}

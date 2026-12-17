@@ -1,0 +1,221 @@
+{
+  "metrics": {
+    "ir": {
+      "success": 7,
+      "scoped_success": 7,
+      "effect_match": 16,
+      "live23_match": 10
+    },
+    "full": {
+      "success": 7,
+      "scoped_success": 8,
+      "effect_match": 17,
+      "live23_match": 10
+    },
+    "lpo": {
+      "success": 6,
+      "scoped_success": 1,
+      "effect_match": 8,
+      "live23_match": 8
+    },
+    "lpo_first": {
+      "success": 6,
+      "scoped_success": 1,
+      "effect_match": 8,
+      "live23_match": 8
+    },
+    "lpo_first_raw": {
+      "success": 7,
+      "scoped_success": 7,
+      "effect_match": 16,
+      "live23_match": 10
+    },
+    "lpo_last_raw": {
+      "success": 7,
+      "scoped_success": 5,
+      "effect_match": 14,
+      "live23_match": 10
+    },
+    "lpo_aligned": {
+      "success": 6,
+      "scoped_success": 1,
+      "effect_match": 8,
+      "live23_match": 8
+    }
+  },
+  "paired_with_full": {
+    "ir": {
+      "both": [
+        "IC-001",
+        "IC-004",
+        "IC-007",
+        "IC-008",
+        "IC-010",
+        "IC-011",
+        "VC-004"
+      ],
+      "full_only": [],
+      "comparison_only": [],
+      "neither": [
+        "IC-002",
+        "IC-003",
+        "IC-005",
+        "IC-006",
+        "IC-009",
+        "IC-012",
+        "VC-001",
+        "VC-002",
+        "VC-003",
+        "VC-005",
+        "VC-006",
+        "VC-007",
+        "VC-008"
+      ]
+    },
+    "lpo": {
+      "both": [
+        "IC-001",
+        "IC-004",
+        "IC-007",
+        "IC-008",
+        "IC-010",
+        "IC-011"
+      ],
+      "full_only": [
+        "VC-004"
+      ],
+      "comparison_only": [],
+      "neither": [
+        "IC-002",
+        "IC-003",
+        "IC-005",
+        "IC-006",
+        "IC-009",
+        "IC-012",
+        "VC-001",
+        "VC-002",
+        "VC-003",
+        "VC-005",
+        "VC-006",
+        "VC-007",
+        "VC-008"
+      ]
+    },
+    "lpo_last_raw": {
+      "both": [
+        "IC-001",
+        "IC-004",
+        "IC-007",
+        "IC-008",
+        "IC-010",
+        "IC-011",
+        "VC-004"
+      ],
+      "full_only": [],
+      "comparison_only": [],
+      "neither": [
+        "IC-002",
+        "IC-003",
+        "IC-005",
+        "IC-006",
+        "IC-009",
+        "IC-012",
+        "VC-001",
+        "VC-002",
+        "VC-003",
+        "VC-005",
+        "VC-006",
+        "VC-007",
+        "VC-008"
+      ]
+    }
+  },
+  "work": {
+    "ir": {
+      "accepted": 20,
+      "mean_seconds": 13.63,
+      "tools": {}
+    },
+    "full": {
+      "accepted": 20,
+      "mean_seconds": 51.76,
+      "tools": {
+        "run_opt": 35,
+        "read_ir": 4,
+        "verify_transform": 45,
+        "compare_cost": 28,
+        "verify_ir": 4,
+        "extract_ir": 1
+      }
+    },
+    "lpo": {
+      "accepted": 9,
+      "mean_seconds": 12.43,
+      "tools": {
+        "opt": 24,
+        "alive_tv": 19
+      }
+    }
+  },
+  "mini_launcher": {
+    "n": 20,
+    "first_accepted": 9,
+    "accepted": 9,
+    "retried": 3,
+    "attempts": 24,
+    "outcomes": {
+      "verified": 9,
+      "not_cheaper": 5,
+      "triple_mismatch": 4,
+      "unsupported": 1,
+      "timeout": 5
+    },
+    "final": {
+      "verified": 9,
+      "not_cheaper": 5,
+      "triple_mismatch": 4,
+      "unsupported": 1,
+      "timeout": 1
+    }
+  },
+  "aligned_launcher": {
+    "n": 20,
+    "first_accepted": 9,
+    "accepted": 9,
+    "retried": 5,
+    "attempts": 27,
+    "outcomes": {
+      "verified": 9,
+      "not_cheaper": 6,
+      "timeout": 9,
+      "unsupported": 3
+    },
+    "final": {
+      "verified": 9,
+      "not_cheaper": 6,
+      "unsupported": 3,
+      "timeout": 2
+    }
+  },
+  "official_inputs": {
+    "n": 25,
+    "first_accepted": 18,
+    "accepted": 18,
+    "retried": 3,
+    "attempts": 29,
+    "outcomes": {
+      "verified": 18,
+      "timeout": 5,
+      "not_cheaper": 5,
+      "unsupported": 1
+    },
+    "final": {
+      "verified": 18,
+      "not_cheaper": 5,
+      "timeout": 1,
+      "unsupported": 1
+    },
+    "stock_equal": 8,
+    "reduced": 8
+  }
+}

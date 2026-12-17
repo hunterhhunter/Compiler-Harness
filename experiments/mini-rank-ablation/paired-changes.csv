@@ -1,0 +1,17 @@
+arm,metric,case,full_rank,removed_rank,full_session,removed_session
+no_run_opt,top1,IC-006,3,1,s008,s052
+no_run_opt,top1,IC-012,1,2,s013,s043
+no_run_opt,top1,VC-001,1,2,s049,s026
+no_run_opt,top1,VC-004,2,1,s018,s053
+no_run_opt,top3,IC-003,3,4,s033,s007
+no_verify_transform,top1,IC-002,2,1,s054,s060
+no_verify_transform,top1,VC-001,1,2,s049,s022
+no_verify_transform,top1,VC-006,2,1,s051,s039
+no_verify_transform,top3,IC-003,3,4,s033,s003
+no_verify_transform,top3,VC-005,2,4,s020,s031
+no_compare_cost,top1,IC-005,1,2,s016,s016
+no_compare_cost,top1,IC-009,1,2,s045,s045
+no_compare_cost,top1,IC-012,1,3,s013,s013
+no_compare_cost,top1,VC-001,1,2,s049,s049
+no_compare_cost,top1,VC-004,2,1,s018,s018
+no_compare_cost,top1,VC-006,2,1,s051,s051

@@ -1,0 +1,279 @@
+{
+  "sha256": "26894ee698aef4b0aaf3c335624b53d64e3b702c5d21bab800b4e16970853a9b",
+  "checks": [
+    {
+      "id": "IC-001",
+      "reference": {
+        "status": "verified",
+        "exit": 0,
+        "diagnostic": ""
+      },
+      "negative": {
+        "status": "counterexample",
+        "exit": 0,
+        "diagnostic": "ERROR: Value mismatch"
+      }
+    },
+    {
+      "id": "IC-002",
+      "reference": {
+        "status": "verified",
+        "exit": 0,
+        "diagnostic": ""
+      },
+      "negative": {
+        "status": "counterexample",
+        "exit": 0,
+        "diagnostic": "ERROR: Value mismatch"
+      }
+    },
+    {
+      "id": "IC-003",
+      "reference": {
+        "status": "verified",
+        "exit": 0,
+        "diagnostic": ""
+      },
+      "negative": {
+        "status": "timeout",
+        "exit": 0,
+        "diagnostic": "ERROR: Timeout"
+      }
+    },
+    {
+      "id": "IC-004",
+      "reference": {
+        "status": "verified",
+        "exit": 0,
+        "diagnostic": ""
+      },
+      "negative": {
+        "status": "counterexample",
+        "exit": 0,
+        "diagnostic": "ERROR: Value mismatch"
+      }
+    },
+    {
+      "id": "IC-005",
+      "reference": {
+        "status": "verified",
+        "exit": 0,
+        "diagnostic": ""
+      },
+      "negative": {
+        "status": "counterexample",
+        "exit": 0,
+        "diagnostic": "ERROR: Target is more poisonous than source"
+      }
+    },
+    {
+      "id": "IC-006",
+      "reference": {
+        "status": "timeout",
+        "exit": 0,
+        "diagnostic": "ERROR: Timeout"
+      },
+      "negative": {
+        "status": "timeout",
+        "exit": 0,
+        "diagnostic": "ERROR: Timeout"
+      }
+    },
+    {
+      "id": "IC-007",
+      "reference": {
+        "status": "verified",
+        "exit": 0,
+        "diagnostic": ""
+      },
+      "negative": {
+        "status": "counterexample",
+        "exit": 0,
+        "diagnostic": "ERROR: Value mismatch"
+      }
+    },
+    {
+      "id": "IC-008",
+      "reference": {
+        "status": "verified",
+        "exit": 0,
+        "diagnostic": ""
+      },
+      "negative": {
+        "status": "counterexample",
+        "exit": 0,
+        "diagnostic": "ERROR: Value mismatch"
+      }
+    },
+    {
+      "id": "IC-009",
+      "reference": {
+        "status": "verified",
+        "exit": 0,
+        "diagnostic": ""
+      },
+      "negative": {
+        "status": "counterexample",
+        "exit": 0,
+        "diagnostic": "ERROR: Value mismatch"
+      }
+    },
+    {
+      "id": "IC-010",
+      "reference": {
+        "status": "verified",
+        "exit": 0,
+        "diagnostic": ""
+      },
+      "negative": {
+        "status": "counterexample",
+        "exit": 0,
+        "diagnostic": "ERROR: Value mismatch"
+      }
+    },
+    {
+      "id": "IC-011",
+      "reference": {
+        "status": "verified",
+        "exit": 0,
+        "diagnostic": ""
+      },
+      "negative": {
+        "status": "counterexample",
+        "exit": 0,
+        "diagnostic": "ERROR: Value mismatch"
+      }
+    },
+    {
+      "id": "IC-012",
+      "reference": {
+        "status": "timeout",
+        "exit": 0,
+        "diagnostic": "ERROR: Timeout"
+      },
+      "negative": {
+        "status": "counterexample",
+        "exit": 0,
+        "diagnostic": "ERROR: Value mismatch"
+      }
+    },
+    {
+      "id": "VC-001",
+      "reference": {
+        "status": "inconclusive",
+        "exit": 0,
+        "diagnostic": "ERROR: Couldn't prove the correctness of the transformation"
+      },
+      "negative": {
+        "status": "inconclusive",
+        "exit": 0,
+        "diagnostic": "ERROR: Couldn't prove the correctness of the transformation"
+      }
+    },
+    {
+      "id": "VC-002",
+      "reference": {
+        "status": "timeout",
+        "exit": 0,
+        "diagnostic": "ERROR: Timeout"
+      },
+      "negative": {
+        "status": "counterexample",
+        "exit": 0,
+        "diagnostic": "ERROR: Target is more poisonous than source"
+      }
+    },
+    {
+      "id": "VC-003",
+      "reference": {
+        "status": "unsupported",
+        "exit": 1,
+        "diagnostic": "ERROR: Unsupported metadata: 16\nERROR: Could not translate 'f' to Alive IR"
+      },
+      "negative": {
+        "status": "unsupported",
+        "exit": 1,
+        "diagnostic": "ERROR: Unsupported metadata: 16\nERROR: Could not translate 'f' to Alive IR"
+      }
+    },
+    {
+      "id": "VC-004",
+      "reference": {
+        "status": "verified",
+        "exit": 0,
+        "diagnostic": ""
+      },
+      "negative": {
+        "status": "counterexample",
+        "exit": 0,
+        "diagnostic": "ERROR: Value mismatch"
+      }
+    },
+    {
+      "id": "VC-005",
+      "reference": {
+        "status": "timeout",
+        "exit": 0,
+        "diagnostic": "ERROR: Timeout"
+      },
+      "negative": {
+        "status": "counterexample",
+        "exit": 0,
+        "diagnostic": "ERROR: Target is more poisonous than source"
+      }
+    },
+    {
+      "id": "VC-006",
+      "reference": {
+        "status": "timeout",
+        "exit": 0,
+        "diagnostic": "ERROR: Timeout"
+      },
+      "negative": {
+        "status": "counterexample",
+        "exit": 0,
+        "diagnostic": "ERROR: Target is more poisonous than source"
+      }
+    },
+    {
+      "id": "VC-007",
+      "reference": {
+        "status": "inconclusive",
+        "exit": 0,
+        "diagnostic": "ERROR: Couldn't prove the correctness of the transformation"
+      },
+      "negative": {
+        "status": "inconclusive",
+        "exit": 0,
+        "diagnostic": "ERROR: Couldn't prove the correctness of the transformation"
+      }
+    },
+    {
+      "id": "VC-008",
+      "reference": {
+        "status": "verified",
+        "exit": 0,
+        "diagnostic": ""
+      },
+      "negative": {
+        "status": "counterexample",
+        "exit": 0,
+        "diagnostic": "ERROR: Target is more poisonous than source"
+      }
+    }
+  ],
+  "counts": {
+    "reference": {
+      "verified": 12,
+      "timeout": 5,
+      "inconclusive": 2,
+      "unsupported": 1
+    },
+    "negative": {
+      "counterexample": 15,
+      "timeout": 2,
+      "inconclusive": 2,
+      "unsupported": 1
+    }
+  }
+}

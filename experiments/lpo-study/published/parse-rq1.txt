@@ -1,0 +1,145 @@
+Analyzing results in: build/lpo-artifact/rq1_results_lpo
+================================================================================
+Found models: gemini-2.0-flash, gemini-2.0-flash-low, gemma3, gpt-4.1, llama3.3, o4-mini
+
+MODEL STATISTICS
+================================================================================
+
+📊 Model: gemini-2.0-flash
+----------------------------------------
+  round1  :   7 passes,   1 with prompt_history
+  round2  :   8 passes,   2 with prompt_history
+  round3  :   7 passes,   2 with prompt_history
+  round4  :   8 passes,   2 with prompt_history
+  round5  :   7 passes,   1 with prompt_history
+  TOTAL   :  37 passes,   8 with prompt_history
+
+📊 Model: gemini-2.0-flash-low
+----------------------------------------
+  round1  :  15 passes,   6 with prompt_history
+  round2  :  16 passes,   6 with prompt_history
+  round3  :  15 passes,   3 with prompt_history
+  round4  :  16 passes,   6 with prompt_history
+  round5  :  16 passes,   5 with prompt_history
+  TOTAL   :  78 passes,  26 with prompt_history
+
+📊 Model: gemma3
+----------------------------------------
+  round2  :   3 passes,   1 with prompt_history
+  round3  :   1 passes,   0 with prompt_history
+  round4  :   1 passes,   1 with prompt_history
+  round5  :   1 passes,   0 with prompt_history
+  TOTAL   :   6 passes,   2 with prompt_history
+
+📊 Model: gpt-4.1
+----------------------------------------
+  round1  :   8 passes,   7 with prompt_history
+  round2  :   7 passes,   3 with prompt_history
+  round3  :   8 passes,   7 with prompt_history
+  round4  :   8 passes,   5 with prompt_history
+  round5  :   6 passes,   4 with prompt_history
+  TOTAL   :  37 passes,  26 with prompt_history
+
+📊 Model: llama3.3
+----------------------------------------
+  round1  :   7 passes,   2 with prompt_history
+  round2  :   7 passes,   1 with prompt_history
+  round3  :   7 passes,   2 with prompt_history
+  round4  :   7 passes,   1 with prompt_history
+  round5  :   7 passes,   3 with prompt_history
+  TOTAL   :  35 passes,   9 with prompt_history
+
+📊 Model: o4-mini
+----------------------------------------
+  round1  :  13 passes,   4 with prompt_history
+  round2  :  12 passes,   3 with prompt_history
+  round3  :  16 passes,   3 with prompt_history
+  round4  :  15 passes,   5 with prompt_history
+  round5  :  15 passes,   6 with prompt_history
+  TOTAL   :  71 passes,  21 with prompt_history
+
+
+BENCHMARK STATISTICS - ALL SOLUTIONS
+================================================================================
+(Shows how many times each benchmark was successfully solved by each model across all 5 rounds)
+
+Benchmark                      | gemini-2.0-flash | gemini-2.0-flash-low |       gemma3 |      gpt-4.1 |     llama3.3 |      o4-mini | Total
+----------------------------------------------------------------------------------------------------------------------------------
+issue_104875_src.ll            |            0 |            5 |            0 |            0 |            0 |            0 |     5
+issue_107228_src.ll            |            0 |            5 |            0 |            1 |            0 |            5 |    11
+issue_108451_src.ll            |            5 |            5 |            0 |            4 |            5 |            5 |    24
+issue_108559_src1.ll           |            5 |            5 |            0 |            4 |            5 |            5 |    24
+issue_110591_src.ll            |            5 |            5 |            0 |            5 |            5 |            5 |    25
+issue_115466_src.ll            |            0 |            5 |            1 |            4 |            5 |            5 |    20
+issue_118155_src.ll            |            0 |            3 |            0 |            0 |            0 |            2 |     5
+issue_122235_src.ll            |            5 |            2 |            0 |            5 |            5 |            0 |    17
+issue_122388_src.ll            |            5 |            4 |            0 |            3 |            0 |            0 |    12
+issue_123175_src.ll            |            0 |            0 |            0 |            0 |            0 |            0 |     0
+issue_126056_src.ll            |            1 |            5 |            0 |            4 |            0 |            5 |    15
+issue_128475_src.ll            |            0 |            2 |            0 |            0 |            0 |            5 |     7
+issue_128778_src1.ll           |            1 |            5 |            0 |            1 |            0 |            5 |    12
+issue_129947_src1.ll           |            0 |            1 |            0 |            0 |            0 |            0 |     1
+issue_131444_src.ll            |            0 |            0 |            0 |            0 |            0 |            0 |     0
+issue_131824_src.ll            |            1 |            3 |            0 |            1 |            0 |            3 |     8
+issue_132508_src.ll            |            5 |            2 |            2 |            3 |            5 |            5 |    22
+issue_134318_src.ll            |            0 |            0 |            0 |            0 |            0 |            0 |     0
+issue_135411_src.ll            |            0 |            5 |            0 |            1 |            0 |            5 |    11
+issue_137161_src.ll            |            2 |            0 |            0 |            0 |            0 |            1 |     3
+issue_141479_src.ll            |            0 |            5 |            0 |            0 |            0 |            5 |    10
+issue_141753_src.ll            |            0 |            1 |            0 |            0 |            0 |            2 |     3
+issue_141930_src.ll            |            2 |            5 |            3 |            0 |            5 |            5 |    20
+issue_142497_src.ll            |            0 |            1 |            0 |            1 |            0 |            1 |     3
+issue_142593_src.ll            |            0 |            4 |            0 |            0 |            0 |            2 |     6
+issue_143259_src.ll            |            0 |            0 |            0 |            0 |            0 |            0 |     0
+----------------------------------------------------------------------------------------------------------------------------------
+TOTAL                          |           37 |           78 |            6 |           37 |           35 |           71 |   264
+
+
+BENCHMARK STATISTICS - WITHOUT PROMPT_HISTORY FILES
+================================================================================
+(Shows how many times each benchmark was successfully solved by each model WITHOUT prompt_history files)
+
+Benchmark                      | gemini-2.0-flash | gemini-2.0-flash-low |       gemma3 |      gpt-4.1 |     llama3.3 |      o4-mini | Total
+----------------------------------------------------------------------------------------------------------------------------------
+issue_104875_src.ll            |            0 |            1 |            0 |            0 |            0 |            0 |     1
+issue_107228_src.ll            |            0 |            5 |            0 |            0 |            0 |            4 |     9
+issue_108451_src.ll            |            5 |            4 |            0 |            1 |            5 |            2 |    17
+issue_108559_src1.ll           |            5 |            4 |            0 |            1 |            5 |            4 |    19
+issue_110591_src.ll            |            5 |            2 |            0 |            2 |            5 |            3 |    17
+issue_115466_src.ll            |            0 |            5 |            1 |            3 |            5 |            5 |    19
+issue_118155_src.ll            |            0 |            3 |            0 |            0 |            0 |            2 |     5
+issue_122235_src.ll            |            2 |            0 |            0 |            0 |            0 |            0 |     2
+issue_122388_src.ll            |            5 |            4 |            0 |            2 |            0 |            0 |    11
+issue_123175_src.ll            |            0 |            0 |            0 |            0 |            0 |            0 |     0
+issue_126056_src.ll            |            0 |            5 |            0 |            1 |            0 |            5 |    11
+issue_128475_src.ll            |            0 |            2 |            0 |            0 |            0 |            4 |     6
+issue_128778_src1.ll           |            0 |            0 |            0 |            0 |            0 |            3 |     3
+issue_129947_src1.ll           |            0 |            0 |            0 |            0 |            0 |            0 |     0
+issue_131444_src.ll            |            0 |            0 |            0 |            0 |            0 |            0 |     0
+issue_131824_src.ll            |            0 |            0 |            0 |            0 |            0 |            0 |     0
+issue_132508_src.ll            |            5 |            2 |            0 |            0 |            2 |            3 |    12
+issue_134318_src.ll            |            0 |            0 |            0 |            0 |            0 |            0 |     0
+issue_135411_src.ll            |            0 |            5 |            0 |            1 |            0 |            5 |    11
+issue_137161_src.ll            |            0 |            0 |            0 |            0 |            0 |            0 |     0
+issue_141479_src.ll            |            0 |            5 |            0 |            0 |            0 |            4 |     9
+issue_141753_src.ll            |            0 |            0 |            0 |            0 |            0 |            1 |     1
+issue_141930_src.ll            |            2 |            5 |            3 |            0 |            4 |            5 |    19
+issue_142497_src.ll            |            0 |            0 |            0 |            0 |            0 |            0 |     0
+issue_142593_src.ll            |            0 |            0 |            0 |            0 |            0 |            0 |     0
+issue_143259_src.ll            |            0 |            0 |            0 |            0 |            0 |            0 |     0
+----------------------------------------------------------------------------------------------------------------------------------
+TOTAL                          |           29 |           52 |            4 |           11 |           26 |           50 |   172
+
+
+SUMMARY
+================================================================================
+Total unique benchmarks found: 26
+Total models analyzed: 6
+Total successful solutions across all models and rounds: 264
+Total solutions WITHOUT prompt_history files: 172
+Total solutions WITH prompt_history files: 92
+Most successful model (all solutions): gemini-2.0-flash-low with 78 total solutions
+Most successful model (without prompt_history): gemini-2.0-flash-low with 52 solutions
+Most solved benchmark (all solutions): issue_110591_src.ll (solved 25 times)
+Least solved benchmark (all solutions): issue_123175_src.ll (solved 0 times)
+Most solved benchmark (without prompt_history): issue_108559_src1.ll (solved 19 times)

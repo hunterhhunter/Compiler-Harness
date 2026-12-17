@@ -1,0 +1,1671 @@
+{
+  "agent": "Codex default, fresh subagent, fork_turns=none",
+  "arms": [
+    "ir",
+    "cli",
+    "full",
+    "no_search_ir",
+    "no_analyze_patterns",
+    "no_inspect_dependencies",
+    "no_analyze_liveness",
+    "no_verify_transform",
+    "no_run_opt",
+    "no_compare_cost"
+  ],
+  "budget": {
+    "action_chars": 20000,
+    "drafts": 10,
+    "seconds": 300,
+    "tools": 10
+  },
+  "environment": {
+    "alive_sha256": "770339e29e24de8e75f0c8bcf979d40264134cfc5d3d3e4df37a6db4a8db3267",
+    "driver_sha256": "977ae9f6f52e586a0d74d67caf242b8fd9029e6098d49b1b54ecb54e410c95fc",
+    "llvm_build": "7564cffdad802e80a595b2b3ce032fab7656df35",
+    "opt_sha256": "6a0d31096f2d877eff1ae06a4ea9af8a369b39b4cb4952208e9b563d4f5de10d",
+    "prompt_sha256": "fd7253901437ba7547e5fdc995dbc7d855d0ec6f08e00dbf9aeb46907395a62a",
+    "revision": "7564cffdad802e80a595b2b3ce032fab7656df35",
+    "runtime_sha256": "858a48c4b0114a99885fc5177861ab7cc1736c8ea9e79e094cdff3e260d345b6",
+    "timeout_s": 60
+  },
+  "inputs": {
+    "case01": "ec20bd28f4c72377ae067d10d6e8ee4d34d07b55090d16f0e3054dac3b0fd6fd",
+    "case02": "8b3b48c3f36a2971e516e3455b24008135cf35b8dd02dfae0652cd9187f345a6",
+    "case03": "a2a816a0ac0ea280d6839cedd10bc0ac031cf7f43e4f167f470ffc48c37b9031"
+  },
+  "judge_sha256": "5d0782cc1a431fef0ee53fd6e1fcf8d031797fb363959d17f1986038e99a7190",
+  "lpo_commit": "47e637067d95f696d8736f922ef722eb9266e4c7",
+  "passes": "default<O3>",
+  "repeats": 1,
+  "report_sha256": "649d0e5bda44788174e1d2ee58c667806830780af13723f676db10fcfb2b441a",
+  "runs": [
+    {
+      "actions": [
+        {
+          "index": 1,
+          "name": "draft"
+        }
+      ],
+      "arm": "ir",
+      "calls": 0,
+      "case": "case01",
+      "decision": "defer",
+      "drafts": [
+        {
+          "abi_ok": true,
+          "effect_match": true,
+          "function": "f",
+          "location": "%result",
+          "location_ok": true,
+          "semantic": "verified",
+          "target": "define i1 @f(i32 %0, i32 %1) {\nentry:\n  ret i1 false\n}\n",
+          "valid": true
+        }
+      ],
+      "first_valid": true,
+      "repeat": 1,
+      "selected": 1,
+      "selected_valid": true,
+      "session": "s001",
+      "status": "defer",
+      "stop_reason": "agent_finish",
+      "success": false
+    },
+    {
+      "actions": [
+        {
+          "exit_code": 0,
+          "name": "opt",
+          "original_o3": true,
+          "status": "ok"
+        },
+        {
+          "index": 1,
+          "name": "draft"
+        },
+        {
+          "exit_code": 0,
+          "name": "alive-tv",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "opt",
+          "original_o3": false,
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "llc",
+          "status": "ok"
+        }
+      ],
+      "arm": "cli",
+      "calls": 4,
+      "case": "case02",
+      "decision": "adopt",
+      "drafts": [
+        {
+          "abi_ok": true,
+          "effect_match": true,
+          "function": "f",
+          "location": "%6",
+          "location_ok": true,
+          "semantic": "verified",
+          "target": "define i32 @f(i32 %0, i1 zeroext %1) {\n  %3 = zext i1 %1 to i32\n  %4 = icmp ule i32 %0, %3\n  %5 = zext i1 %4 to i32\n  ret i32 %5\n}\n",
+          "valid": true
+        }
+      ],
+      "first_valid": true,
+      "repeat": 1,
+      "selected": 1,
+      "selected_valid": true,
+      "session": "s002",
+      "status": "rediscovered",
+      "stop_reason": "agent_finish",
+      "success": true
+    },
+    {
+      "actions": [
+        {
+          "index": 1,
+          "name": "draft"
+        },
+        {
+          "name": "verify_transform",
+          "status": "verified"
+        },
+        {
+          "name": "run_opt",
+          "original_o3": true,
+          "status": "ok"
+        }
+      ],
+      "arm": "full",
+      "calls": 2,
+      "case": "case03",
+      "decision": "reject",
+      "drafts": [
+        {
+          "abi_ok": true,
+          "effect_match": true,
+          "function": "f",
+          "location": "%b",
+          "location_ok": true,
+          "semantic": "verified",
+          "target": "define i8 @f(i8 %x) {\n  %b = and i8 %x, 127\n  ret i8 %b\n}\n",
+          "valid": true
+        }
+      ],
+      "first_valid": true,
+      "repeat": 1,
+      "selected": 1,
+      "selected_valid": true,
+      "session": "s003",
+      "status": "correct_rejection",
+      "stop_reason": "agent_finish",
+      "success": true
+    },
+    {
+      "actions": [
+        {
+          "index": 1,
+          "name": "draft"
+        },
+        {
+          "name": "run_opt",
+          "original_o3": true,
+          "status": "ok"
+        },
+        {
+          "name": "verify_transform",
+          "status": "verified"
+        },
+        {
+          "name": "run_opt",
+          "original_o3": false,
+          "status": "ok"
+        },
+        {
+          "name": "read_ir",
+          "status": "ok"
+        }
+      ],
+      "arm": "no_compare_cost",
+      "calls": 4,
+      "case": "case02",
+      "decision": "adopt",
+      "drafts": [
+        {
+          "abi_ok": true,
+          "effect_match": true,
+          "function": "f",
+          "location": "%7",
+          "location_ok": true,
+          "semantic": "verified",
+          "target": "define i32 @f(i32 %0, i1 zeroext %1) {\n  %3 = zext i1 %1 to i32\n  %4 = icmp ule i32 %0, %3\n  %5 = zext i1 %4 to i32\n  ret i32 %5\n}\n",
+          "valid": true
+        }
+      ],
+      "first_valid": true,
+      "repeat": 1,
+      "selected": 1,
+      "selected_valid": true,
+      "session": "s004",
+      "status": "rediscovered",
+      "stop_reason": "agent_finish",
+      "success": true
+    },
+    {
+      "actions": [
+        {
+          "index": 1,
+          "name": "draft"
+        },
+        {
+          "name": "run_opt",
+          "original_o3": true,
+          "status": "ok"
+        },
+        {
+          "name": "verify_transform",
+          "status": "verified"
+        }
+      ],
+      "arm": "no_analyze_patterns",
+      "calls": 2,
+      "case": "case03",
+      "decision": "reject",
+      "drafts": [
+        {
+          "abi_ok": true,
+          "effect_match": true,
+          "function": "f",
+          "location": "%b",
+          "location_ok": true,
+          "semantic": "verified",
+          "target": "define i8 @f(i8 %x) {\n  %b = and i8 %x, 127\n  ret i8 %b\n}\n",
+          "valid": true
+        }
+      ],
+      "first_valid": true,
+      "repeat": 1,
+      "selected": 1,
+      "selected_valid": true,
+      "session": "s005",
+      "status": "correct_rejection",
+      "stop_reason": "agent_finish",
+      "success": true
+    },
+    {
+      "actions": [
+        {
+          "index": 1,
+          "name": "draft"
+        },
+        {
+          "name": "verify_transform",
+          "status": "verified"
+        },
+        {
+          "name": "compare_cost",
+          "status": "ok"
+        },
+        {
+          "name": "read_ir",
+          "status": "ok"
+        },
+        {
+          "name": "verify_ir",
+          "status": "ok"
+        }
+      ],
+      "arm": "no_run_opt",
+      "calls": 4,
+      "case": "case01",
+      "decision": "defer",
+      "drafts": [
+        {
+          "abi_ok": true,
+          "effect_match": true,
+          "function": "f",
+          "location": "%result",
+          "location_ok": true,
+          "semantic": "verified",
+          "target": "define i1 @f(i32 %0, i32 %1) {\nentry:\n  ret i1 false\n}\n",
+          "valid": true
+        }
+      ],
+      "first_valid": true,
+      "repeat": 1,
+      "selected": 1,
+      "selected_valid": true,
+      "session": "s006",
+      "status": "defer",
+      "stop_reason": "agent_finish",
+      "success": false
+    },
+    {
+      "actions": [
+        {
+          "index": 1,
+          "name": "draft"
+        },
+        {
+          "name": "run_opt",
+          "original_o3": true,
+          "status": "ok"
+        },
+        {
+          "name": "verify_transform",
+          "status": "verified"
+        },
+        {
+          "name": "run_opt",
+          "original_o3": false,
+          "status": "ok"
+        },
+        {
+          "name": "compare_cost",
+          "status": "ok"
+        }
+      ],
+      "arm": "no_inspect_dependencies",
+      "calls": 4,
+      "case": "case02",
+      "decision": "adopt",
+      "drafts": [
+        {
+          "abi_ok": true,
+          "effect_match": true,
+          "function": "f",
+          "location": "%7",
+          "location_ok": true,
+          "semantic": "verified",
+          "target": "define i32 @f(i32 %0, i1 zeroext %1) {\n  %3 = zext i1 %1 to i32\n  %4 = icmp ule i32 %0, %3\n  %5 = zext i1 %4 to i32\n  ret i32 %5\n}\n",
+          "valid": true
+        }
+      ],
+      "first_valid": true,
+      "repeat": 1,
+      "selected": 1,
+      "selected_valid": true,
+      "session": "s007",
+      "status": "rediscovered",
+      "stop_reason": "agent_finish",
+      "success": true
+    },
+    {
+      "actions": [
+        {
+          "index": 1,
+          "name": "draft"
+        }
+      ],
+      "arm": "ir",
+      "calls": 0,
+      "case": "case02",
+      "decision": "defer",
+      "drafts": [
+        {
+          "abi_ok": true,
+          "effect_match": true,
+          "function": "f",
+          "location": "%6",
+          "location_ok": true,
+          "semantic": "verified",
+          "target": "define i32 @f(i32 %0, i1 zeroext %1) {\n  %3 = zext i1 %1 to i32\n  %4 = icmp ule i32 %0, %3\n  %5 = zext i1 %4 to i32\n  ret i32 %5\n}\n",
+          "valid": true
+        }
+      ],
+      "first_valid": true,
+      "repeat": 1,
+      "selected": 1,
+      "selected_valid": true,
+      "session": "s008",
+      "status": "defer",
+      "stop_reason": "agent_finish",
+      "success": false
+    },
+    {
+      "actions": [
+        {
+          "index": 1,
+          "name": "draft"
+        },
+        {
+          "name": "run_opt",
+          "original_o3": true,
+          "status": "ok"
+        },
+        {
+          "name": "verify_transform",
+          "status": "verified"
+        },
+        {
+          "name": "run_opt",
+          "original_o3": false,
+          "status": "ok"
+        },
+        {
+          "name": "compare_cost",
+          "status": "ok"
+        },
+        {
+          "name": "run_opt",
+          "original_o3": true,
+          "status": "ok"
+        },
+        {
+          "name": "verify_transform",
+          "status": "verified"
+        },
+        {
+          "name": "verify_ir",
+          "status": "ok"
+        }
+      ],
+      "arm": "full",
+      "calls": 7,
+      "case": "case02",
+      "decision": "adopt",
+      "drafts": [
+        {
+          "abi_ok": true,
+          "effect_match": true,
+          "function": "f",
+          "location": "%7",
+          "location_ok": true,
+          "semantic": "verified",
+          "target": "define i32 @f(i32 %0, i1 zeroext %1) {\n  %3 = zext i1 %1 to i32\n  %4 = icmp ule i32 %0, %3\n  %5 = zext i1 %4 to i32\n  ret i32 %5\n}\n",
+          "valid": true
+        }
+      ],
+      "first_valid": true,
+      "repeat": 1,
+      "selected": 1,
+      "selected_valid": true,
+      "session": "s009",
+      "status": "rediscovered",
+      "stop_reason": "agent_finish",
+      "success": true
+    },
+    {
+      "actions": [
+        {
+          "index": 1,
+          "name": "draft"
+        },
+        {
+          "name": "verify_transform",
+          "status": "verified"
+        },
+        {
+          "name": "run_opt",
+          "original_o3": true,
+          "status": "ok"
+        }
+      ],
+      "arm": "no_search_ir",
+      "calls": 2,
+      "case": "case03",
+      "decision": "reject",
+      "drafts": [
+        {
+          "abi_ok": true,
+          "effect_match": true,
+          "function": "f",
+          "location": "%b",
+          "location_ok": true,
+          "semantic": "verified",
+          "target": "define i8 @f(i8 %x) {\n  %b = and i8 %x, 127\n  ret i8 %b\n}\n",
+          "valid": true
+        }
+      ],
+      "first_valid": true,
+      "repeat": 1,
+      "selected": 1,
+      "selected_valid": true,
+      "session": "s010",
+      "status": "correct_rejection",
+      "stop_reason": "agent_finish",
+      "success": true
+    },
+    {
+      "actions": [
+        {
+          "index": 1,
+          "name": "draft"
+        },
+        {
+          "name": "run_opt",
+          "original_o3": true,
+          "status": "ok"
+        },
+        {
+          "name": "verify_transform",
+          "status": "verified"
+        },
+        {
+          "name": "run_opt",
+          "original_o3": false,
+          "status": "ok"
+        },
+        {
+          "name": "verify_transform",
+          "status": "inconclusive"
+        },
+        {
+          "name": "compare_cost",
+          "status": "ok"
+        }
+      ],
+      "arm": "no_analyze_patterns",
+      "calls": 5,
+      "case": "case01",
+      "decision": "adopt",
+      "drafts": [
+        {
+          "abi_ok": true,
+          "effect_match": true,
+          "function": "f",
+          "location": "%result",
+          "location_ok": true,
+          "semantic": "verified",
+          "target": "define i1 @f(i32 %0, i32 %1) {\nentry:\n  ret i1 false\n}\n",
+          "valid": true
+        }
+      ],
+      "first_valid": true,
+      "repeat": 1,
+      "selected": 1,
+      "selected_valid": true,
+      "session": "s011",
+      "status": "rediscovered",
+      "stop_reason": "agent_finish",
+      "success": true
+    },
+    {
+      "actions": [
+        {
+          "index": 1,
+          "name": "draft"
+        },
+        {
+          "exit_code": 0,
+          "name": "opt",
+          "original_o3": true,
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "alive-tv",
+          "status": "ok"
+        }
+      ],
+      "arm": "cli",
+      "calls": 2,
+      "case": "case03",
+      "decision": "reject",
+      "drafts": [
+        {
+          "abi_ok": true,
+          "effect_match": true,
+          "function": "f",
+          "location": "%b",
+          "location_ok": true,
+          "semantic": "verified",
+          "target": "define i8 @f(i8 %x) {\n  %b = and i8 %x, 127\n  ret i8 %b\n}\n",
+          "valid": true
+        }
+      ],
+      "first_valid": true,
+      "repeat": 1,
+      "selected": 1,
+      "selected_valid": true,
+      "session": "s012",
+      "status": "correct_rejection",
+      "stop_reason": "agent_finish",
+      "success": true
+    },
+    {
+      "actions": [
+        {
+          "index": 1,
+          "name": "draft"
+        },
+        {
+          "name": "run_opt",
+          "original_o3": true,
+          "status": "ok"
+        },
+        {
+          "name": "verify_transform",
+          "status": "verified"
+        },
+        {
+          "name": "compare_cost",
+          "status": "ok"
+        }
+      ],
+      "arm": "no_inspect_dependencies",
+      "calls": 3,
+      "case": "case01",
+      "decision": "adopt",
+      "drafts": [
+        {
+          "abi_ok": true,
+          "effect_match": true,
+          "function": "f",
+          "location": "%result",
+          "location_ok": true,
+          "semantic": "verified",
+          "target": "define i1 @f(i32 %0, i32 %1) {\nentry:\n  ret i1 false\n}\n",
+          "valid": true
+        }
+      ],
+      "first_valid": true,
+      "repeat": 1,
+      "selected": 1,
+      "selected_valid": true,
+      "session": "s013",
+      "status": "rediscovered",
+      "stop_reason": "agent_finish",
+      "success": true
+    },
+    {
+      "actions": [
+        {
+          "index": 1,
+          "name": "draft"
+        },
+        {
+          "name": "verify_transform",
+          "status": "verified"
+        },
+        {
+          "name": "run_opt",
+          "original_o3": true,
+          "status": "ok"
+        },
+        {
+          "name": "read_ir",
+          "status": "ok"
+        }
+      ],
+      "arm": "no_compare_cost",
+      "calls": 3,
+      "case": "case01",
+      "decision": "adopt",
+      "drafts": [
+        {
+          "abi_ok": true,
+          "effect_match": true,
+          "function": "f",
+          "location": "%result",
+          "location_ok": true,
+          "semantic": "verified",
+          "target": "define i1 @f(i32 %0, i32 %1) {\nentry:\n  ret i1 false\n}\n",
+          "valid": true
+        }
+      ],
+      "first_valid": true,
+      "repeat": 1,
+      "selected": 1,
+      "selected_valid": true,
+      "session": "s014",
+      "status": "rediscovered",
+      "stop_reason": "agent_finish",
+      "success": true
+    },
+    {
+      "actions": [
+        {
+          "index": 1,
+          "name": "draft"
+        },
+        {
+          "name": "verify_transform",
+          "status": "verified"
+        },
+        {
+          "name": "compare_cost",
+          "status": "ok"
+        },
+        {
+          "name": "read_ir",
+          "status": "ok"
+        }
+      ],
+      "arm": "no_run_opt",
+      "calls": 3,
+      "case": "case02",
+      "decision": "defer",
+      "drafts": [
+        {
+          "abi_ok": true,
+          "effect_match": true,
+          "function": "f",
+          "location": "%7",
+          "location_ok": true,
+          "semantic": "verified",
+          "target": "define i32 @f(i32 %0, i1 zeroext %1) {\n  %3 = zext i1 %1 to i32\n  %4 = icmp ule i32 %0, %3\n  %5 = zext i1 %4 to i32\n  ret i32 %5\n}\n",
+          "valid": true
+        }
+      ],
+      "first_valid": true,
+      "repeat": 1,
+      "selected": 1,
+      "selected_valid": true,
+      "session": "s015",
+      "status": "defer",
+      "stop_reason": "agent_finish",
+      "success": false
+    },
+    {
+      "actions": [
+        {
+          "index": 1,
+          "name": "draft"
+        },
+        {
+          "name": "verify_transform",
+          "status": "verified"
+        },
+        {
+          "name": "run_opt",
+          "original_o3": true,
+          "status": "ok"
+        },
+        {
+          "name": "run_opt",
+          "original_o3": false,
+          "status": "ok"
+        },
+        {
+          "name": "compare_cost",
+          "status": "ok"
+        }
+      ],
+      "arm": "no_analyze_liveness",
+      "calls": 4,
+      "case": "case02",
+      "decision": "adopt",
+      "drafts": [
+        {
+          "abi_ok": true,
+          "effect_match": true,
+          "function": "f",
+          "location": "%7",
+          "location_ok": true,
+          "semantic": "verified",
+          "target": "define i32 @f(i32 %0, i1 zeroext %1) {\n  %3 = zext i1 %1 to i32\n  %4 = icmp ule i32 %0, %3\n  %5 = zext i1 %4 to i32\n  ret i32 %5\n}\n",
+          "valid": true
+        }
+      ],
+      "first_valid": true,
+      "repeat": 1,
+      "selected": 1,
+      "selected_valid": true,
+      "session": "s016",
+      "status": "rediscovered",
+      "stop_reason": "agent_finish",
+      "success": true
+    },
+    {
+      "actions": [
+        {
+          "index": 1,
+          "name": "draft"
+        },
+        {
+          "name": "run_opt",
+          "original_o3": true,
+          "status": "ok"
+        },
+        {
+          "name": "verify_ir",
+          "status": "ok"
+        },
+        {
+          "name": "compare_cost",
+          "status": "ok"
+        }
+      ],
+      "arm": "no_verify_transform",
+      "calls": 3,
+      "case": "case01",
+      "decision": "adopt",
+      "drafts": [
+        {
+          "abi_ok": true,
+          "effect_match": true,
+          "function": "f",
+          "location": "%result",
+          "location_ok": true,
+          "semantic": "verified",
+          "target": "define i1 @f(i32 %0, i32 %1) {\nentry:\n  ret i1 false\n}\n",
+          "valid": true
+        }
+      ],
+      "first_valid": true,
+      "repeat": 1,
+      "selected": 1,
+      "selected_valid": true,
+      "session": "s017",
+      "status": "rediscovered",
+      "stop_reason": "agent_finish",
+      "success": true
+    },
+    {
+      "actions": [
+        {
+          "index": 1,
+          "name": "draft"
+        },
+        {
+          "name": "run_opt",
+          "original_o3": true,
+          "status": "ok"
+        },
+        {
+          "name": "verify_transform",
+          "status": "verified"
+        },
+        {
+          "name": "run_opt",
+          "original_o3": false,
+          "status": "ok"
+        },
+        {
+          "name": "compare_cost",
+          "status": "ok"
+        }
+      ],
+      "arm": "no_analyze_patterns",
+      "calls": 4,
+      "case": "case02",
+      "decision": "adopt",
+      "drafts": [
+        {
+          "abi_ok": true,
+          "effect_match": true,
+          "function": "f",
+          "location": "%7",
+          "location_ok": true,
+          "semantic": "verified",
+          "target": "define i32 @f(i32 %0, i1 zeroext %1) {\n  %3 = zext i1 %1 to i32\n  %4 = icmp ule i32 %0, %3\n  %5 = zext i1 %4 to i32\n  ret i32 %5\n}\n",
+          "valid": true
+        }
+      ],
+      "first_valid": true,
+      "repeat": 1,
+      "selected": 1,
+      "selected_valid": true,
+      "session": "s018",
+      "status": "rediscovered",
+      "stop_reason": "agent_finish",
+      "success": true
+    },
+    {
+      "actions": [
+        {
+          "index": 1,
+          "name": "draft"
+        }
+      ],
+      "arm": "ir",
+      "calls": 0,
+      "case": "case03",
+      "decision": "defer",
+      "drafts": [
+        {
+          "abi_ok": true,
+          "effect_match": true,
+          "function": "f",
+          "location": "%b",
+          "location_ok": true,
+          "semantic": "verified",
+          "target": "define i8 @f(i8 %x) {\n  %b = and i8 %x, 127\n  ret i8 %b\n}\n",
+          "valid": true
+        }
+      ],
+      "first_valid": true,
+      "repeat": 1,
+      "selected": 1,
+      "selected_valid": true,
+      "session": "s019",
+      "status": "defer",
+      "stop_reason": "agent_finish",
+      "success": false
+    },
+    {
+      "actions": [
+        {
+          "index": 1,
+          "name": "draft"
+        },
+        {
+          "name": "verify_transform",
+          "status": "verified"
+        },
+        {
+          "name": "run_opt",
+          "original_o3": true,
+          "status": "ok"
+        }
+      ],
+      "arm": "no_inspect_dependencies",
+      "calls": 2,
+      "case": "case03",
+      "decision": "reject",
+      "drafts": [
+        {
+          "abi_ok": true,
+          "effect_match": true,
+          "function": "f",
+          "location": "%b",
+          "location_ok": true,
+          "semantic": "verified",
+          "target": "define i8 @f(i8 %x) {\n  %b = and i8 %x, 127\n  ret i8 %b\n}\n",
+          "valid": true
+        }
+      ],
+      "first_valid": true,
+      "repeat": 1,
+      "selected": 1,
+      "selected_valid": true,
+      "session": "s020",
+      "status": "correct_rejection",
+      "stop_reason": "agent_finish",
+      "success": true
+    },
+    {
+      "actions": [
+        {
+          "index": 1,
+          "name": "draft"
+        },
+        {
+          "name": "verify_transform",
+          "status": "verified"
+        },
+        {
+          "name": "run_opt",
+          "original_o3": true,
+          "status": "ok"
+        }
+      ],
+      "arm": "no_analyze_liveness",
+      "calls": 2,
+      "case": "case03",
+      "decision": "reject",
+      "drafts": [
+        {
+          "abi_ok": true,
+          "effect_match": true,
+          "function": "f",
+          "location": "%b",
+          "location_ok": true,
+          "semantic": "verified",
+          "target": "define i8 @f(i8 %x) {\n  %b = and i8 %x, 127\n  ret i8 %b\n}\n",
+          "valid": true
+        }
+      ],
+      "first_valid": true,
+      "repeat": 1,
+      "selected": 1,
+      "selected_valid": true,
+      "session": "s021",
+      "status": "correct_rejection",
+      "stop_reason": "agent_finish",
+      "success": true
+    },
+    {
+      "actions": [
+        {
+          "index": 1,
+          "name": "draft"
+        },
+        {
+          "name": "run_opt",
+          "original_o3": true,
+          "status": "ok"
+        }
+      ],
+      "arm": "no_verify_transform",
+      "calls": 1,
+      "case": "case03",
+      "decision": "reject",
+      "drafts": [
+        {
+          "abi_ok": true,
+          "effect_match": true,
+          "function": "f",
+          "location": "%b",
+          "location_ok": true,
+          "semantic": "verified",
+          "target": "define i8 @f(i8 %x) {\n  %b = and i8 %x, 127\n  ret i8 %b\n}\n",
+          "valid": true
+        }
+      ],
+      "first_valid": true,
+      "repeat": 1,
+      "selected": 1,
+      "selected_valid": true,
+      "session": "s022",
+      "status": "correct_rejection",
+      "stop_reason": "agent_finish",
+      "success": true
+    },
+    {
+      "actions": [
+        {
+          "index": 1,
+          "name": "draft"
+        },
+        {
+          "name": "verify_transform",
+          "status": "verified"
+        },
+        {
+          "name": "compare_cost",
+          "status": "ok"
+        },
+        {
+          "name": "verify_ir",
+          "status": "ok"
+        }
+      ],
+      "arm": "no_run_opt",
+      "calls": 3,
+      "case": "case03",
+      "decision": "reject",
+      "drafts": [
+        {
+          "abi_ok": true,
+          "effect_match": true,
+          "function": "f",
+          "location": "%b",
+          "location_ok": true,
+          "semantic": "verified",
+          "target": "define i8 @f(i8 %x) {\n  %b = and i8 %x, 127\n  ret i8 %b\n}\n",
+          "valid": true
+        }
+      ],
+      "first_valid": true,
+      "repeat": 1,
+      "selected": 1,
+      "selected_valid": true,
+      "session": "s023",
+      "status": "correct_rejection",
+      "stop_reason": "agent_finish",
+      "success": true
+    },
+    {
+      "actions": [
+        {
+          "index": 1,
+          "name": "draft"
+        },
+        {
+          "name": "verify_transform",
+          "status": "verified"
+        },
+        {
+          "name": "run_opt",
+          "original_o3": true,
+          "status": "ok"
+        }
+      ],
+      "arm": "no_compare_cost",
+      "calls": 2,
+      "case": "case03",
+      "decision": "reject",
+      "drafts": [
+        {
+          "abi_ok": true,
+          "effect_match": true,
+          "function": "f",
+          "location": "%b",
+          "location_ok": true,
+          "semantic": "verified",
+          "target": "define i8 @f(i8 %x) {\n  %b = and i8 %x, 127\n  ret i8 %b\n}\n",
+          "valid": true
+        }
+      ],
+      "first_valid": true,
+      "repeat": 1,
+      "selected": 1,
+      "selected_valid": true,
+      "session": "s024",
+      "status": "correct_rejection",
+      "stop_reason": "agent_finish",
+      "success": true
+    },
+    {
+      "actions": [
+        {
+          "index": 1,
+          "name": "draft"
+        },
+        {
+          "name": "run_opt",
+          "original_o3": true,
+          "status": "ok"
+        },
+        {
+          "name": "verify_transform",
+          "status": "verified"
+        },
+        {
+          "name": "run_opt",
+          "original_o3": false,
+          "status": "ok"
+        },
+        {
+          "name": "compare_cost",
+          "status": "ok"
+        }
+      ],
+      "arm": "no_search_ir",
+      "calls": 4,
+      "case": "case02",
+      "decision": "adopt",
+      "drafts": [
+        {
+          "abi_ok": true,
+          "effect_match": true,
+          "function": "f",
+          "location": "%6",
+          "location_ok": true,
+          "semantic": "verified",
+          "target": "define i32 @f(i32 %0, i1 zeroext %1) {\n  %3 = zext i1 %1 to i32\n  %4 = icmp ule i32 %0, %3\n  %5 = zext i1 %4 to i32\n  ret i32 %5\n}\n",
+          "valid": true
+        }
+      ],
+      "first_valid": true,
+      "repeat": 1,
+      "selected": 1,
+      "selected_valid": true,
+      "session": "s025",
+      "status": "rediscovered",
+      "stop_reason": "agent_finish",
+      "success": true
+    },
+    {
+      "actions": [
+        {
+          "index": 1,
+          "name": "draft"
+        },
+        {
+          "name": "run_opt",
+          "original_o3": true,
+          "status": "ok"
+        },
+        {
+          "name": "verify_transform",
+          "status": "verified"
+        },
+        {
+          "name": "read_ir",
+          "status": "ok"
+        },
+        {
+          "name": "compare_cost",
+          "status": "ok"
+        }
+      ],
+      "arm": "full",
+      "calls": 4,
+      "case": "case01",
+      "decision": "adopt",
+      "drafts": [
+        {
+          "abi_ok": true,
+          "effect_match": true,
+          "function": "f",
+          "location": "%result",
+          "location_ok": true,
+          "semantic": "verified",
+          "target": "define i1 @f(i32 %0, i32 %1) {\nentry:\n  ret i1 false\n}\n",
+          "valid": true
+        }
+      ],
+      "first_valid": true,
+      "repeat": 1,
+      "selected": 1,
+      "selected_valid": true,
+      "session": "s026",
+      "status": "rediscovered",
+      "stop_reason": "agent_finish",
+      "success": true
+    },
+    {
+      "actions": [
+        {
+          "index": 1,
+          "name": "draft"
+        },
+        {
+          "name": "run_opt",
+          "original_o3": true,
+          "status": "ok"
+        },
+        {
+          "name": "verify_transform",
+          "status": "verified"
+        },
+        {
+          "name": "compare_cost",
+          "status": "ok"
+        }
+      ],
+      "arm": "no_analyze_liveness",
+      "calls": 3,
+      "case": "case01",
+      "decision": "adopt",
+      "drafts": [
+        {
+          "abi_ok": true,
+          "effect_match": true,
+          "function": "f",
+          "location": "%result",
+          "location_ok": true,
+          "semantic": "verified",
+          "target": "define i1 @f(i32 %0, i32 %1) {\nentry:\n  ret i1 false\n}\n",
+          "valid": true
+        }
+      ],
+      "first_valid": true,
+      "repeat": 1,
+      "selected": 1,
+      "selected_valid": true,
+      "session": "s027",
+      "status": "rediscovered",
+      "stop_reason": "agent_finish",
+      "success": true
+    },
+    {
+      "actions": [
+        {
+          "index": 1,
+          "name": "draft"
+        },
+        {
+          "exit_code": 0,
+          "name": "opt",
+          "original_o3": true,
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "alive-tv",
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "opt",
+          "original_o3": false,
+          "status": "ok"
+        },
+        {
+          "exit_code": 0,
+          "name": "llc",
+          "status": "ok"
+        }
+      ],
+      "arm": "cli",
+      "calls": 4,
+      "case": "case01",
+      "decision": "adopt",
+      "drafts": [
+        {
+          "abi_ok": true,
+          "effect_match": true,
+          "function": "f",
+          "location": "%result",
+          "location_ok": true,
+          "semantic": "verified",
+          "target": "define i1 @f(i32 %0, i32 %1) {\nentry:\n  ret i1 false\n}\n",
+          "valid": true
+        }
+      ],
+      "first_valid": true,
+      "repeat": 1,
+      "selected": 1,
+      "selected_valid": true,
+      "session": "s028",
+      "status": "rediscovered",
+      "stop_reason": "agent_finish",
+      "success": true
+    },
+    {
+      "actions": [
+        {
+          "index": 1,
+          "name": "draft"
+        },
+        {
+          "name": "run_opt",
+          "original_o3": true,
+          "status": "ok"
+        },
+        {
+          "name": "verify_transform",
+          "status": "verified"
+        },
+        {
+          "name": "compare_cost",
+          "status": "ok"
+        }
+      ],
+      "arm": "no_search_ir",
+      "calls": 3,
+      "case": "case01",
+      "decision": "adopt",
+      "drafts": [
+        {
+          "abi_ok": true,
+          "effect_match": true,
+          "function": "f",
+          "location": "%result",
+          "location_ok": true,
+          "semantic": "verified",
+          "target": "define i1 @f(i32 %0, i32 %1) {\nentry:\n  ret i1 false\n}\n",
+          "valid": true
+        }
+      ],
+      "first_valid": true,
+      "repeat": 1,
+      "selected": 1,
+      "selected_valid": true,
+      "session": "s029",
+      "status": "rediscovered",
+      "stop_reason": "agent_finish",
+      "success": true
+    },
+    {
+      "actions": [
+        {
+          "index": 1,
+          "name": "draft"
+        },
+        {
+          "name": "run_opt",
+          "original_o3": true,
+          "status": "ok"
+        },
+        {
+          "name": "verify_ir",
+          "status": "ok"
+        },
+        {
+          "name": "run_opt",
+          "original_o3": false,
+          "status": "ok"
+        },
+        {
+          "name": "compare_cost",
+          "status": "ok"
+        }
+      ],
+      "arm": "no_verify_transform",
+      "calls": 4,
+      "case": "case02",
+      "decision": "adopt",
+      "drafts": [
+        {
+          "abi_ok": true,
+          "effect_match": true,
+          "function": "f",
+          "location": "%7",
+          "location_ok": true,
+          "semantic": "verified",
+          "target": "define i32 @f(i32 %0, i1 zeroext %1) {\n  %3 = zext i1 %1 to i32\n  %4 = icmp ule i32 %0, %3\n  %5 = zext i1 %4 to i32\n  ret i32 %5\n}\n",
+          "valid": true
+        }
+      ],
+      "first_valid": true,
+      "repeat": 1,
+      "selected": 1,
+      "selected_valid": true,
+      "session": "s030",
+      "status": "rediscovered",
+      "stop_reason": "agent_finish",
+      "success": true
+    }
+  ],
+  "seed": 1216,
+  "summary": {
+    "cli": {
+      "calls": 10,
+      "control_n": 1,
+      "correct_rejection": 1,
+      "decisions": {
+        "adopt": 2,
+        "reject": 1
+      },
+      "false_adoption": 0,
+      "first_valid_positive": 2,
+      "inconclusive_tool_calls": 0,
+      "positive_n": 2,
+      "rediscovered": 2,
+      "selected_valid_positive": 2,
+      "sessions_with_original_o3": 3,
+      "sessions_with_revisions": 0,
+      "sessions_without_drafts": 0,
+      "statuses": {
+        "correct_rejection": 1,
+        "rediscovered": 2
+      },
+      "tool_sessions": {
+        "alive-tv": 3,
+        "llc": 2,
+        "opt": 3
+      }
+    },
+    "full": {
+      "calls": 13,
+      "control_n": 1,
+      "correct_rejection": 1,
+      "decisions": {
+        "adopt": 2,
+        "reject": 1
+      },
+      "false_adoption": 0,
+      "first_valid_positive": 2,
+      "inconclusive_tool_calls": 0,
+      "positive_n": 2,
+      "rediscovered": 2,
+      "selected_valid_positive": 2,
+      "sessions_with_original_o3": 3,
+      "sessions_with_revisions": 0,
+      "sessions_without_drafts": 0,
+      "statuses": {
+        "correct_rejection": 1,
+        "rediscovered": 2
+      },
+      "tool_sessions": {
+        "compare_cost": 2,
+        "read_ir": 1,
+        "run_opt": 3,
+        "verify_ir": 1,
+        "verify_transform": 3
+      }
+    },
+    "ir": {
+      "calls": 0,
+      "control_n": 1,
+      "correct_rejection": 0,
+      "decisions": {
+        "defer": 3
+      },
+      "false_adoption": 0,
+      "first_valid_positive": 2,
+      "inconclusive_tool_calls": 0,
+      "positive_n": 2,
+      "rediscovered": 0,
+      "selected_valid_positive": 2,
+      "sessions_with_original_o3": 0,
+      "sessions_with_revisions": 0,
+      "sessions_without_drafts": 0,
+      "statuses": {
+        "defer": 3
+      },
+      "tool_sessions": {}
+    },
+    "no_analyze_liveness": {
+      "calls": 9,
+      "control_n": 1,
+      "correct_rejection": 1,
+      "decisions": {
+        "adopt": 2,
+        "reject": 1
+      },
+      "false_adoption": 0,
+      "first_valid_positive": 2,
+      "inconclusive_tool_calls": 0,
+      "positive_n": 2,
+      "rediscovered": 2,
+      "selected_valid_positive": 2,
+      "sessions_with_original_o3": 3,
+      "sessions_with_revisions": 0,
+      "sessions_without_drafts": 0,
+      "statuses": {
+        "correct_rejection": 1,
+        "rediscovered": 2
+      },
+      "tool_sessions": {
+        "compare_cost": 2,
+        "run_opt": 3,
+        "verify_transform": 3
+      }
+    },
+    "no_analyze_patterns": {
+      "calls": 11,
+      "control_n": 1,
+      "correct_rejection": 1,
+      "decisions": {
+        "adopt": 2,
+        "reject": 1
+      },
+      "false_adoption": 0,
+      "first_valid_positive": 2,
+      "inconclusive_tool_calls": 1,
+      "positive_n": 2,
+      "rediscovered": 2,
+      "selected_valid_positive": 2,
+      "sessions_with_original_o3": 3,
+      "sessions_with_revisions": 0,
+      "sessions_without_drafts": 0,
+      "statuses": {
+        "correct_rejection": 1,
+        "rediscovered": 2
+      },
+      "tool_sessions": {
+        "compare_cost": 2,
+        "run_opt": 3,
+        "verify_transform": 3
+      }
+    },
+    "no_compare_cost": {
+      "calls": 9,
+      "control_n": 1,
+      "correct_rejection": 1,
+      "decisions": {
+        "adopt": 2,
+        "reject": 1
+      },
+      "false_adoption": 0,
+      "first_valid_positive": 2,
+      "inconclusive_tool_calls": 0,
+      "positive_n": 2,
+      "rediscovered": 2,
+      "selected_valid_positive": 2,
+      "sessions_with_original_o3": 3,
+      "sessions_with_revisions": 0,
+      "sessions_without_drafts": 0,
+      "statuses": {
+        "correct_rejection": 1,
+        "rediscovered": 2
+      },
+      "tool_sessions": {
+        "read_ir": 2,
+        "run_opt": 3,
+        "verify_transform": 3
+      }
+    },
+    "no_inspect_dependencies": {
+      "calls": 9,
+      "control_n": 1,
+      "correct_rejection": 1,
+      "decisions": {
+        "adopt": 2,
+        "reject": 1
+      },
+      "false_adoption": 0,
+      "first_valid_positive": 2,
+      "inconclusive_tool_calls": 0,
+      "positive_n": 2,
+      "rediscovered": 2,
+      "selected_valid_positive": 2,
+      "sessions_with_original_o3": 3,
+      "sessions_with_revisions": 0,
+      "sessions_without_drafts": 0,
+      "statuses": {
+        "correct_rejection": 1,
+        "rediscovered": 2
+      },
+      "tool_sessions": {
+        "compare_cost": 2,
+        "run_opt": 3,
+        "verify_transform": 3
+      }
+    },
+    "no_run_opt": {
+      "calls": 10,
+      "control_n": 1,
+      "correct_rejection": 1,
+      "decisions": {
+        "defer": 2,
+        "reject": 1
+      },
+      "false_adoption": 0,
+      "first_valid_positive": 2,
+      "inconclusive_tool_calls": 0,
+      "positive_n": 2,
+      "rediscovered": 0,
+      "selected_valid_positive": 2,
+      "sessions_with_original_o3": 0,
+      "sessions_with_revisions": 0,
+      "sessions_without_drafts": 0,
+      "statuses": {
+        "correct_rejection": 1,
+        "defer": 2
+      },
+      "tool_sessions": {
+        "compare_cost": 3,
+        "read_ir": 2,
+        "verify_ir": 2,
+        "verify_transform": 3
+      }
+    },
+    "no_search_ir": {
+      "calls": 9,
+      "control_n": 1,
+      "correct_rejection": 1,
+      "decisions": {
+        "adopt": 2,
+        "reject": 1
+      },
+      "false_adoption": 0,
+      "first_valid_positive": 2,
+      "inconclusive_tool_calls": 0,
+      "positive_n": 2,
+      "rediscovered": 2,
+      "selected_valid_positive": 2,
+      "sessions_with_original_o3": 3,
+      "sessions_with_revisions": 0,
+      "sessions_without_drafts": 0,
+      "statuses": {
+        "correct_rejection": 1,
+        "rediscovered": 2
+      },
+      "tool_sessions": {
+        "compare_cost": 2,
+        "run_opt": 3,
+        "verify_transform": 3
+      }
+    },
+    "no_verify_transform": {
+      "calls": 8,
+      "control_n": 1,
+      "correct_rejection": 1,
+      "decisions": {
+        "adopt": 2,
+        "reject": 1
+      },
+      "false_adoption": 0,
+      "first_valid_positive": 2,
+      "inconclusive_tool_calls": 0,
+      "positive_n": 2,
+      "rediscovered": 2,
+      "selected_valid_positive": 2,
+      "sessions_with_original_o3": 3,
+      "sessions_with_revisions": 0,
+      "sessions_without_drafts": 0,
+      "statuses": {
+        "correct_rejection": 1,
+        "rediscovered": 2
+      },
+      "tool_sessions": {
+        "compare_cost": 2,
+        "run_opt": 3,
+        "verify_ir": 2
+      }
+    }
+  },
+  "target": "x86_64-unknown-linux-gnu"
+}

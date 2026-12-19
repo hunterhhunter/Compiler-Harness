@@ -5,8 +5,6 @@ import json
 from tests.support import HarnessCase, fixture
 
 
-# Public signatures from docs/implementation-plan.md. A required field is
-# different from a field an individual backend might ask for at run time.
 REQUIRED = {
     "compile_model": ["model", "compiler"],
     "list_ir_artifacts": ["build_id"],

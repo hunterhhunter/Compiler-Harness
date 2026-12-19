@@ -2,6 +2,22 @@
 
 [프로젝트 개요](../README.md) · [벤치마크 실행](../benchmarks/llvm_opt_mini/README.md) · [테스트](../tests/README.md)
 
+## 구성과 호출 규약
+
+FoldScout는 에이전트가 선택한 도구를 한 번 실행하고 결과를 기록·반환한다. 조사할 함수, 후보, 다음 도구와 종료 시점은 에이전트가 결정한다. 도구는 [모델 컴파일 2개](<1. compile tools.md>), [IR 탐색 10개](<2. ir search tools.md>), [후보 검증 6개](<3. validation tools.md>)로 구성된다. 이 분류는 호출 순서를 제한하지 않는다.
+
+| 구성 요소 | 역할 |
+| --- | --- |
+| [registry.py](../harness/registry.py) | 도구 이름과 Python 함수를 연결하고 함수의 타입 정보로 입력 스키마를 생성한다. |
+| [runtime.py](../harness/runtime.py) | 요청 인자를 검사하고 도구를 실행하며, 외부 명령의 시간 제한과 실행 로그를 관리한다. |
+| [store.py](../harness/store.py) | IR, 빌드, 후보 버전, 요청과 응답을 실행 디렉터리에 저장한다. |
+| [tools/](../harness/tools/) · [adapters/](../harness/adapters/) | 도구 구현과 컴파일러별 입력 처리·산출물 수집을 담당한다. |
+| [native/ir-query/](../native/ir-query/) | LLVM으로 IR을 파싱하고 구조·정의·사용 관계와 분석 결과를 반환한다. |
+
+`artifact_id`는 저장된 IR 한 버전을 가리킨다. `value_ref`는 그 산출물 안의 함수와 값 위치를 식별하므로 다른 함수의 같은 이름과 구별된다. 원본 위치·가설·근거를 요청의 `candidate`에 담거나 `verify_transform`을 호출하면 `candidate_version`으로 기록된다. 수정 후보는 `parent`로 이전 버전과 연결한다.
+
+실험에서 사용하는 [에이전트 지침](agent-loop/01-system-prompt.md)은 실행 시 읽는 입력이다. [A·B·C 실행 방법](agent-loop/abc-trials.md)은 지침 제공 방식별 세션 실행과 보조 실험 재현을 설명한다.
+
 ## 실행 환경
 
 Linux에서 Python 3.10 이상, Git, CMake, C++17 컴파일러와 LLVM 개발 파일을 사용한다. Python 패키지는 표준 라이브러리만 사용한다. 첫 IR 질의 시 [C++ 분석기](../native/ir-query)를 해당 LLVM에 맞춰 `build/`에 자동 빌드한다.

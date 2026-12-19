@@ -10,8 +10,8 @@ _PAGES = {"read_ir": "instructions", "search_ir": "matches", "analyze_patterns":
 
 
 def _fragments():
-    """Split the four agent-facing blocks in document order, excluding reviewer notes."""
-    source = _PROMPT.read_text(encoding="utf-8").split("\n## 설계 검토 메모", 1)[0]
+    """Split the four agent-facing blocks in document order, excluding documentation."""
+    source = _PROMPT.read_text(encoding="utf-8").split("\n## 지침 로딩", 1)[0]
     common, compile_stage, search, validation = re.findall(
         r"^```text\n(.*?)\n^```$", source, re.MULTILINE | re.DOTALL)
     entry, artifacts = compile_stage.split("\n\n")

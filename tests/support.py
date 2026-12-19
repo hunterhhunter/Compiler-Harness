@@ -1,4 +1,4 @@
-"""The only bridge from the tests to the proposed harness runtime."""
+"""Shared fixtures and assertions for the harness runtime tests."""
 
 import json
 import os
@@ -33,8 +33,7 @@ def make_runtime(root, **config):
         if exc.name not in {"harness", "harness.runtime"}:
             raise
         raise AssertionError(
-            "Missing harness.runtime.Runtime. These are pre-implementation "
-            "contract tests. Run the independent oracle tests separately."
+            "Missing harness.runtime.Runtime. Run tests from the repository root."
         ) from None
     return Runtime(root=root, **config)
 

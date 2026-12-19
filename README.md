@@ -11,7 +11,7 @@
 - **RQ1.** IR만 읽을 때, LLVM 명령행 도구를 사용할 때, 전체 하네스를 사용할 때 목표 함수의 순위는 어떻게 달라지는가?
 - **RQ2.** 최적화 패스 실행, 의미 검증, 비용 비교 도구를 하나씩 제외하면 탐색 정확도와 실행 시간은 어떻게 달라지는가?
 
-![그림 1. LLVM IR 입력부터 도구 선택, 순위 제출 및 정답 대조까지의 흐름](docs/paper/figures/figure-1-harness-scoring.png)
+![그림 1. LLVM IR 입력부터 도구 선택, 순위 제출 및 정답 대조까지의 흐름](docs/figures/figure-1-harness-scoring.png)
 
 **그림 1. FoldScout의 탐색 및 평가 절차** · [편집용 PowerPoint](docs/figures/LLVM-Compiler-Harness-Scoring.pptx)
 
@@ -42,7 +42,7 @@
 
 ## 사례 분석
 
-![그림 2. InstCombine 7번 문제와 VectorCombine 4번 문제의 원본 IR, 대체 IR, 정적 비용과 목표 순위 비교](docs/paper/figures/figure-2-instcombine-vectorcombine.png)
+![그림 2. InstCombine 7번 문제와 VectorCombine 4번 문제의 원본 IR, 대체 IR, 정적 비용과 목표 순위 비교](docs/figures/figure-2-instcombine-vectorcombine.png)
 
 **그림 2. Full Harness의 최적화 후보와 함수 선택 결과** · [편집용 PowerPoint](docs/figures/Figure-2-InstCombine-VectorCombine.pptx)
 

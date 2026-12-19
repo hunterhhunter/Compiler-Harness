@@ -18,11 +18,9 @@ __pycache__/
 .DS_Store
 
 # Publish only the two final figures and their editable slides.
-/docs/paper/*
-!/docs/paper/figures/
-/docs/paper/figures/*
-!/docs/paper/figures/figure-1-harness-scoring.png
-!/docs/paper/figures/figure-2-instcombine-vectorcombine.png
+/docs/paper/
 /docs/figures/*
+!/docs/figures/figure-1-harness-scoring.png
+!/docs/figures/figure-2-instcombine-vectorcombine.png
 !/docs/figures/LLVM-Compiler-Harness-Scoring.pptx
 !/docs/figures/Figure-2-InstCombine-VectorCombine.pptx

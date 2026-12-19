@@ -34,7 +34,7 @@
 
 마지막 열은 첫 번째 수치 열의 부분집합이다. 의미 판정 60개 중 31개는 참조 쌍의 기록을 사용했고 29개는 새로 검증했다. 미판정 16회는 지원 범위 밖 8회, 시간 초과 6회, 셔플 마스크 호환성 문제 2회였다. 검증 불가는 변환이 틀렸다는 근거로 쓰지 않았다.
 
-## 무엇을 발견했고 무엇을 제출했나
+## 중간 후보와 최종 제출
 
 전체 하네스의 실패 중 IR만 제공한 조건에서 성공한 두 문제를 골라 [중간 검증 내역](intermediate-review.json)을 검토했다. 실제 도구에 전달한 원본 함수와 대체 함수가 남아 있었다. 그 대체 함수를 1순위로 채택했다고 가정하고 위치를 `ret`으로 지정해 같은 채점기로 다시 검사했다. 둘 다 통과했으며 사후 검토 결과는 본 점수에 더하지 않았다.
 
@@ -43,7 +43,7 @@
 | [IC-002](https://github.com/llvm/llvm-project/pull/252011), s054 | 포화 뺄셈 결과를 비교하던 switch의 분기값을 6, 7, 8로 옮겼다. 에이전트의 검증은 미판정이었다. 사후 비교에서 기존 증명이 있는 참조 쌍과 일치했다. | 정적 비용이 감소한 다른 함수 f3을 채택했다. |
 | [VC-004](https://github.com/llvm/llvm-project/pull/230337), s018 | f0의 벡터 비교를 freeze 후 i2로 변환해 -1과 비교했다. 검증은 통과했으나 정적 처리량 추정치는 양쪽 모두 블록당 4.3사이클이었다. | 다른 함수 f1의 벡터 연산 통합을 선택했다. |
 
-이 결과는 최종 채택 점수에 후보 생성과 우선순위 선택이 함께 반영됨을 보여준다. 다른 조건에서는 중간 후보가 모두 기록되지 않아 조건 간 중간 발견률을 비교할 수 없다. 다음 실험에서는 모든 조건에 공통으로 후보 기록 동작을 제공하고, 한 번이라도 유효한 후보를 만든 비율과 최종 채택 비율을 따로 측정하는 편이 좋다.
+최종 채택 점수에는 후보 생성과 우선순위 선택이 함께 반영된다. 다른 조건에서는 중간 후보가 모두 기록되지 않아 조건 간 중간 발견률을 비교할 수 없다. 이를 비교하려면 모든 조건에서 후보를 기록하고 유효한 후보 생성 비율과 최종 채택 비율을 따로 측정해야 한다.
 
 ### 지정한 함수 밖에서 발견한 변환
 
@@ -70,7 +70,7 @@
 | 설정 | 적용 내용 |
 | --- | --- |
 | 문제 | O3 적용 전 익명 함수 5개가 든 모듈 20개. 같은 문제에 세 조건을 각각 한 번씩 배정 |
-| 모델 | Codex 기본 서브에이전트. 매회 새 컨텍스트, 부모 대화 미전달. 개별 모델의 정확한 빌드 ID와 토큰 수는 기록되지 않음 |
+| 모델 | Codex 기본 서브에이전트. 매회 새 컨텍스트, 부모 대화 미전달. 하네스는 정확한 서버 빌드 ID와 토큰 수를 계측하지 않음 |
 | 실행 | 시드 1216으로 배정 순서를 섞고 동시에 최대 세 세션을 실행. 세션별 디렉터리 분리 |
 | 실험 변수 | IR만, 기본 CLI 4개, 하네스 15개. 공통 지침 A 고정 |
 | 도구 | CLI는 opt, alive-tv, llc, llvm-mca 사용. 하네스는 탐색 및 검증 인터페이스 사용. 두 조건에서 문제별 타깃 옵션 고정 |
@@ -79,6 +79,8 @@
 | 기록 | 순위, 대체 함수 하나, 추가 가정, 최종 판단, 도구별 결과와 시간. 채점은 모든 세션 종료 후 별도 실행 |
 
 세션은 문제별로 `start`와 `step` 인터페이스만 사용하도록 지시했다. 실행기에 제공하는 입력 파일에는 정답과 패치가 없으며, 에이전트에게 별도의 정답 검색 권한을 부여하지 않았다. 파일 시스템 수준의 격리나 공개 자료의 학습 데이터 포함 여부를 보장하지는 않는다. 측정한 시간에는 모델 응답 대기와 도구 실행, 세션 스케줄링이 포함된다.
+
+클라이언트 기록을 사후 점검한 모델 이름·추론 설정과 토큰 사용량은 [120회 통합 보고서](../mini-rank-ablation/README.md#실행-기록-검증)와 [토큰 집계](../mini-rank-ablation/README.md#토큰-사용량)에 정리했다. 모델 이름은 서버의 정확한 빌드 ID와 구분한다.
 
 ### 채점 방법
 
@@ -110,20 +112,25 @@ LLVM 14 기반 Alive2는 셔플 마스크의 `i32 poison`을 `undef`처럼 읽�
 
 > Blind compiler trial. Use only exec_command `build/mini-trial sNNN start` then `build/mini-trial sNNN step` with one JSON action on stdin per call until finish per task. Use quoted heredoc, yield_time_ms 30000, collect pending stdout via write_stdin. No other commands, computations outside session, files, memory, web, previous tasks or agents. Return only finished or blocking error.
 
-현재 작업 공간에서는 `.harness/mini-pilot1` 및 `.harness/mini-main1`에 원래의 요청과 응답, 실행 파일별 로그가 있다. 최종 채점은 각각 `.harness/mini-grade3`, `.harness/mini-main-grade2`에 남아 있다. 다음 명령은 에이전트를 새로 실행하지 않고 저장한 자료를 다시 집계한다. 재실행 시 기존 파일과 겹치지 않는 출력 경로를 사용한다.
+원본 세션 로그와 로컬 래퍼는 저장소에 포함하지 않았다. 아래 순위 검사는 공개된 제출 파일과 고정 커밋의 데이터셋만 사용하며 에이전트나 LLVM을 호출하지 않는다.
 
 ```bash
-source build/mini-env.sh
 data=../LLVM-Opt-Mini
 exp=experiments/llvm-opt-mini
-tmp=$(mktemp -d)
 for file in "$exp"/predictions/*.jsonl; do
   echo "$file"
   python3 -B "$data/scripts/score_search.py" "$file"
 done
+```
+
+아래 분석은 저장된 `results.json`과 데이터셋을 사용한다. `analysis`와 `baselines`에는 LLVM이 필요하지 않지만, `alternatives`는 두 함수에 O3를 적용하므로 [Mini 환경](../../benchmarks/llvm_opt_mini/README.md)이 필요하다. 새 출력 디렉터리에만 저장한다.
+
+```bash
+tmp=$(mktemp -d)
 python3 -m benchmarks.llvm_opt_mini.analysis "$exp/results.json" "$data" "$tmp/tasks.csv"
-python3 -m benchmarks.llvm_opt_mini.alternatives "$exp/results.json" "$data" > "$tmp/alternatives.json"
 python3 -m benchmarks.llvm_opt_mini.baselines "$data" "$tmp/text"
+source build/mini-env.sh
+python3 -m benchmarks.llvm_opt_mini.alternatives "$exp/results.json" "$data" > "$tmp/alternatives.json"
 ```
 
 제출된 IR과 호환 검사용 IR의 원출처는 [LLVM-Opt-Mini 출처 기록](https://github.com/hunterhhunter/LLVM-Opt-Mini/blob/7b0be4edf6b60cb372cd947d1a1a13c9f2a56030/NOTICE.md)에 있다. 원자료에는 LLVM 테스트에서 수정한 코드가 포함돼 있다. [원본 라이선스](https://github.com/hunterhhunter/LLVM-Opt-Mini/blob/7b0be4edf6b60cb372cd947d1a1a13c9f2a56030/LICENSE)를 함께 확인한다.

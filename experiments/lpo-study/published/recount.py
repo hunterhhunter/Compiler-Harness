@@ -1,12 +1,13 @@
 """Recount published RQ1 logs and compare them to Xu et al. Table 2, p. 1144."""
+import argparse
 import csv
 from pathlib import Path
 import subprocess
 import sys
 
 
-OUT = Path(__file__).resolve().parent
-ROOT = OUT.parents[2] / "build/lpo-artifact"
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2] / "build/lpo-artifact"
 PIN = "47e637067d95f696d8736f922ef722eb9266e4c7"
 # Paper columns in order. Each pair is (without feedback, full LPO).
 MODELS = {
@@ -19,14 +20,21 @@ MODELS = {
 }
 
 
-def write_csv(name, rows):
-    with (OUT / name).open("w", encoding="utf-8", newline="") as stream:
+def write_csv(output, name, rows):
+    with (output / name).open("x", encoding="utf-8", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
 
 
-def main():
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", type=Path, default=ROOT.parent / "lpo-published-results",
+                        help="New output directory (default: build/lpo-published-results)")
+    output = parser.parse_args(argv).out
+    if output.exists():
+        parser.error(f"Output directory already exists: {output}")
+
     def git(*args):
         return subprocess.check_output(["git", *args], cwd=ROOT, text=True).strip()
 
@@ -37,7 +45,7 @@ def main():
     raw = subprocess.check_output([sys.executable, "-B", "parse_rq1_results.py"], cwd=ROOT, text=True)
     raw = raw.replace(str(ROOT.resolve()), "build/lpo-artifact")
     paper = {}
-    for line in (OUT / "table2.txt").read_text().splitlines():
+    for line in (HERE / "table2.txt").read_text().splitlines():
         if not line or line.startswith("#"):
             continue
         issue, *pairs = line.split()
@@ -85,9 +93,11 @@ def main():
                          ("minus", "Total solutions WITHOUT prompt_history files")):
         hits = sum(row["archive_hits"] for row in summary if row["method"] == method)
         assert f"{text}: {hits}\n" in raw
-    (OUT / "parse-rq1.txt").write_text(raw, encoding="utf-8")
-    write_csv("by-issue.csv", details)
-    write_csv("summary.csv", summary)
+    output.mkdir(parents=True, exist_ok=False)
+    (output / "parse-rq1.txt").write_text(raw, encoding="utf-8")
+    write_csv(output, "by-issue.csv", details)
+    write_csv(output, "summary.csv", summary)
+    print(output)
 
 
 if __name__ == "__main__":

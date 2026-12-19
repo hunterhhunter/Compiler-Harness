@@ -2,6 +2,7 @@
 from collections import Counter
 from hashlib import sha256
 from pathlib import Path
+import argparse
 import csv
 import json
 import os
@@ -15,11 +16,8 @@ ROOT = HERE.parents[2]
 LPO = ROOT / "build/lpo-artifact"
 WORK = ROOT / "build/lpo-extractor-study"
 SEARCH = ROOT.parent / "LLVM-Opt-Mini/search"
-OPT = Path(os.environ["OPT"]).resolve()
-CFG = OPT.with_name("llvm-config")
 CLONE = "47e637067d95f696d8736f922ef722eb9266e4c7"
 PINS = {
-    OPT: "f5e302cd3c1bf8f6e766f1ebcd7ce1db8dfe4b93eb9a7e15dd74cf3607efad59",
     SEARCH / "tasks.jsonl": "5104c38d58edd9764fb7ed777b9dbc413523602d4552bdaa204cdf8d0dda4e45",
     SEARCH / "labels.jsonl": "aeb52169a7db7f2651427afc183dbafc632acc1b9c757f11ecf1d8296476a698",
 }
@@ -29,21 +27,23 @@ def capture(*cmd):
     return sp.check_output(cmd, text=True).strip()
 
 
-def compile_extractor():
+def compile_extractor(opt):
+    config = opt.with_name("llvm-config")
     if (capture("git", "-C", LPO, "rev-parse", "HEAD") != CLONE
             or capture("git", "-C", LPO, "status", "--porcelain", "--", "include", "lib", "tools")):
         raise ValueError("Unrecognized lpo-artifact checkout or local source changes")
-    for file, pin in PINS.items():
+    pins = {opt: "f5e302cd3c1bf8f6e766f1ebcd7ce1db8dfe4b93eb9a7e15dd74cf3607efad59", **PINS}
+    for file, pin in pins.items():
         if sha256(file.read_bytes()).hexdigest() != pin:
             raise ValueError(f"Digest mismatch for {file}")
-    if capture(CFG, "--version") != "23.1.8":
+    if capture(config, "--version") != "23.1.8":
         raise ValueError("Expected LLVM 23.1.8")
     binary = WORK / "lpo-extractor"
     # llvm-config supplies -fno-exceptions, while Extractor.cpp uses throw/catch.
-    cmd = ["clang++", *shlex.split(capture(CFG, "--cxxflags")), "-fexceptions",
+    cmd = ["clang++", *shlex.split(capture(config, "--cxxflags")), "-fexceptions",
            "-std=c++2b", "-Iinclude", "tools/lpo-extractor.cpp", "lib/Extractor.cpp",
            "lib/Deduplicator.cpp", "lib/Utils.cpp",
-           *shlex.split(capture(CFG, "--ldflags", "--link-shared", "--libs", "--system-libs")),
+           *shlex.split(capture(config, "--ldflags", "--link-shared", "--libs", "--system-libs")),
            "-o", binary]
     sp.run(cmd, cwd=LPO, check=True)
     return binary
@@ -68,12 +68,12 @@ def extract(binary, module, out):
     return pieces, counter("duplicate snippets eliminated"), counter("snippets failed to parse")
 
 
-def verify(ir, flags):
-    return sp.run([OPT, *flags, "-passes=verify", "-disable-output", "-"], input=ir,
+def verify(opt, ir, flags):
+    return sp.run([opt, *flags, "-passes=verify", "-disable-output", "-"], input=ir,
                   capture_output=True, text=True)
 
 
-def run_task(binary, base, task, stage):
+def run_task(binary, base, task, stage, opt):
     task_id, flags = task["id"], task["flags"]
     path = base / stage / task_id
     path.mkdir(parents=True)
@@ -82,9 +82,9 @@ def run_task(binary, base, task, stage):
         module.write_text(task["ir"])
     else:
         source = base / "original" / task_id / module.name
-        sp.run([OPT, *flags, "-S", "-passes=default<O3>", source, "-o", module], check=True)
+        sp.run([opt, *flags, "-S", "-passes=default<O3>", source, "-o", module], check=True)
     content = module.read_text()
-    verify(content, flags).check_returncode()
+    verify(opt, content, flags).check_returncode()
     pieces, duplicates, parse_failed = extract(binary, module, path / "extracted")
     emitted, verified = Counter(), Counter()
     for piece in pieces:
@@ -94,7 +94,7 @@ def run_task(binary, base, task, stage):
             raise ValueError(f"Unknown source function {name}")
         emitted[name] += 1
         # launch_lpo.py's default preprocess_ir_pairs prepends the original module.
-        check = verify(content + ir, flags)
+        check = verify(opt, content + ir, flags)
         if check.returncode == 0:
             verified[name] += 1
         else:
@@ -106,7 +106,7 @@ def run_task(binary, base, task, stage):
             diag = path / "diagnose" / name
             diag.mkdir(parents=True)
             single = diag / module.name
-            sp.run([OPT.with_name("llvm-extract"), "-S", f"--func={name}", module,
+            sp.run([opt.with_name("llvm-extract"), "-S", f"--func={name}", module,
                     "-o", single], check=True)
             alone, _, failed = extract(binary, single, diag / "extracted")
             missing[name] = "only_in_isolation" if alone else "parse_failed" if failed else "no_sequence"
@@ -116,16 +116,29 @@ def run_task(binary, base, task, stage):
                 missing=" ".join(f"{name}={reason}" for name, reason in missing.items()))
 
 
-def main():
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", type=Path,
+                        help="New output directory (default: a fresh build/lpo-extractor-study/run-* directory)")
+    args = parser.parse_args(argv)
+    if args.out is not None and args.out.exists():
+        parser.error(f"Output directory already exists: {args.out}")
+    if not os.environ.get("OPT"):
+        parser.error("Set OPT to the pinned LLVM 23.1.8 opt binary")
+    opt = Path(os.environ["OPT"]).resolve()
     WORK.mkdir(parents=True, exist_ok=True)
-    binary = compile_extractor()
+    binary = compile_extractor(opt)
     # The upstream CLI skips pre-existing files, so use a fresh directory every time.
-    base = Path(tempfile.mkdtemp(prefix="run-", dir=WORK))
+    if args.out is None:
+        base = Path(tempfile.mkdtemp(prefix="run-", dir=WORK))
+    else:
+        base = args.out.resolve()
+        base.mkdir(parents=True, exist_ok=False)
     print(base, flush=True)
     tasks = [json.loads(line) for line in (SEARCH / "tasks.jsonl").read_text().splitlines()]
     if len(tasks) != 20 or len({t["id"] for t in tasks}) != 20:
         raise ValueError("Unexpected task count")
-    rows = [run_task(binary, base, task, stage)
+    rows = [run_task(binary, base, task, stage, opt)
             for stage in ("original", "o3") for task in tasks]
     # Label join is strictly after both rounds of extraction.
     labels = {row["id"]: row for row in map(json.loads, (SEARCH / "labels.jsonl").read_text().splitlines())}
@@ -133,7 +146,7 @@ def main():
         label = labels[row["task_id"]]
         row.update(case_id=label["case_id"], answer=label["answer"],
                    answer_snippets=row[label["answer"]])
-    with (HERE / "coverage.csv").open("w", newline="") as file:
+    with (base / "coverage.csv").open("x", encoding="utf-8", newline="") as file:
         writer = csv.DictWriter(file, fieldnames=list(rows[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)

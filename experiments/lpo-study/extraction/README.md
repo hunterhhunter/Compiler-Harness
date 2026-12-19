@@ -22,8 +22,11 @@
 
 ```bash
 source build/mini-env.sh
-python3 experiments/lpo-study/extraction/run.py
-cat build/lpo-extractor-study/last-run.txt
+output=build/lpo-extractor-recheck
+python3 experiments/lpo-study/extraction/run.py --out "$output"
+cmp experiments/lpo-study/extraction/coverage.csv "$output/coverage.csv"
 ```
 
-[실행 스크립트](run.py)는 `opt`, `tasks.jsonl`, `labels.jsonl`의 SHA-256을 검사한다. O3 실행에는 과제별 타깃 플래그를 적용한다. 각 실행의 모듈, 로그와 명령열은 마지막 명령으로 확인한 폴더 아래 `{original,o3}/<task_id>/`에 있다. `extracted/`에는 LPO가 읽는 명령열과 원본 모듈이, `diagnose/`에는 출처로 남지 않은 함수를 `llvm-extract`로 분리한 보조 실험이 있다. [문제별 CSV](coverage.csv)의 `only_in_isolation`은 분리하면 명령열이 나오는 경우이고 `no_sequence`는 분리해도 나오지 않는 경우다. 새 디렉터리에서 두 번 실행해 CSV가 바이트 단위로 같은 것을 확인했다.
+출력 디렉터리는 새 경로여야 한다. `--out`을 생략하면 `build/lpo-extractor-study/run-*`를 새로 만든다. 선택한 경로는 표준 출력과 `build/lpo-extractor-study/last-run.txt`에 남고, 재계산한 `coverage.csv`도 그 경로에 저장된다. 공개 CSV는 덮어쓰지 않는다.
+
+[실행 스크립트](run.py)는 `opt`, `tasks.jsonl`, `labels.jsonl`의 SHA-256을 검사한다. O3 실행에는 과제별 타깃 플래그를 적용한다. 각 실행의 모듈, 로그와 명령열은 출력 폴더의 `{original,o3}/<task_id>/`에 있다. `extracted/`에는 LPO가 읽는 명령열과 원본 모듈이, `diagnose/`에는 출처로 남지 않은 함수를 `llvm-extract`로 분리한 보조 실험이 있다. [문제별 CSV](coverage.csv)의 `only_in_isolation`은 분리하면 명령열이 나오는 경우이고 `no_sequence`는 분리해도 나오지 않는 경우다. 기존 실험에서는 새 디렉터리에서 두 번 실행해 CSV가 바이트 단위로 같은 것을 확인했다.

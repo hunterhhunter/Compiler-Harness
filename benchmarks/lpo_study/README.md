@@ -2,6 +2,8 @@
 
 이 실행기는 두 종류의 입력을 처리한다. [LLVM-Opt-Mini](https://github.com/hunterhhunter/LLVM-Opt-Mini/tree/7b0be4edf6b60cb372cd947d1a1a13c9f2a56030)의 지정 함수 20개에는 IR 단독, LPO, 전체 하네스를 한 번씩 적용한다. [LPO 논문 표 2](https://cs.uwaterloo.ca/~cnsun/public/publication/asplos26/asplos26.pdf#page=9)의 원본 함수 25개에는 공개 런처를 별도로 실행한다. [결과 보고서](../../experiments/lpo-study/README.md)에서 대상과 지표를 확인할 수 있다.
 
+새 실행에는 아래 환경과 외부 에이전트가 필요하다. 저장된 결과표만 확인하려면 설치 없이 [공개 결과 재집계](#공개-결과-재집계)를 실행한다.
+
 ## 준비
 
 [Mini 환경](../llvm_opt_mini/README.md)을 먼저 준비한다. 이전 채점기에는 Mini가 고정한 LLVM 14용 Alive2가 필요하다. 실험 중 LPO와 하네스에서 사용하는 검증기는 동일하게 LLVM 23.1.8에 연결한다. 빌드 스크립트는 Ubuntu 22.04의 g++ 11.4와 libz3-dev 4.8.12를 사용해 Alive2 01a5ec45 소스에서 실행 파일 하나를 만든다. 기존 저장소가 있으면 버전을 검사한다.
@@ -51,14 +53,11 @@ python3 -B -m benchmarks.lpo_study.filter_review "$run" build/new-results/result
 
 [채점기](report.py)는 Mini 단일 함수에서 함수 이름을 원상복구한 뒤 [원래의 비교 로직](../llvm_opt_mini/judge.py)을 호출한다. 위치는 이미 주어졌으므로 내부적으로 양측에 같은 ret 위치를 부여하고 순위와 위치 점수는 보고하지 않는다. 기존 채점기의 엄격한 판정과 별도로 LLVM 23.1.8용 Alive2에서 모듈 둘을 직접 비교한다. 후자는 원본에서 후보로 가는 의미 보존을 검사하며 조건을 추가하지 않는다. 주 지표의 판정을 바꾸지 않는다.
 
-실제 실행 원본은 `.harness/lpo-new1`과 `.harness/lpo-aligned2`에 있다. `.harness/lpo-aligned1`은 새 피드백을 받을 단말이 연결되지 않아 중단된 예비 재실행으로 집계에서 제외했다. 신규 결과 디렉터리에 저장하려면 다음을 사용한다.
+원본 세션 로그와 타깃 조정 재실행 로그는 저장소에 포함하지 않았다. 위 채점 명령은 직접 실행한 `$run`과 `$aligned`를 사용한다. 기존 실험의 원본 로그를 별도로 보유한 경우에는 두 경로를 해당 로그 디렉터리로 바꾸고 새 출력 디렉터리를 지정한다. 솔버의 시간 제한에 가까운 판정은 재채점 시 달라질 수 있다.
 
-```bash
-source build/mini-env.sh
-python3 -B -m benchmarks.lpo_study.report .harness/lpo-new1 ../LLVM-Opt-Mini build/recheck .harness/lpo-aligned2
-```
+## 공개 결과 재집계
 
-채점 시점마다 솔버의 시간 제한 근처에 있는 판정은 달라질 수 있다. 실행 원본이 없는 경우에도 동봉한 results.json으로 집계표를 다시 만들 수 있다. 아래는 모델과 솔버를 호출하지 않고 표를 대조한다.
+저장소 루트에서 아래 명령을 실행하면 동봉한 `results.json`으로 집계표를 다시 만든다. Python 표준 라이브러리만 사용하며 모델, LLVM과 솔버를 호출하지 않는다. 기존 판정을 합산하는 작업으로, IR의 의미 보존을 새로 검증하지 않는다.
 
 ```bash
 python3 -B - <<'PY'
@@ -66,10 +65,10 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from benchmarks.lpo_study.report import read, summarize
 source = Path("experiments/lpo-study/live")
-with TemporaryDirectory() as d:
-    summarize(read(source / "results.json"), Path(d))
+with TemporaryDirectory() as directory:
+    summarize(read(source / "results.json"), Path(directory))
     for name in ("mini.csv", "issues.csv", "summary.json"):
-        assert (source / name).read_bytes() == (Path(d) / name).read_bytes(), name
+        assert (source / name).read_bytes() == (Path(directory) / name).read_bytes(), name
 print("3 files match")
 PY
 ```

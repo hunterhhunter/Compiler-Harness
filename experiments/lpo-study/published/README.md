@@ -29,7 +29,13 @@
 프로젝트 루트에서 [공식 저장소](https://github.com/arco-compilers/lpo-artifact/tree/47e637067d95f696d8736f922ef722eb9266e4c7)를 `build/lpo-artifact`에 지정 커밋으로 체크아웃한 뒤 다음을 실행한다. Python 표준 라이브러리와 Git만 필요하다.
 
 ```bash
-python3 -B experiments/lpo-study/published/recount.py
+output=build/lpo-published-recheck
+python3 -B experiments/lpo-study/published/recount.py --out "$output"
+for name in parse-rq1.txt by-issue.csv summary.csv; do
+  cmp "experiments/lpo-study/published/$name" "$output/$name"
+done
 ```
 
-스크립트는 수정하지 않은 저자 집계기를 실행해 [표준 출력](parse-rq1.txt)을 저장한다. 첫 줄의 실행 경로는 저장소 기준 상대 경로로 표기했다. 이어서 [논문 이슈별 원자료를 옮긴 표](table2.txt)와 로그를 대조해 [모델별 요약](summary.csv)과 [이슈별 비교 및 라운드 번호](by-issue.csv)를 만든다. `paper_*`는 논문 요약 행, `paper_rows_*`는 논문 이슈별 행으로 재계산한 값, `archive_*`는 공개 로그 집계값이다. Gemini2.0T의 공개 폴더명은 `gemini-2.0-flash-low`다.
+출력 디렉터리는 새 경로여야 한다. `--out`을 생략하면 `build/lpo-published-results`를 사용하며 공개 결과를 덮어쓰지 않는다. 세 `cmp`가 출력 없이 끝나면 저장된 결과와 일치한다.
+
+스크립트는 수정하지 않은 저자 집계기를 실행해 `parse-rq1.txt`를 저장한다. 첫 줄의 실행 경로는 저장소 기준 상대 경로로 표기한다. 이어서 [논문 이슈별 원자료를 옮긴 표](table2.txt)와 로그를 대조해 `summary.csv`와 `by-issue.csv`를 만든다. 공개본은 [표준 출력](parse-rq1.txt), [모델별 요약](summary.csv), [이슈별 비교 및 라운드 번호](by-issue.csv)다. `paper_*`는 논문 요약 행, `paper_rows_*`는 논문 이슈별 행으로 재계산한 값, `archive_*`는 공개 로그 집계값이다. Gemini2.0T의 공개 폴더명은 `gemini-2.0-flash-low`다.

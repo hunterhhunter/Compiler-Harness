@@ -32,30 +32,42 @@ Linux에서 Python 3.10 이상, Git, CMake, C++17 컴파일러와 LLVM 개발 �
 
 ## 첫 호출
 
-저장소 루트에서 실행한다. 각 명령은 같은 `--root`를 사용하면 기존 산출물을 다시 열 수 있다. 기본값은 `.harness`다.
+저장소 루트에서 실행한다. 아래 예제에는 LLVM만 필요하며 IREE와 Alive2는 사용하지 않는다. 같은 `--root`를 지정하면 기존 산출물을 다시 연다. 기본값은 `.harness`다.
 
 ```bash
-python3 -m harness tools
-python3 -m harness register tests/fixtures/example.ll
-python3 -m harness call compile_model '{"compiler":"iree","model":"examples/dense.mlir"}'
+python3 -m harness --root .harness/example tools
+artifact_id=$(python3 -m harness --root .harness/example register tests/fixtures/example.ll \
+  | python3 -c 'import json, sys; print(json.load(sys.stdin)["artifact_id"])')
+python3 -m harness --root .harness/example call read_ir "{\"artifact_id\":\"$artifact_id\"}"
+python3 -m harness --root .harness/example call verify_ir '{"ir":"define i8 @identity(i8 %value) { ret i8 %value }"}'
 ```
 
-`register`는 로컬 `.ll`이나 `.bc`에 산출물 ID를 부여한다. 모델을 컴파일하면 `build_id`로 전체 목록을 조회할 수 있고, `o3_artifact_ids`에는 O3 실행 근거가 있는 산출물만 들어간다. `o3_source=replay`는 IREE의 링크 직후 IR에 기준 LLVM의 `default<O3>`를 별도로 적용했다는 뜻이다.
+`register`는 로컬 `.ll`이나 `.bc`에 산출물 ID를 부여한다. `read_ir`은 등록한 모듈의 함수 목록을 반환하고, `verify_ir`은 IR의 문법과 구조를 검사한다. 변환 전후의 의미 보존 검사는 Alive2를 사용하는 `verify_transform`으로 별도 수행한다.
+
+## 모델 컴파일 예제
+
+IREE를 설치하고 `IREE_COMPILE`과 출력 IR을 읽을 수 있는 `OPT`를 설정한 뒤 실행한다.
+
+```bash
+python3 -m harness --root .harness/model-example call compile_model '{"compiler":"iree","model":"examples/dense.mlir"}'
+```
+
+컴파일 결과의 `build_id`로 전체 산출물 목록을 조회한다. `o3_artifact_ids`에는 O3 실행 근거가 있는 산출물만 들어간다. `o3_source=replay`는 IREE의 링크 직후 IR에 기준 LLVM의 `default<O3>`를 별도로 적용했다는 뜻이다.
 
 아래 예제는 에이전트가 직접 선택할 수 있는 한 가지 조사 경로다. [작은 정수 완전연결층](../examples/dense.mlir)에서 런타임 보조 함수를 제외하고 커널의 연산 쌍을 집계한다.
 
 ```python
 from harness.runtime import Runtime
 
-rt = Runtime(".harness/example")
-build = rt.invoke("compile_model", {"model": "examples/dense.mlir", "compiler": "iree"})
+runtime = Runtime(".harness/model-example")
+build = runtime.invoke("compile_model", {"model": "examples/dense.mlir", "compiler": "iree"})
 if build["status"] != "ok":
     raise RuntimeError(build["diagnostics"])
-key = build["data"]["o3_artifact_ids"][0]
-module = rt.invoke("read_ir", {"artifact_id": key})
-fn = next(f for f in module["data"]["functions"] if f["name"].startswith("forward_dispatch_"))
-scope = {"function": fn["name"]}
-patterns = rt.invoke("analyze_patterns", {"artifact_id": key, "scope": scope})
+artifact_id = build["data"]["o3_artifact_ids"][0]
+module = runtime.invoke("read_ir", {"artifact_id": artifact_id})
+function = next(item for item in module["data"]["functions"] if item["name"].startswith("forward_dispatch_"))
+scope = {"function": function["name"]}
+patterns = runtime.invoke("analyze_patterns", {"artifact_id": artifact_id, "scope": scope})
 print(patterns["data"]["patterns"][:3])
 ```
 
@@ -71,6 +83,6 @@ print(patterns["data"]["patterns"][:3])
 - `verify_ir`, `verify_transform`, `run_opt`, `compare_cost`의 IR 인자에는 텍스트 또는 `{"artifact_id":"…","function":"…"}`를 준다. 함수 이름을 생략하면 해당 산출물 전체를 사용한다.
 - 실행 폴더의 `calls.jsonl`에는 요청과 응답이 남는다. `logs/<call_id>/`에서 실행 명령·출력·오류를, `artifacts/`와 `builds/`에서 입력 출처를, `candidates/`와 `attempts.jsonl`에서 후보 계보와 검증 결과를 확인한다.
 
-## 현재 범위
+## 지원 범위
 
 내장 어댑터는 IREE LLVM CPU의 `.mlir`·`.mlirbc`를 지원한다. 다른 컴파일러는 `Runtime(compilers=...)`로 연결할 수 있다. 추출은 한 블록의 부작용 없는 스칼라 정수 식, 범위 분석은 최대 64비트 정수, 비트 폭 변경은 같은 타입의 단일 블록 정수 이항식에 한정한다. Alive2에는 각 입력에서 독립 함수 하나씩을 전달한다. `compare_cost`는 단일 블록 함수의 정적 비용을 추정한다.

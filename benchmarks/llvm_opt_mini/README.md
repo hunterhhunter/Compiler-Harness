@@ -2,9 +2,15 @@
 
 LLVM-Opt-Mini [7b0be4e](https://github.com/hunterhhunter/LLVM-Opt-Mini/tree/7b0be4edf6b60cb372cd947d1a1a13c9f2a56030)의 20문제를 처리한다. 한 문제는 최적화 전 모듈 한 개와 익명 함수 다섯 개로 구성된다. 기준 컴파일러는 Ubuntu LLVM 23.1.8이며 패스는 `default<O3>`다. 이 문서의 명령은 Compiler-Harness 루트에서 실행한다.
 
+## 공개 결과 확인과 새 실험
+
+[결과표 재계산](../../README.md#결과-확인)과 [토큰 집계](../../experiments/mini-rank-ablation/README.md#토큰-사용량)에는 Python 표준 라이브러리만 필요하다. 제출 순위의 교차 검사는 고정 커밋의 데이터셋을 추가로 사용한다. 아래 환경 준비는 새 에이전트 실험과 IR 재검증을 위한 절차다.
+
 ## 환경 준비
 
 새 실험을 준비할 때는 Ubuntu Jammy x86-64에서 Python 3.10 이상, curl, dpkg-deb, clang++ 14와 [기록된 Alive2](https://github.com/hunterhhunter/LLVM-Opt-Mini/blob/7b0be4edf6b60cb372cd947d1a1a13c9f2a56030/evidence/release_sources.json) 실행 파일이 필요하다. Alive2는 LLVM 14.0.0 및 Z3 4.8.12에 연결한 빌드다. 재현 실험에서는 실행 파일의 SHA-256을 검사한다. 동일 버전을 새로 빌드해도 해시가 다를 수 있다.
+
+필요한 Alive2의 SHA-256은 `770339e29e24de8e75f0c8bcf979d40264134cfc5d3d3e4df37a6db4a8db3267`이다. 출처 기록에는 소스 리비전과 빌드 정보가 있지만 이 저장소는 해당 바이너리나 다운로드 경로를 제공하지 않는다. `setup.sh`도 Alive2를 빌드하지 않는다. 따라서 이 바이너리를 별도로 확보하지 않으면 고정 환경의 새 실험을 시작할 수 없다. 이 제한은 공개 CSV의 재집계나 제출 순위 교차 검사에는 해당하지 않는다.
 
 ```bash
 # 새 환경에서 한 번만 실행
@@ -12,7 +18,7 @@ export ALIVE_TV=/path/to/pinned/alive-tv
 bash benchmarks/llvm_opt_mini/setup.sh ../LLVM-Opt-Mini
 ```
 
-이 스크립트는 apt.llvm.org의 기록된 패키지를 확인해 프로젝트의 `build/llvm-mini`에 풀고 C++ 분석기를 빌드한다. 로컬 캐시에 없는 패키지만 내려받는다. 시스템 LLVM과 기존 `build/local-env.sh`는 그대로 둔다. 분석기에는 빌드 시 헤더 경로가 포함될 수 있어 설치 위치가 다른 바이너리의 해시까지 같다고 가정하지 않는다. 한 실험 중에는 분석기 해시도 고정한다.
+이 스크립트는 apt.llvm.org의 기록된 패키지를 확인해 프로젝트의 `build/llvm-mini`에 풀고 C++ 분석기를 빌드한다. 로컬 캐시에 없는 패키지만 내려받으며 시스템 LLVM은 바꾸지 않는다. 설정 파일 `build/mini-env.sh`는 설치 과정에서 생성된다. 분석기에는 빌드 시 헤더 경로가 포함될 수 있어 설치 위치가 다른 바이너리의 해시까지 같다고 가정하지 않는다. 한 실험 중에는 분석기 해시도 고정한다.
 
 ```bash
 source build/mini-env.sh
@@ -67,7 +73,7 @@ JSON
 }
 ```
 
-후보가 없을 때는 `{"name":"finish","arguments":{"decision":"none","ranking":[],"summary":"근거 부족"}}`처럼 제출한다. 순위에 없는 정답은 0점이다. 실행마다 도구 요청 10회, 시작 후 300초, 직렬화한 요청 총 20,000자를 허용한다. 허용되지 않은 도구 요청도 호출 수에 포함한다. 한도를 넘긴 요청은 보류로 종결한다. 시간은 요청이 들어올 때 검사한다. 토큰 계측은 제공하지 않는다.
+후보가 없을 때는 `{"name":"finish","arguments":{"decision":"none","ranking":[],"summary":"근거 부족"}}`처럼 제출한다. 순위에 없는 정답은 0점이다. 실행마다 도구 요청 10회, 시작 후 300초, 직렬화한 요청 총 20,000자를 허용한다. 허용되지 않은 도구 요청도 호출 수에 포함한다. 한도를 넘긴 요청은 보류로 종결한다. 시간은 요청이 들어올 때 검사한다. 실행기는 토큰을 계측하지 않는다. 공개된 [토큰 결과](../../experiments/mini-rank-ablation/README.md#토큰-사용량)는 별도로 수집한 클라이언트 세션 기록이다.
 
 ## 독립 채점
 

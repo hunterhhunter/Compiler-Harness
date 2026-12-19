@@ -1,4 +1,4 @@
-# 함수 5개 중 어디를 먼저 조사했는가
+# 함수 선택 순위와 도구 제거 실험
 
 2026년 12월 17일 · [결과표](summary.csv) · [문제별 순위·시간](by-task.csv) · [적중 여부가 바뀐 사례](paired-changes.csv)
 
@@ -15,7 +15,7 @@ LLVM-Opt-Mini 20개 모듈에서 한 모듈당 한 번씩 측정했다. **IR 단
 
 ## 개별 도구를 제외했을 때
 
-비교 기준은 전체 하네스다. 아래는 같은 모듈끼리 짝지어 목표 함수를 1위로 고른 사례가 어떻게 바뀌었는지 정리한 것이다. 시간 차이는 반올림하기 전의 평균으로 계산했다.
+전체 하네스와 각 도구 제거 조건을 같은 모듈끼리 비교했다. 표에는 목표 함수를 1위로 고른 사례의 변화를 정리했다. 시간 차이는 반올림하기 전의 평균으로 계산했다.
 
 | 제외 도구 | 제외 후 새로 Top-1에 든 문제 | 제외 후 Top-1에서 빠진 문제 | Top-1 차이 | Top-3 차이 | 평균 시간 차이 |
 |---|---|---|---:|---:|---:|
@@ -27,7 +27,7 @@ LLVM-Opt-Mini 20개 모듈에서 한 모듈당 한 번씩 측정했다. **IR 단
 - **의미 검증.** `verify_transform` 제외 조건은 전체 하네스보다 1순위 적중이 한 건 많았지만 IC-003과 VC-005에서 목표가 4위로 밀렸다. 이 실험은 제출 순위로 채점하므로 의미 검증을 생략해도 안전하다는 결론을 내릴 수 없다. 시간 차이에는 에이전트의 선택과 대기 시간도 포함된다.
 - **비용 비교.** `compare_cost` 제외 조건에서 기존 1순위 적중 네 건이 2~3위로 내려갔고 두 건은 1위로 올라갔다. Top-3는 두 조건 모두 20/20이었다.
 
-## 논의할 만한 사례
+## 함수 선택 사례
 
 **VC-001**에서는 전체 하네스가 목표 함수 `f1`을 1위에 놓았다. 도구를 하나씩 제외한 세 조건에서는 모두 2위였다. 전체 하네스는 다른 후보 `f3`의 셔플이 한 개 줄어도 예상 처리량이 같다고 기록했다. 비용 비교를 제외한 세션은 `f3`을 선택하고 `f1`의 타깃 비용을 확인하지 못했다고 기록했다. [기존 결과](../llvm-opt-mini/results.json)와 [새 결과](results.json)에서 각각 `s049`를 확인할 수 있다.
 
@@ -55,6 +55,25 @@ LLVM-Opt-Mini 20개 모듈에서 한 모듈당 한 번씩 측정했다. **IR 단
 - Top-1과 Top-3는 지정한 함수가 최종 순위에 각각 1위, 3위 이내로 포함된 모듈 수를 20으로 나눈 값이다. 미제출은 두 지표 모두 실패로 집계한다. 순위 평가는 제출한 대체식의 의미 보존이나 실행 성능을 판정하지 않는다.
 - 평균 실행 시간은 하네스의 첫 과제 전달 기록부터 최종 제출까지 모듈별 경과 시간을 평균한 값이다. 대체 IR 생성, 검증, 모델 응답 대기, 스케줄링, 오류 수정 시간이 포함되고 사후 채점은 제외된다.
 
+## 토큰 사용량
+
+[세션별 CSV](tokens-by-session.csv)는 위 120개 Codex 세션의 클라이언트 토큰 기록이고, [조건별 요약](token-summary.csv)은 이를 합산한 결과다. 하네스 개발과 논문 작성 세션은 제외했다. `case_id`, `arm`, `batch`, `session`으로 문제·조건·실행 배치·세션을 구별한다. 실행기 자체의 계측값은 아니며 원본 클라이언트 로그는 공개 자료에 포함하지 않았다.
+
+- `input_tokens`는 누적 입력으로, `cached_input_tokens`와 `uncached_input_tokens`의 합이다.
+- `output_tokens`에는 `reasoning_output_tokens`가 포함된다. `total_tokens`는 입력과 출력의 합이며 캐시·추론 토큰을 다시 더하지 않는다.
+- `mean_*`는 해당 조건의 세션당 평균이다. `cached_input_pct`는 캐시된 입력 합계를 전체 입력 합계로 나눈 백분율이다.
+- 도구 실행 후 이전 대화가 다음 요청에 다시 포함되면 입력에 누적된다. 총 토큰 비율을 과금액이나 연산량의 비율로 해석하지 않는다.
+
+전체 입력 32,173,098개와 출력 287,904개를 합해 총 32,461,002개다. 입력의 95.78%가 캐시됐다. 아래 명령은 Python 표준 라이브러리만으로 세션별 CSV를 재집계해 공개 요약과 바이트 단위로 비교한다. 원본 로그에서 세션별 수치를 추출하는 과정까지 재검증하는 명령은 아니다.
+
+```bash
+python3 -B -m benchmarks.llvm_opt_mini.tokens \
+  experiments/mini-rank-ablation/tokens-by-session.csv \
+  --check experiments/mini-rank-ablation/token-summary.csv
+```
+
+`--check`를 생략하면 요약 CSV를 표준 출력으로 보낸다. `--out 새파일.csv`로 별도 저장할 수 있으며 기존 파일은 덮어쓰지 않는다.
+
 ## 원자료와 재집계
 
 [조건별 결과](summary.csv) · [모듈별 순위와 시간](by-task.csv) · [Full 대비 Top-1·Top-3 적중 여부가 바뀐 문제](paired-changes.csv) · [새 실행의 제출과 호출 기록](results.json) · [기존 실행 원자료](../llvm-opt-mini/results.json) · [조건별 순위 제출](predictions/) · [실행 환경 점검표](session-audit.csv)
@@ -69,13 +88,15 @@ for file in experiments/mini-rank-ablation/predictions/*.jsonl; do
 done
 ```
 
-원본 세션 로그와 로컬 실행 환경은 저장소에서 제외했다. 아래 전체 재집계 명령에는 두 실험의 원본 로그와 [환경 설정](../../benchmarks/llvm_opt_mini/README.md)이 필요하다. 실행기와 로그를 대조하고 나서 정답표를 열어 순위를 계산한다.
+원본 세션 로그와 로컬 실행 환경은 저장소에서 제외했다. 아래 명령은 원본 로그를 별도로 보유한 경우에만 실행한다. 두 경로를 각 배치의 `manifest.json`이 있는 디렉터리로 바꾸고 [환경 설정](../../benchmarks/llvm_opt_mini/README.md)을 적용한다. 실행기와 로그를 대조하고 나서 정답표를 열어 순위를 계산한다.
 
 ```bash
 source build/mini-env.sh
+baseline=/path/to/baseline-run
+ablation=/path/to/ablation-run
 tmp=$(mktemp -d)
 python3 -B -m benchmarks.llvm_opt_mini.rank_ablation \
-  .harness/mini-main1 .harness/mini-ablate1 ../LLVM-Opt-Mini "$tmp/report"
+  "$baseline" "$ablation" ../LLVM-Opt-Mini "$tmp/report"
 ```
 
 별도로 같은 실험을 준비하려면 아래 명령으로 새 배정표를 만들고 [실행 절차](../../benchmarks/llvm_opt_mini/README.md)에 따라 세션별로 독립 실행한다. 초기화 명령 자체는 에이전트를 호출하지 않는다.

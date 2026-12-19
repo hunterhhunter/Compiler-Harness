@@ -43,6 +43,12 @@ python3 -m unittest tests.test_guidance tests.test_agent tests.test_pilot -v
 python3 -m unittest -v tests.test_abl_cli tests.test_abl_judge tests.test_ablation
 ```
 
+[토큰 집계](test_mini_tokens.py)와 [재현 결과 저장](test_release_outputs.py)은 외부 도구 없이 검사한다. 공개된 120개 세션의 합계, 캐시·추론 토큰의 중복 합산 방지, 기존 결과 덮어쓰기 거부를 확인한다. 추출기 실행은 이 단위 테스트에서 대역으로 대체한다.
+
+```bash
+python3 -m unittest -v tests.test_mini_tokens tests.test_release_outputs
+```
+
 ## 도구별 검사 범위
 
 | 테스트 | 도구 | 검출하려는 오류 |

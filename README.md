@@ -2,7 +2,7 @@
 
 **LLVM IR에서 누락된 피프홀 최적화 기회를 탐색하는 LLM 에이전트 하네스**
 
-한 모듈에 함수가 다섯 개 있다면 컴파일러 개발자는 어느 함수부터 살펴봐야 할까? FoldScout는 에이전트가 직접 LLVM 분석·검증 도구를 선택하고, 그 결과를 근거로 조사할 함수의 순위를 정하도록 지원한다. 이 저장소에는 머신러닝 수업 소논문에 사용한 하네스, 평가 실행기, 실험 결과 및 최종 그림을 담았다.
+FoldScout는 LLVM 분석·검증 도구와 호출 기록을 제공한다. 에이전트는 도구를 직접 선택해 실행하고, 반환된 결과를 근거로 조사할 함수의 순위를 정한다. 이 저장소에는 머신러닝 수업 소논문에 사용한 하네스, 평가 실행기, 실험 결과 및 최종 그림을 담았다.
 
 [실험 결과와 분석](experiments/mini-rank-ablation/README.md) · [문제별 순위와 시간](experiments/mini-rank-ablation/by-task.csv) · [하네스 사용법](docs/harness-usage.md) · [벤치마크 실행](benchmarks/llvm_opt_mini/README.md)
 
@@ -16,7 +16,7 @@
 **그림 1. FoldScout의 탐색 및 평가 절차** · [편집용 PowerPoint](docs/figures/LLVM-Compiler-Harness-Scoring.pptx)
 
 1. **입력** — [LLVM-Opt-Mini](https://github.com/hunterhhunter/LLVM-Opt-Mini/tree/7b0be4edf6b60cb372cd947d1a1a13c9f2a56030)의 InstCombine 12문제와 VectorCombine 8문제를 사용했다. 각 입력은 익명 함수 5개를 담은 O3 적용 전 LLVM IR 모듈과 타깃 설정으로 구성된다.
-2. **탐색** — 에이전트가 조사할 함수와 도구를 선택한다. 하네스는 분석 결과, 변환 전후의 IR, 의미 검증 결과나 반례, 정적 비용 등을 반환한다. 에이전트는 이 정보를 바탕으로 다음 행동을 결정한다.
+2. **탐색** — 에이전트가 조사할 함수와 도구를 선택한다. 하네스는 분석 결과, 변환 전후의 IR, 의미 검증 결과나 반례, 정적 비용을 반환한다. 에이전트는 결과를 보고 다음 행동을 결정한다.
 3. **제출과 채점** — 에이전트가 함수 5개의 조사 순위와 최우선 함수의 대체 IR 및 판단 근거를 제출한다. 평가기는 제출된 순위를 정답표와 대조한다. 목표 함수는 해당 PR의 변경을 LLVM 23.1.8에 이식했을 때 `default<O3>` 적용 결과의 본문이 바뀐 함수다.
 
 ## 실험 결과
@@ -72,6 +72,8 @@ for arm in dict.fromkeys(row["arm"] for row in rows):
     print(f"{arm:20}  {top1:5.0%}  {top3:5.0%}  {seconds:8.1f}s")
 PY
 ```
+
+[토큰 집계](experiments/mini-rank-ablation/README.md#토큰-사용량)도 공개된 세션별 CSV에서 다시 계산할 수 있다. 입력 캐시와 추론 토큰은 각각 입력과 출력에 포함되며, 총량에 중복해서 더하지 않는다.
 
 [조건별 제출 순위](experiments/mini-rank-ablation/predictions/)를 공개 정답표와 직접 대조하려면 다음 명령을 실행한다. 데이터셋을 이미 받은 경우에는 기존 경로와 커밋을 확인한 후 채점 루프만 실행하면 된다.
 

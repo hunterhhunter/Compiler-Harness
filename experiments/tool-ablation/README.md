@@ -55,22 +55,24 @@
 python3 -m unittest -v tests.test_ablation.TrialTests.test_published_pilot_replays_from_anonymous_inputs
 ```
 
-원시 기록이 있는 이 워크스페이스에서는 다음 명령으로 세션 배정, 도구 목록, 호출·초안·최종 제출의 일치 여부까지 검사한다. 출력 경로는 매번 새 디렉터리를 사용한다.
+원본 세션 로그는 저장소에 포함하지 않았다. 로그를 별도로 보유한 경우에는 아래 `run`에 해당 경로를 넣어 세션 배정, 도구 목록, 호출·초안·최종 제출의 일치 여부까지 검사한다. 출력 경로는 매번 새 디렉터리를 사용한다.
 
 ```bash
-python3 -m benchmarks.abl_report .harness/ablation --out .harness/ablation-audit
-cmp .harness/ablation-audit/results.json experiments/tool-ablation/results.json
+run=/path/to/ablation-run
+output=.harness/ablation-audit
+python3 -m benchmarks.abl_report "$run" --out "$output"
+cmp "$output/results.json" experiments/tool-ablation/results.json
 ```
 
 두 독립 채점본의 SHA-256은 모두 `a0a69a2e4e79bd6f45fbf8c05d85fda7b43802aab859a035b66e4c64e43381b1`이었다. 이는 같은 기록의 재채점 결과다. 새 에이전트가 같은 행동을 할지는 별도 반복 실험으로 확인해야 한다.
 
 ### 새 실험 시작
 
-[LPO 고정 커밋](https://github.com/arco-compilers/lpo-artifact/tree/47e637067d95f696d8736f922ef722eb9266e4c7/previously_reported)의 `issue_141479_src.ll`과 `issue_132508_src.ll`을 아래의 `--lpo-dir`에 둔다. 이 워크스페이스에는 두 파일이 준비되어 있다.
+[LPO 고정 커밋](https://github.com/arco-compilers/lpo-artifact/tree/47e637067d95f696d8736f922ef722eb9266e4c7/previously_reported)의 `issue_141479_src.ll`과 `issue_132508_src.ll`을 준비하고 `--lpo-dir`에 두 파일이 있는 디렉터리를 지정한다. 두 입력 파일은 이 저장소에 포함하지 않았다.
 
 ```bash
 python3 -m benchmarks.ablation .harness/new-study init \
-  --lpo-dir .harness/lpo-prep/previously_reported --seed 1216 --repeats 1
+  --lpo-dir /path/to/previously_reported --seed 1216 --repeats 1
 python3 -m benchmarks.ablation .harness/new-study/s001 start
 ```
 
